@@ -1,0 +1,22 @@
+{
+  "probe_type": "synthetic_far_ood_stress_probe",
+  "note": "Synthetic noise/gradient/checkerboard patterns used to verify Energy + MC-Dropout OOD rejection behavior.",
+  "num_id_test_samples": 743,
+  "num_synthetic_ood_samples": 150,
+  "energy_only_ood_metrics": {
+    "auroc": 0.7382234185733513,
+    "aupr": 0.9450444379844376,
+    "fpr_at_95_tpr": 1.0
+  },
+  "reliability_score_ood_metrics": {
+    "auroc": 0.8519964109466128,
+    "aupr": 0.969961866123952,
+    "fpr_at_95_tpr": 0.8
+  },
+  "id_mean_s_e": 4.80130672454834,
+  "ood_mean_s_e": 3.7903661727905273,
+  "id_mean_mi": 0.021326357498764992,
+  "ood_mean_mi": 0.07940254360437393,
+  "id_retained_at_tau_open": 0.9165545087483177,
+  "synthetic_ood_rejected_rate": 0.38666666666666666
+}

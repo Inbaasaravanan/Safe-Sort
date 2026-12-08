@@ -1,0 +1,44 @@
+{
+  "dropout_sensitivity_sweep": [
+    {
+      "dropout_p_eval": 0.2,
+      "trained_dropout_p": 0.35,
+      "mc_accuracy": 0.919246,
+      "ece": 0.043646,
+      "brier_score": 0.127941,
+      "mean_predictive_entropy": 0.543305,
+      "mean_mutual_information": 0.009961
+    },
+    {
+      "dropout_p_eval": 0.35,
+      "trained_dropout_p": 0.35,
+      "mc_accuracy": 0.916555,
+      "ece": 0.048263,
+      "brier_score": 0.128761,
+      "mean_predictive_entropy": 0.569151,
+      "mean_mutual_information": 0.021621
+    },
+    {
+      "dropout_p_eval": 0.5,
+      "trained_dropout_p": 0.35,
+      "mc_accuracy": 0.916555,
+      "ece": 0.056175,
+      "brier_score": 0.129126,
+      "mean_predictive_entropy": 0.607722,
+      "mean_mutual_information": 0.040404
+    }
+  ],
+  "raw_uncropped_29_scenes_v2": {
+    "total_scenes": 29,
+    "decision_counts": {
+      "REJECT-UNKNOWN": 28,
+      "HUMAN REVIEW": 1
+    },
+    "ood_status_counts": {
+      "OUT_OF_DISTRIBUTION": 28,
+      "BORDERLINE_OOD": 1
+    },
+    "mean_feature_similarity": 0.4537,
+    "mean_calibrated_confidence": 0.3554
+  }
+}

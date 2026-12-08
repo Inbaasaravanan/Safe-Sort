@@ -1,0 +1,46 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "Split 'test' is missing 11 active classes (['Bloody_objects', 'Oxygen_cylinder', 'Radioactive_objects', 'bandage', 'blade', 'glass_bottle', 'medical_infusion_bag', 'mercury_thermometer', 'needle', 'scalpel', 'transferpettor_glass']). Phase 3 leakage-aware re-splitting will ensure balanced class coverage.",
+    "Cross-split overlap between 'train' and 'valid': 2 identical image hashes, 92 shared source filename prefixes. Phase 3 must deduplicate and group by source image before splitting."
+  ],
+  "splits": {
+    "train": {
+      "images": 1664,
+      "annotations": 5508,
+      "active_classes": 37,
+      "missing_files": 0,
+      "unreadable_files": 0,
+      "orphan_annotations": 0,
+      "invalid_category_refs": 0,
+      "invalid_bboxes": 0,
+      "invalid_segmentations": 0,
+      "zero_area_polygons": 0
+    },
+    "valid": {
+      "images": 426,
+      "annotations": 1311,
+      "active_classes": 37,
+      "missing_files": 0,
+      "unreadable_files": 0,
+      "orphan_annotations": 0,
+      "invalid_category_refs": 0,
+      "invalid_bboxes": 0,
+      "invalid_segmentations": 0,
+      "zero_area_polygons": 0
+    },
+    "test": {
+      "images": 29,
+      "annotations": 219,
+      "active_classes": 26,
+      "missing_files": 0,
+      "unreadable_files": 0,
+      "orphan_annotations": 0,
+      "invalid_category_refs": 0,
+      "invalid_bboxes": 0,
+      "invalid_segmentations": 0,
+      "zero_area_polygons": 0
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "dataset_name": "MedBin",
+  "unique_source_images_processed": 2115,
+  "exact_duplicate_source_images_skipped": 4,
+  "duplicate_details": [
+    {
+      "split": "train",
+      "file_name": "WIN_20230320_15_03_28_Pro_jpg.rf.46a7801ac50b929fc284d064286e2709.jpg",
+      "duplicate_of": "train/WIN_20230320_15_03_28_Pro_jpg.rf.86e1c884887a390b9c741b04e7d00b10.jpg",
+      "sha256": "fe6ad64f14270989fe5ea92364d26ebcc9c878d8e5c56ce10d238786733d00dc"
+    },
+    {
+      "split": "train",
+      "file_name": "Capsule5_jpg.rf.7b6c23a0bf8c9c5b3d953e97537c2f2a.jpg",
+      "duplicate_of": "train/Capsule5_jpg.rf.f97a18d10f992f1bb7e26ab90ec67cf2.jpg",
+      "sha256": "6fe57b7cfa058eab78d684410970d04ef5cf9e5093f790012d55a9a3a5990c0c"
+    },
+    {
+      "split": "valid",
+      "file_name": "transfer_glass5_jpg.rf.3a78c876bac48fa7c9873db0adb1be47.jpg",
+      "duplicate_of": "train/transfer_glass5_jpg.rf.66fc7b4f33bb396c089e61031a8e274e.jpg",
+      "sha256": "382e2da66a54fd7dcf30cf2cfa0dfd4aca69abfa84764c51a96d918b1abe29a9"
+    },
+    {
+      "split": "valid",
+      "file_name": "WIN_20230320_15_03_03_Pro_jpg.rf.d12a92a1d0dbf248fad26c160aabbb68.jpg",
+      "duplicate_of": "train/WIN_20230320_15_03_03_Pro_jpg.rf.977157348e8d1aa41cfd521286c18c3a.jpg",
+      "sha256": "88a021795c53cfe06cb18d29787344bb589a39fea561b0063241f5c0723dc84e"
+    }
+  ],
+  "total_crops_generated": 7034,
+  "extraction_methods": {
+    "segmentation_mask": 7034
+  },
+  "invalid_or_skipped_annotations": 0,
+  "invalid_details": [],
+  "crops_per_class": {
+    "Bloody_objects": 151,
+    "Electronic_thermometer": 122,
+    "Mask": 258,
+    "N95": 233,
+    "Oxygen_cylinder": 105,
+    "Radioactive_objects": 20,
+    "bandage": 123,
+    "blade": 104,
+    "capsule": 208,
+    "cotton_swab": 249,
+    "covid_buffer": 133,
+    "covid_buffer_box": 114,
+    "covid_test_case": 189,
+    "drug_packaging": 333,
+    "gauze": 141,
+    "glass_bottle": 126,
+    "harris_uni_core": 137,
+    "harris_uni_core_cap": 126,
+    "iodine_swab": 104,
+    "medical_gloves": 420,
+    "medical_infusion_bag": 167,
+    "mercury_thermometer": 123,
+    "needle": 102,
+    "paperbox": 393,
+    "pill": 285,
+    "plastic_medical_bag": 310,
+    "plastic_medical_bottle": 308,
+    "reagent_tube": 367,
+    "reagent_tube_cap": 347,
+    "scalpel": 104,
+    "single_channel_pipette": 133,
+    "syringe": 272,
+    "transferpettor_glass": 126,
+    "transferpettor_plastic": 128,
+    "tweezer_metal": 121,
+    "tweezer_plastic": 200,
+    "unguent": 152
+  },
+  "manifest_path": "I:\\Safe Sort Project\\ml_training\\processed_dataset\\crop_manifest.json"
+}

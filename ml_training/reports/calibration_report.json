@@ -1,0 +1,43 @@
+{
+  "source_checkpoint": "I:\\Safe Sort Project\\backend\\models\\efficientnet_b0_medbin.pth",
+  "calibrated_checkpoint": "I:\\Safe Sort Project\\backend\\models\\efficientnet_b0_medbin_calibrated.pth",
+  "num_validation_samples": 719,
+  "temperature": 0.9784770011901855,
+  "validation_calibration": {
+    "temperature": 0.9784770011901855,
+    "before": {
+      "nll": 0.5356981754302979,
+      "ece": 0.03947385532136418,
+      "brier": 0.15336653723403748
+    },
+    "after": {
+      "nll": 0.5349162220954895,
+      "ece": 0.03743895233423555,
+      "brier": 0.15255571518876856
+    }
+  },
+  "validation_energy_summary": {
+    "mean_energy": -4.709573268890381,
+    "mean_s_e": 4.709573268890381,
+    "s_e_threshold": 2.379831552505493
+  },
+  "validation_uncertainty_summary": {
+    "mc_passes": 20,
+    "mean_predictive_entropy": 0.6078963875770569,
+    "mean_mutual_information": 0.024207038804888725,
+    "p95_mutual_information": 0.09876842796802521
+  },
+  "ood_params": {
+    "rho": 0.9,
+    "lambda_weight": 1.0,
+    "tau_open": -2.6867516040802,
+    "s_e_threshold": 2.379831552505493,
+    "stats": {
+      "mu_e": 4.709573268890381,
+      "sigma_e": 1.6730537414550781,
+      "mu_mi": 0.024207038804888725,
+      "sigma_mi": 0.03466810658574104
+    },
+    "score_direction": "E(x) = -logsumexp(logits); lower E(x) and higher s_E(x) = -E(x) indicate in-distribution samples."
+  }
+}

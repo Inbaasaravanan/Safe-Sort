@@ -1,0 +1,236 @@
+{
+  "protocol": "P1_held_out_medbin_classes",
+  "seed": 42,
+  "num_known_classes": 32,
+  "known_classes": [
+    "Bloody_objects",
+    "Mask",
+    "N95",
+    "Oxygen_cylinder",
+    "Radioactive_objects",
+    "bandage",
+    "blade",
+    "cotton_swab",
+    "covid_buffer",
+    "covid_buffer_box",
+    "drug_packaging",
+    "gauze",
+    "glass_bottle",
+    "harris_uni_core",
+    "harris_uni_core_cap",
+    "iodine_swab",
+    "medical_gloves",
+    "needle",
+    "paperbox",
+    "pill",
+    "plastic_medical_bag",
+    "plastic_medical_bottle",
+    "reagent_tube",
+    "reagent_tube_cap",
+    "scalpel",
+    "single_channel_pipette",
+    "syringe",
+    "transferpettor_glass",
+    "transferpettor_plastic",
+    "tweezer_metal",
+    "tweezer_plastic",
+    "unguent"
+  ],
+  "num_unknown_classes": 5,
+  "unknown_classes": [
+    "Electronic_thermometer",
+    "capsule",
+    "covid_test_case",
+    "medical_infusion_bag",
+    "mercury_thermometer"
+  ],
+  "leakage_checks": {
+    "train_vs_valid": {
+      "shared_source_prefixes": 0,
+      "shared_source_sha256": 0,
+      "shared_crop_sha256": 0
+    },
+    "train_vs_test": {
+      "shared_source_prefixes": 0,
+      "shared_source_sha256": 0,
+      "shared_crop_sha256": 0
+    },
+    "train_vs_unknown": {
+      "shared_source_prefixes": 0,
+      "shared_source_sha256": 0,
+      "shared_crop_sha256": 0
+    },
+    "valid_vs_test": {
+      "shared_source_prefixes": 0,
+      "shared_source_sha256": 0,
+      "shared_crop_sha256": 0
+    },
+    "valid_vs_unknown": {
+      "shared_source_prefixes": 0,
+      "shared_source_sha256": 0,
+      "shared_crop_sha256": 0
+    },
+    "test_vs_unknown": {
+      "shared_source_prefixes": 0,
+      "shared_source_sha256": 0,
+      "shared_crop_sha256": 0
+    }
+  },
+  "perceptual_overlap_checks": {
+    "train_vs_valid": {
+      "dhash_eq_0": 2,
+      "dhash_le_2_same_class": 4,
+      "dhash_le_2_diff_class": 13
+    },
+    "train_vs_test": {
+      "dhash_eq_0": 0,
+      "dhash_le_2_same_class": 6,
+      "dhash_le_2_diff_class": 8
+    },
+    "train_vs_unknown": {
+      "dhash_eq_0": 4,
+      "dhash_le_2_same_class": 0,
+      "dhash_le_2_diff_class": 15
+    }
+  },
+  "splits": {
+    "train": {
+      "num_crops": 3387,
+      "unique_source_prefixes": 1038,
+      "unique_source_sha256": 1245,
+      "num_classes_present": 32,
+      "classes_missing": [],
+      "class_counts": {
+        "Bloody_objects": 121,
+        "Mask": 158,
+        "N95": 148,
+        "Oxygen_cylinder": 78,
+        "Radioactive_objects": 15,
+        "bandage": 36,
+        "blade": 48,
+        "cotton_swab": 87,
+        "covid_buffer": 81,
+        "covid_buffer_box": 87,
+        "drug_packaging": 176,
+        "gauze": 84,
+        "glass_bottle": 42,
+        "harris_uni_core": 84,
+        "harris_uni_core_cap": 78,
+        "iodine_swab": 73,
+        "medical_gloves": 263,
+        "needle": 12,
+        "paperbox": 225,
+        "pill": 7,
+        "plastic_medical_bag": 166,
+        "plastic_medical_bottle": 124,
+        "reagent_tube": 250,
+        "reagent_tube_cap": 234,
+        "scalpel": 78,
+        "single_channel_pipette": 93,
+        "syringe": 161,
+        "transferpettor_glass": 47,
+        "transferpettor_plastic": 83,
+        "tweezer_metal": 57,
+        "tweezer_plastic": 110,
+        "unguent": 81
+      }
+    },
+    "valid": {
+      "num_crops": 452,
+      "unique_source_prefixes": 124,
+      "unique_source_sha256": 155,
+      "num_classes_present": 32,
+      "classes_missing": [],
+      "class_counts": {
+        "Bloody_objects": 15,
+        "Mask": 20,
+        "N95": 19,
+        "Oxygen_cylinder": 11,
+        "Radioactive_objects": 3,
+        "bandage": 5,
+        "blade": 7,
+        "cotton_swab": 12,
+        "covid_buffer": 12,
+        "covid_buffer_box": 10,
+        "drug_packaging": 22,
+        "gauze": 12,
+        "glass_bottle": 13,
+        "harris_uni_core": 11,
+        "harris_uni_core_cap": 9,
+        "iodine_swab": 9,
+        "medical_gloves": 33,
+        "needle": 2,
+        "paperbox": 28,
+        "pill": 4,
+        "plastic_medical_bag": 22,
+        "plastic_medical_bottle": 15,
+        "reagent_tube": 33,
+        "reagent_tube_cap": 29,
+        "scalpel": 11,
+        "single_channel_pipette": 12,
+        "syringe": 20,
+        "transferpettor_glass": 10,
+        "transferpettor_plastic": 12,
+        "tweezer_metal": 7,
+        "tweezer_plastic": 13,
+        "unguent": 11
+      }
+    },
+    "test": {
+      "num_crops": 499,
+      "unique_source_prefixes": 131,
+      "unique_source_sha256": 163,
+      "num_classes_present": 32,
+      "classes_missing": [],
+      "class_counts": {
+        "Bloody_objects": 15,
+        "Mask": 20,
+        "N95": 19,
+        "Oxygen_cylinder": 11,
+        "Radioactive_objects": 2,
+        "bandage": 7,
+        "blade": 6,
+        "cotton_swab": 11,
+        "covid_buffer": 11,
+        "covid_buffer_box": 11,
+        "drug_packaging": 23,
+        "gauze": 10,
+        "glass_bottle": 8,
+        "harris_uni_core": 13,
+        "harris_uni_core_cap": 13,
+        "iodine_swab": 9,
+        "medical_gloves": 35,
+        "needle": 2,
+        "paperbox": 28,
+        "pill": 4,
+        "plastic_medical_bag": 21,
+        "plastic_medical_bottle": 16,
+        "reagent_tube": 52,
+        "reagent_tube_cap": 53,
+        "scalpel": 10,
+        "single_channel_pipette": 13,
+        "syringe": 21,
+        "transferpettor_glass": 7,
+        "transferpettor_plastic": 12,
+        "tweezer_metal": 11,
+        "tweezer_plastic": 15,
+        "unguent": 10
+      }
+    },
+    "unknown": {
+      "num_crops": 795,
+      "unique_source_prefixes": 463,
+      "unique_source_sha256": 500,
+      "num_classes_present": 5,
+      "classes_missing": [],
+      "class_counts": {
+        "Electronic_thermometer": 122,
+        "capsule": 203,
+        "covid_test_case": 188,
+        "medical_infusion_bag": 165,
+        "mercury_thermometer": 117
+      }
+    }
+  },
+  "processed_root": "I:\\Safe Sort Project\\ml_training\\processed_dataset_p1"
+}

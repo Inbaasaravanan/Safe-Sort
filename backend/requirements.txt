@@ -1,0 +1,28 @@
+# SAFE-SORT Unified Python Dependencies (Global Python 3.14+ / Windows 11)
+# Verified installed versions: PyTorch 2.15.0+cu132, TorchVision 0.29.2+cu132, OpenCV 5.1.0, Pillow 13.0.0
+# Install GPU PyTorch builds from: python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+
+# Web & REST API
+Flask>=3.1.0
+Flask-CORS>=5.0.0
+Flask-SQLAlchemy>=3.1.1
+
+# Database & Security
+SQLAlchemy>=2.0.36
+PyMySQL>=1.1.1
+cryptography>=44.0.0
+PyJWT>=2.9.0
+python-dotenv>=1.0.1
+
+# Testing
+pytest>=8.3.0
+
+# Deep Learning, Computer Vision & Scientific ML
+torch>=2.9.0
+torchvision>=0.24.0
+numpy>=2.0.0
+pandas>=2.2.0
+scikit-learn>=1.6.0
+opencv-python>=4.11.0
+pillow>=11.0.0
+matplotlib>=3.9.0

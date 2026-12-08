@@ -1,0 +1,30 @@
+{
+  "retrained_efficientnet_v2_on_clean_v2": {
+    "num_test_samples": 793,
+    "temperature": 0.8812383413314819,
+    "accuracy": 0.9419924337957125,
+    "balanced_accuracy": 0.9283987817182269,
+    "macro_precision": 0.9421927470375661,
+    "macro_recall": 0.9283987817182269,
+    "macro_f1": 0.9331847906047522,
+    "ece": 0.042509483997939086,
+    "brier_score": 0.09807579138764286,
+    "retained_over_v1": true,
+    "note": "Because processed_dataset_v2 uses stricter perceptual clustering & excludes 191 degenerate/duplicate crops, retrained v2 stays under backend/models/v2/ while preserved 92.06% checkpoint remains the primary classifier."
+  },
+  "architecture_comparison": {
+    "efficientnet_b0": {
+      "params": 4054945,
+      "checkpoint_mb": 15.74,
+      "cpu_ms_per_image_batch8": 27.17,
+      "imagenet_weights_cached_offline": true
+    },
+    "resnet50": {
+      "params": 23583845,
+      "estimated_state_dict_mb": 89.97,
+      "cpu_ms_per_image_batch8": 85.53,
+      "imagenet_weights_cached_offline": false,
+      "training_comparison_status": "NOT RUN (pretrained ImageNet ResNet-50 weights ~97.8 MB unavailable in offline sandbox; no external downloads performed per project rules; training 25.6M params from random init on 5,178 crops is not equivalent to ImageNet transfer learning)."
+    }
+  }
+}

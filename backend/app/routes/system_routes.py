@@ -1,0 +1,148 @@
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from flask import Blueprint, current_app, jsonify
+from sqlalchemy import text
+
+from app.extensions import db
+from app.models import DatasetMetadata, ModelMetadata
+
+system_bp = Blueprint("system", __name__)
+
+
+@system_bp.get("/health")
+def health_check():
+    try:
+        db.session.execute(text("SELECT 1"))
+        db_status = "connected"
+        engine_name = db.engine.dialect.name
+    except Exception as exc:
+        current_app.logger.error("Database health check failed: %s", exc)
+        return (
+            jsonify(
+                {
+                    "status": "degraded",
+                    "database": "disconnected",
+                    "error": "Database connection check failed.",
+                }
+            ),
+            503,
+        )
+
+    return jsonify(
+        {
+            "status": "ok",
+            "database": db_status,
+            "engine": engine_name,
+            "message": "SAFE-SORT Flask REST API is online.",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+    )
+
+
+@system_bp.get("/model/status")
+def public_model_status():
+    model_meta = ModelMetadata.query.first()
+    dataset_meta = DatasetMetadata.query.first()
+
+    if not model_meta:
+        return jsonify(
+            {
+                "model_ready": False,
+                "model_status": "not_ready",
+                "architecture": "EfficientNet-B0",
+                "dataset_status": dataset_meta.dataset_status if dataset_meta else "not_configured",
+                "message": "Model metadata has not been initialized yet.",
+            }
+        )
+
+    weights_exist = Path(model_meta.model_file_path).is_file()
+    model_ready = (
+        model_meta.model_status in {"baseline_loaded", "calibrated_ready"}
+        and weights_exist
+    )
+
+    config_path = Path(model_meta.model_file_path).parent / (
+        "model_config_v2.json"
+        if Path(model_meta.model_file_path).name.endswith("v2_calibrated.pth")
+        else "model_config.json"
+    )
+    verified_class_names = []
+    ood_version = "v1_energy_mc"
+    feature_bank_samples = 0
+    if config_path.is_file():
+        try:
+            cfg = json.loads(config_path.read_text(encoding="utf-8"))
+            verified_class_names = cfg.get("class_names", [])
+            ood_version = (cfg.get("ood_params") or {}).get("version", ood_version)
+            feature_bank_samples = int(
+                (cfg.get("feature_bank_summary") or {}).get("num_reference_samples", 0)
+            )
+        except (OSError, ValueError):
+            verified_class_names = []
+
+    return jsonify(
+        {
+            "model_ready": model_ready,
+            "model_status": model_meta.model_status,
+            "model_name": model_meta.model_name,
+            "architecture": model_meta.architecture,
+            "model_version": model_meta.model_version,
+            "weights_present": weights_exist,
+            "calibration_temperature": model_meta.calibration_temperature,
+            "ood_threshold": model_meta.ood_threshold,
+            "ood_version": ood_version,
+            "feature_bank_samples": feature_bank_samples,
+            "validation_metrics": model_meta.get_metrics_dict(),
+            "dataset_status": dataset_meta.dataset_status if dataset_meta else "not_configured",
+            "verified_classes": (
+                dataset_meta.number_of_verified_classes if dataset_meta else 0
+            ),
+            "verified_class_names": verified_class_names,
+        }
+    )
+
+
+@system_bp.get("/dataset/status")
+def public_dataset_status():
+    dataset_meta = DatasetMetadata.query.first()
+    if not dataset_meta:
+        return jsonify(
+            {
+                "dataset_ready": False,
+                "dataset_status": "not_configured",
+                "dataset_name": "MedBin",
+                "verified_classes": 0,
+            }
+        )
+
+    ds_path = Path(dataset_meta.dataset_path)
+    cfg_path = ds_path.parent / "dataset_config.json"
+    extra = {}
+    if cfg_path.is_file():
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            processed_path = Path(cfg.get("processed_dataset_path", ""))
+            extra = {
+                "number_of_images": cfg.get("number_of_images", 0),
+                "number_of_annotations": cfg.get("number_of_annotations", 0),
+                "who_waste_groups": cfg.get("who_waste_groups", []),
+                "processed_dataset_ready": (processed_path / "train").is_dir()
+                and (processed_path / "valid").is_dir()
+                and (processed_path / "test").is_dir(),
+            }
+        except (OSError, ValueError):
+            extra = {}
+
+    return jsonify(
+        {
+            "dataset_ready": dataset_meta.dataset_status == "verified" and ds_path.is_dir(),
+            "dataset_status": dataset_meta.dataset_status,
+            "dataset_name": dataset_meta.dataset_name,
+            "dataset_version": dataset_meta.dataset_version,
+            "verified_classes": dataset_meta.number_of_verified_classes,
+            "notes": dataset_meta.notes,
+            **extra,
+        }
+    )

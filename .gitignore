@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python / Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment variables & secrets
+.env
+.env.local
+frontend/.env
+backend/.env
+
+# Database & local runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+backend/instance/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/gradcam/*
+!backend/gradcam/.gitkeep
+backend/models/*.pth
+backend/models/*.pt
+!backend/models/.gitkeep
+
+# Datasets & large ML artifacts
+ml_training/dataset/*
+!ml_training/dataset/.gitkeep
+!ml_training/dataset/README.md
+ml_training/processed_dataset/
+ml_training/processed_dataset_v2/
+ml_training/processed_dataset_p1/
+backups/
+data/*
+!data/.gitkeep
+!data/debug_known/
+!data/debug_unknown/
+data/debug_known/*
+!data/debug_known/.gitkeep
+data/debug_unknown/*
+!data/debug_unknown/.gitkeep
+*.pth
+*.pt
+*.onnx
+*.h5
+*.ckpt
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
