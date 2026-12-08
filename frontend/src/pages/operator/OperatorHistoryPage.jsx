@@ -3,6 +3,7 @@ import { Download, Eye, RefreshCw, Search, UploadCloud } from 'lucide-react';
 import { fetchOperatorPredictions } from '../../services/operatorService';
 import {
   exportPredictionsToCsv,
+  formatPredictedClassLabel,
   getNormalizedDecisionLabel,
 } from '../../utils/analyticsHelpers';
 import { formatDateTime, formatDecimal, formatPercent } from '../../utils/formatters';
@@ -114,7 +115,7 @@ export function OperatorHistoryPage() {
         </button>
       ),
     },
-    { key: 'predicted_class', label: 'Predicted Class', render: (r) => r.predicted_class || 'Rejected (Unknown)' },
+    { key: 'predicted_class', label: 'Predicted Class', render: (r) => formatPredictedClassLabel(r) },
     { key: 'waste_category', label: 'Waste Stream', render: (r) => r.waste_category || '—' },
     {
       key: 'calibrated_confidence',

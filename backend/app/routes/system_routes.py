@@ -82,6 +82,11 @@ def public_model_status():
         except (OSError, ValueError):
             verified_class_names = []
 
+    import torch
+
+    cuda_available = bool(torch.cuda.is_available())
+    loaded_svc = current_app.extensions.get("safe_sort_prediction_service")
+
     return jsonify(
         {
             "model_ready": model_ready,
@@ -100,6 +105,31 @@ def public_model_status():
                 dataset_meta.number_of_verified_classes if dataset_meta else 0
             ),
             "verified_class_names": verified_class_names,
+            "compute_device": {
+                "cuda_available": cuda_available,
+                "active_device": (
+                    str(loaded_svc._device)
+                    if loaded_svc is not None
+                    else ("cuda" if cuda_available else "cpu")
+                ),
+                "device_name": (
+                    torch.cuda.get_device_name(0) if cuda_available else "CPU"
+                ),
+            },
+            "feature_flags": {
+                "USE_ROBUST_FOREGROUND_PREPROCESSING": bool(
+                    current_app.config.get("USE_ROBUST_FOREGROUND_PREPROCESSING", False)
+                ),
+                "USE_FOREGROUND_AWARE_QUALITY": bool(
+                    current_app.config.get("USE_FOREGROUND_AWARE_QUALITY", False)
+                ),
+                "USE_CALIBRATED_THRESHOLDS": bool(
+                    current_app.config.get("USE_CALIBRATED_THRESHOLDS", False)
+                ),
+                "USE_GPU_KNN_AND_BATCHED_MC": bool(
+                    current_app.config.get("USE_GPU_KNN_AND_BATCHED_MC", True)
+                ),
+            },
         }
     )
 

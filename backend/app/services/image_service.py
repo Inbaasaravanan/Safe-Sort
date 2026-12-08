@@ -22,6 +22,10 @@ def save_validated_upload(file_storage, upload_dir: str | Path) -> tuple[str, Pa
     saved_path = dest_dir / stored_name
     file_storage.save(saved_path)
 
+    if not saved_path.exists() or saved_path.stat().st_size == 0:
+        saved_path.unlink(missing_ok=True)
+        raise ValueError("Uploaded image file is empty (0 bytes).")
+
     try:
         rgb_image = validate_and_load_rgb(saved_path)
     except ValueError:

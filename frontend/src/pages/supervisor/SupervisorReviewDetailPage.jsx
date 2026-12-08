@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { fetchPredictionDetail } from '../../services/operatorService';
 import { submitReviewDecision } from '../../services/reviewerService';
 import { fetchModelStatus } from '../../services/systemService';
+import { formatPredictedClassLabel } from '../../utils/analyticsHelpers';
 import { formatDateTime, formatDecimal, formatPercent } from '../../utils/formatters';
 import { AuthorizedImage } from '../../components/common/AuthorizedImage';
 import {
@@ -156,7 +157,7 @@ export function SupervisorReviewDetailPage() {
             <div className="clinical-kv-grid">
               <div className="clinical-kv-cell">
                 <span className="clinical-kv-label">Predicted Class</span>
-                <span className="clinical-kv-value">{prediction?.predicted_class || 'Rejected (Unknown)'}</span>
+                <span className="clinical-kv-value">{formatPredictedClassLabel(prediction)}</span>
               </div>
               <div className="clinical-kv-cell">
                 <span className="clinical-kv-label">Waste Group</span>

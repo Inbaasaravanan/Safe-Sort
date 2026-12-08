@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { DECISION_META, ROLES, ROLE_NAV_ITEMS } from '../src/utils/constants.js';
 import {
   buildPredictionAnalytics,
+  formatPredictedClassLabel,
   getNormalizedDecisionLabel,
 } from '../src/utils/analyticsHelpers.js';
 import { formatDateTime, formatDecimal, formatPercent } from '../src/utils/formatters.js';
@@ -92,4 +93,8 @@ test('analytics helpers aggregate real predictions accurately and include operat
   assert.equal(agg.rejectUnknownCount, 1);
   assert.equal(agg.manualReviewCount, 1);
   assert.equal(agg.dailyTrends.length, 2);
+
+  assert.equal(formatPredictedClassLabel({ predicted_class: 'syringe', final_decision: 'ACCEPT' }), 'syringe');
+  assert.equal(formatPredictedClassLabel({ predicted_class: null, final_decision: 'REJECT-UNKNOWN' }), 'Rejected (Unknown / OOD)');
+  assert.equal(formatPredictedClassLabel({ predicted_class: null, final_decision: 'HUMAN REVIEW' }), 'Withheld (Manual Review)');
 });

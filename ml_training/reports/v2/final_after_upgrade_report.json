@@ -1,0 +1,1753 @@
+{
+  "device_used": "cuda",
+  "calibrated_thresholds_used": {
+    "calibration_policy": "validation_joint_calibrated_v2",
+    "calibrated_strictly_on": "ml_training/processed_dataset/valid (n=719) + synth_far_ood (n=150)",
+    "source_checkpoint": "backend/models/v2/efficientnet_b0_medbin_v2_calibrated.pth",
+    "c_rej": 2.0,
+    "accept_confidence_min": 0.68,
+    "min_top2_margin": 0.14,
+    "max_acceptable_mi": 0.125,
+    "tau_knn": 0.519313,
+    "tau_knn_hard": 0.425,
+    "tau_ood_familiarity": -1.695244,
+    "tau_ood_familiarity_hard": -2.15,
+    "tau_reliability_v2": -1.794287,
+    "s_e_threshold": 1.237407,
+    "tau_norm_ent_p95": 0.54141,
+    "notes": "Jointly calibrated on validation ID quantiles (4th-5th pct) paired with non-double-counted strong-OOD rule requiring k-NN mismatch. Hazard cost matrix DEFAULT_COST_MATRIX and c_rej=2.0 preserved unchanged."
+  },
+  "test_original_after": {
+    "n_samples": 743,
+    "top1_accuracy": 0.9179,
+    "decision_counts": {
+      "ACCEPT": 603,
+      "HUMAN REVIEW": 130,
+      "REJECT-UNKNOWN": 10
+    },
+    "case_counts": {
+      "CASE_A_ACCEPTED": 603,
+      "CASE_D_UNCERTAIN_REVIEW": 67,
+      "CASE_D_UNCERTAIN_QUALITY": 42,
+      "CASE_C_UNSUPPORTED_OR_CROSS_DOMAIN": 21,
+      "CASE_B_OOD_UNKNOWN": 10
+    },
+    "accept_rate": 0.8116,
+    "human_review_rate": 0.175,
+    "reject_unknown_rate": 0.0135,
+    "selective_accuracy": 0.9784,
+    "accepted_mean_expected_cost": 0.191,
+    "fg_activation_rate": 0.0,
+    "signal_means": {
+      "cal_conf": 0.8769,
+      "knn_sim": 0.7072,
+      "s_e": 4.8013,
+      "mi": 0.0215
+    },
+    "safety_critical_errors": [
+      {
+        "sample_idx": 500,
+        "true_class": "plastic_medical_bag",
+        "true_group": "Infectious",
+        "pred_class": "drug_packaging",
+        "pred_group": "Pharmaceutical",
+        "cal_conf": 0.7859,
+        "knn_sim": 0.5807,
+        "expected_cost": 0.9103
+      },
+      {
+        "sample_idx": 672,
+        "true_class": "transferpettor_glass",
+        "true_group": "Sharps",
+        "pred_class": "tweezer_metal",
+        "pred_group": "Infectious",
+        "cal_conf": 0.916,
+        "knn_sim": 0.7019,
+        "expected_cost": 0.344
+      },
+      {
+        "sample_idx": 700,
+        "true_class": "tweezer_metal",
+        "true_group": "Infectious",
+        "pred_class": "pill",
+        "pred_group": "Pharmaceutical",
+        "cal_conf": 0.7206,
+        "knn_sim": 0.55,
+        "expected_cost": 0.9872
+      }
+    ],
+    "top_confusions": [
+      {
+        "true": "plastic_medical_bag",
+        "pred": "medical_gloves",
+        "count": 2
+      },
+      {
+        "true": "scalpel",
+        "pred": "tweezer_metal",
+        "count": 2
+      },
+      {
+        "true": "syringe",
+        "pred": "harris_uni_core_cap",
+        "count": 2
+      },
+      {
+        "true": "syringe",
+        "pred": "covid_buffer",
+        "count": 2
+      },
+      {
+        "true": "transferpettor_glass",
+        "pred": "tweezer_metal",
+        "count": 2
+      },
+      {
+        "true": "tweezer_metal",
+        "pred": "tweezer_plastic",
+        "count": 2
+      },
+      {
+        "true": "tweezer_metal",
+        "pred": "scalpel",
+        "count": 2
+      },
+      {
+        "true": "tweezer_metal",
+        "pred": "pill",
+        "count": 2
+      },
+      {
+        "true": "Bloody_objects",
+        "pred": "tweezer_plastic",
+        "count": 1
+      },
+      {
+        "true": "Bloody_objects",
+        "pred": "medical_gloves",
+        "count": 1
+      }
+    ],
+    "gate_ablation": {
+      "quality_not_suitable": {
+        "fire_count": 68,
+        "fire_rate": 0.0915,
+        "accept_rate_if_removed": 0.8721,
+        "delta_accept_rate": 0.0606,
+        "sel_acc_if_removed": 0.9769
+      },
+      "low_cal_conf": {
+        "fire_count": 90,
+        "fire_rate": 0.1211,
+        "accept_rate_if_removed": 0.8398,
+        "delta_accept_rate": 0.0283,
+        "sel_acc_if_removed": 0.9728
+      },
+      "ev_energy_and_mild_conf": {
+        "fire_count": 7,
+        "fire_rate": 0.0094,
+        "accept_rate_if_removed": 0.8116,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9784
+      },
+      "low_reliability_v2": {
+        "fire_count": 29,
+        "fire_rate": 0.039,
+        "accept_rate_if_removed": 0.8116,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9784
+      },
+      "ev_knn_low": {
+        "fire_count": 24,
+        "fire_rate": 0.0323,
+        "accept_rate_if_removed": 0.8156,
+        "delta_accept_rate": 0.004,
+        "sel_acc_if_removed": 0.9769
+      },
+      "high_mi": {
+        "fire_count": 12,
+        "fire_rate": 0.0162,
+        "accept_rate_if_removed": 0.8116,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9784
+      },
+      "ev_fam_breach": {
+        "fire_count": 32,
+        "fire_rate": 0.0431,
+        "accept_rate_if_removed": 0.8116,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9784
+      },
+      "high_expected_cost": {
+        "fire_count": 30,
+        "fire_rate": 0.0404,
+        "accept_rate_if_removed": 0.8116,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9784
+      },
+      "ev_knn_hard": {
+        "fire_count": 0,
+        "fire_rate": 0.0,
+        "accept_rate_if_removed": 0.8116,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9784
+      },
+      "ev_fam_deep_conf": {
+        "fire_count": 9,
+        "fire_rate": 0.0121,
+        "accept_rate_if_removed": 0.8116,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9784
+      },
+      "low_top2_margin": {
+        "fire_count": 29,
+        "fire_rate": 0.039,
+        "accept_rate_if_removed": 0.8116,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9784
+      }
+    },
+    "per_class": {
+      "Bloody_objects": {
+        "who_group": "Infectious",
+        "support": 15,
+        "data_limited": true,
+        "top1_accuracy": 0.8667,
+        "accept_count": 11,
+        "accept_rate": 0.7333,
+        "accept_wilson_95ci": [
+          0.4805,
+          0.891
+        ],
+        "human_review_rate": 0.2667,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 0.9091
+      },
+      "Electronic_thermometer": {
+        "who_group": "General",
+        "support": 12,
+        "data_limited": true,
+        "top1_accuracy": 0.9167,
+        "accept_count": 11,
+        "accept_rate": 0.9167,
+        "accept_wilson_95ci": [
+          0.6461,
+          0.9851
+        ],
+        "human_review_rate": 0.0833,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "Mask": {
+        "who_group": "Infectious",
+        "support": 25,
+        "data_limited": true,
+        "top1_accuracy": 0.96,
+        "accept_count": 23,
+        "accept_rate": 0.92,
+        "accept_wilson_95ci": [
+          0.7503,
+          0.9778
+        ],
+        "human_review_rate": 0.08,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "N95": {
+        "who_group": "Infectious",
+        "support": 24,
+        "data_limited": true,
+        "top1_accuracy": 0.9583,
+        "accept_count": 23,
+        "accept_rate": 0.9583,
+        "accept_wilson_95ci": [
+          0.7976,
+          0.9926
+        ],
+        "human_review_rate": 0.0417,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "Oxygen_cylinder": {
+        "who_group": "General",
+        "support": 10,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 10,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.7225,
+          1.0
+        ],
+        "human_review_rate": 0.0,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "Radioactive_objects": {
+        "who_group": "Radioactive",
+        "support": 4,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 4,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.5101,
+          1.0
+        ],
+        "human_review_rate": 0.0,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "bandage": {
+        "who_group": "Infectious",
+        "support": 13,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 8,
+        "accept_rate": 0.6154,
+        "accept_wilson_95ci": [
+          0.3552,
+          0.8229
+        ],
+        "human_review_rate": 0.3846,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "blade": {
+        "who_group": "Sharps",
+        "support": 10,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 10,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.7225,
+          1.0
+        ],
+        "human_review_rate": 0.0,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "capsule": {
+        "who_group": "Pharmaceutical",
+        "support": 22,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 15,
+        "accept_rate": 0.6818,
+        "accept_wilson_95ci": [
+          0.4732,
+          0.8364
+        ],
+        "human_review_rate": 0.3182,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "cotton_swab": {
+        "who_group": "Infectious",
+        "support": 28,
+        "data_limited": true,
+        "top1_accuracy": 0.9643,
+        "accept_count": 25,
+        "accept_rate": 0.8929,
+        "accept_wilson_95ci": [
+          0.728,
+          0.9629
+        ],
+        "human_review_rate": 0.1071,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "covid_buffer": {
+        "who_group": "Infectious",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.8571,
+        "accept_count": 11,
+        "accept_rate": 0.7857,
+        "accept_wilson_95ci": [
+          0.5241,
+          0.9243
+        ],
+        "human_review_rate": 0.1429,
+        "reject_unknown_rate": 0.0714,
+        "selective_accuracy": 1.0
+      },
+      "covid_buffer_box": {
+        "who_group": "General",
+        "support": 12,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 12,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.7575,
+          1.0
+        ],
+        "human_review_rate": 0.0,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "covid_test_case": {
+        "who_group": "Infectious",
+        "support": 21,
+        "data_limited": true,
+        "top1_accuracy": 0.9524,
+        "accept_count": 20,
+        "accept_rate": 0.9524,
+        "accept_wilson_95ci": [
+          0.7733,
+          0.9915
+        ],
+        "human_review_rate": 0.0476,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 0.95
+      },
+      "drug_packaging": {
+        "who_group": "Pharmaceutical",
+        "support": 34,
+        "data_limited": false,
+        "top1_accuracy": 0.9412,
+        "accept_count": 30,
+        "accept_rate": 0.8824,
+        "accept_wilson_95ci": [
+          0.7338,
+          0.9533
+        ],
+        "human_review_rate": 0.1176,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "gauze": {
+        "who_group": "Infectious",
+        "support": 13,
+        "data_limited": true,
+        "top1_accuracy": 0.8462,
+        "accept_count": 8,
+        "accept_rate": 0.6154,
+        "accept_wilson_95ci": [
+          0.3552,
+          0.8229
+        ],
+        "human_review_rate": 0.3846,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "glass_bottle": {
+        "who_group": "Sharps",
+        "support": 13,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 13,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.7719,
+          1.0
+        ],
+        "human_review_rate": 0.0,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "harris_uni_core": {
+        "who_group": "Infectious",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.9286,
+        "accept_count": 12,
+        "accept_rate": 0.8571,
+        "accept_wilson_95ci": [
+          0.6006,
+          0.9599
+        ],
+        "human_review_rate": 0.1429,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "harris_uni_core_cap": {
+        "who_group": "Infectious",
+        "support": 12,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 11,
+        "accept_rate": 0.9167,
+        "accept_wilson_95ci": [
+          0.6461,
+          0.9851
+        ],
+        "human_review_rate": 0.0833,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "iodine_swab": {
+        "who_group": "Infectious",
+        "support": 10,
+        "data_limited": true,
+        "top1_accuracy": 0.9,
+        "accept_count": 7,
+        "accept_rate": 0.7,
+        "accept_wilson_95ci": [
+          0.3968,
+          0.8922
+        ],
+        "human_review_rate": 0.3,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "medical_gloves": {
+        "who_group": "Infectious",
+        "support": 43,
+        "data_limited": false,
+        "top1_accuracy": 0.9302,
+        "accept_count": 28,
+        "accept_rate": 0.6512,
+        "accept_wilson_95ci": [
+          0.5017,
+          0.7758
+        ],
+        "human_review_rate": 0.3488,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "medical_infusion_bag": {
+        "who_group": "Infectious",
+        "support": 16,
+        "data_limited": true,
+        "top1_accuracy": 0.875,
+        "accept_count": 15,
+        "accept_rate": 0.9375,
+        "accept_wilson_95ci": [
+          0.7167,
+          0.9889
+        ],
+        "human_review_rate": 0.0625,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 0.8667
+      },
+      "mercury_thermometer": {
+        "who_group": "Sharps",
+        "support": 11,
+        "data_limited": true,
+        "top1_accuracy": 0.9091,
+        "accept_count": 10,
+        "accept_rate": 0.9091,
+        "accept_wilson_95ci": [
+          0.6226,
+          0.9838
+        ],
+        "human_review_rate": 0.0909,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "needle": {
+        "who_group": "Sharps",
+        "support": 11,
+        "data_limited": true,
+        "top1_accuracy": 0.6364,
+        "accept_count": 7,
+        "accept_rate": 0.6364,
+        "accept_wilson_95ci": [
+          0.3538,
+          0.8483
+        ],
+        "human_review_rate": 0.2727,
+        "reject_unknown_rate": 0.0909,
+        "selective_accuracy": 1.0
+      },
+      "paperbox": {
+        "who_group": "General",
+        "support": 41,
+        "data_limited": false,
+        "top1_accuracy": 0.9756,
+        "accept_count": 33,
+        "accept_rate": 0.8049,
+        "accept_wilson_95ci": [
+          0.6599,
+          0.8977
+        ],
+        "human_review_rate": 0.122,
+        "reject_unknown_rate": 0.0732,
+        "selective_accuracy": 1.0
+      },
+      "pill": {
+        "who_group": "Pharmaceutical",
+        "support": 44,
+        "data_limited": false,
+        "top1_accuracy": 1.0,
+        "accept_count": 28,
+        "accept_rate": 0.6364,
+        "accept_wilson_95ci": [
+          0.4887,
+          0.7622
+        ],
+        "human_review_rate": 0.3636,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "plastic_medical_bag": {
+        "who_group": "Infectious",
+        "support": 31,
+        "data_limited": false,
+        "top1_accuracy": 0.7742,
+        "accept_count": 21,
+        "accept_rate": 0.6774,
+        "accept_wilson_95ci": [
+          0.5014,
+          0.8143
+        ],
+        "human_review_rate": 0.2903,
+        "reject_unknown_rate": 0.0323,
+        "selective_accuracy": 0.9524
+      },
+      "plastic_medical_bottle": {
+        "who_group": "Pharmaceutical",
+        "support": 31,
+        "data_limited": false,
+        "top1_accuracy": 0.9355,
+        "accept_count": 26,
+        "accept_rate": 0.8387,
+        "accept_wilson_95ci": [
+          0.6737,
+          0.9291
+        ],
+        "human_review_rate": 0.1613,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "reagent_tube": {
+        "who_group": "Infectious",
+        "support": 38,
+        "data_limited": false,
+        "top1_accuracy": 0.9737,
+        "accept_count": 37,
+        "accept_rate": 0.9737,
+        "accept_wilson_95ci": [
+          0.8651,
+          0.9953
+        ],
+        "human_review_rate": 0.0263,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 0.973
+      },
+      "reagent_tube_cap": {
+        "who_group": "Infectious",
+        "support": 36,
+        "data_limited": false,
+        "top1_accuracy": 0.9722,
+        "accept_count": 34,
+        "accept_rate": 0.9444,
+        "accept_wilson_95ci": [
+          0.8186,
+          0.9846
+        ],
+        "human_review_rate": 0.0556,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 0.9706
+      },
+      "scalpel": {
+        "who_group": "Sharps",
+        "support": 11,
+        "data_limited": true,
+        "top1_accuracy": 0.6364,
+        "accept_count": 6,
+        "accept_rate": 0.5455,
+        "accept_wilson_95ci": [
+          0.2801,
+          0.7873
+        ],
+        "human_review_rate": 0.2727,
+        "reject_unknown_rate": 0.1818,
+        "selective_accuracy": 1.0
+      },
+      "single_channel_pipette": {
+        "who_group": "Infectious",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.9286,
+        "accept_count": 14,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.7847,
+          1.0
+        ],
+        "human_review_rate": 0.0,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 0.9286
+      },
+      "syringe": {
+        "who_group": "Sharps",
+        "support": 33,
+        "data_limited": false,
+        "top1_accuracy": 0.8485,
+        "accept_count": 23,
+        "accept_rate": 0.697,
+        "accept_wilson_95ci": [
+          0.5266,
+          0.8262
+        ],
+        "human_review_rate": 0.2727,
+        "reject_unknown_rate": 0.0303,
+        "selective_accuracy": 1.0
+      },
+      "transferpettor_glass": {
+        "who_group": "Sharps",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.7143,
+        "accept_count": 8,
+        "accept_rate": 0.5714,
+        "accept_wilson_95ci": [
+          0.3259,
+          0.7862
+        ],
+        "human_review_rate": 0.4286,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 0.75
+      },
+      "transferpettor_plastic": {
+        "who_group": "Infectious",
+        "support": 13,
+        "data_limited": true,
+        "top1_accuracy": 0.9231,
+        "accept_count": 9,
+        "accept_rate": 0.6923,
+        "accept_wilson_95ci": [
+          0.4237,
+          0.8732
+        ],
+        "human_review_rate": 0.3077,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "tweezer_metal": {
+        "who_group": "Infectious",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.5714,
+        "accept_count": 11,
+        "accept_rate": 0.7857,
+        "accept_wilson_95ci": [
+          0.5241,
+          0.9243
+        ],
+        "human_review_rate": 0.1429,
+        "reject_unknown_rate": 0.0714,
+        "selective_accuracy": 0.7273
+      },
+      "tweezer_plastic": {
+        "who_group": "Infectious",
+        "support": 20,
+        "data_limited": true,
+        "top1_accuracy": 0.95,
+        "accept_count": 16,
+        "accept_rate": 0.8,
+        "accept_wilson_95ci": [
+          0.584,
+          0.9193
+        ],
+        "human_review_rate": 0.2,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "unguent": {
+        "who_group": "Pharmaceutical",
+        "support": 16,
+        "data_limited": true,
+        "top1_accuracy": 0.875,
+        "accept_count": 13,
+        "accept_rate": 0.8125,
+        "accept_wilson_95ci": [
+          0.5699,
+          0.9341
+        ],
+        "human_review_rate": 0.1875,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      }
+    }
+  },
+  "test_synthetic_composite_after": {
+    "n_samples": 743,
+    "top1_accuracy": 0.716,
+    "decision_counts": {
+      "HUMAN REVIEW": 224,
+      "ACCEPT": 350,
+      "REJECT-UNKNOWN": 169
+    },
+    "case_counts": {
+      "CASE_C_UNSUPPORTED_OR_CROSS_DOMAIN": 95,
+      "CASE_A_ACCEPTED": 350,
+      "CASE_D_UNCERTAIN_REVIEW": 105,
+      "CASE_B_OOD_UNKNOWN": 169,
+      "CASE_D_UNCERTAIN_QUALITY": 24
+    },
+    "accept_rate": 0.4711,
+    "human_review_rate": 0.3015,
+    "reject_unknown_rate": 0.2275,
+    "selective_accuracy": 0.9714,
+    "accepted_mean_expected_cost": 0.3157,
+    "fg_activation_rate": 0.9569,
+    "signal_means": {
+      "cal_conf": 0.6699,
+      "knn_sim": 0.5562,
+      "s_e": 3.2571,
+      "mi": 0.0524
+    },
+    "safety_critical_errors": [
+      {
+        "sample_idx": 477,
+        "true_class": "plastic_medical_bag",
+        "true_group": "Infectious",
+        "pred_class": "paperbox",
+        "pred_group": "General",
+        "cal_conf": 0.8812,
+        "knn_sim": 0.5392,
+        "expected_cost": 0.9463
+      },
+      {
+        "sample_idx": 500,
+        "true_class": "plastic_medical_bag",
+        "true_group": "Infectious",
+        "pred_class": "drug_packaging",
+        "pred_group": "Pharmaceutical",
+        "cal_conf": 0.6942,
+        "knn_sim": 0.5395,
+        "expected_cost": 1.198
+      },
+      {
+        "sample_idx": 661,
+        "true_class": "syringe",
+        "true_group": "Sharps",
+        "pred_class": "Mask",
+        "pred_group": "Infectious",
+        "cal_conf": 0.9988,
+        "knn_sim": 0.6375,
+        "expected_cost": 0.0023
+      }
+    ],
+    "top_confusions": [
+      {
+        "true": "transferpettor_glass",
+        "pred": "tweezer_plastic",
+        "count": 5
+      },
+      {
+        "true": "syringe",
+        "pred": "Mask",
+        "count": 4
+      },
+      {
+        "true": "cotton_swab",
+        "pred": "tweezer_metal",
+        "count": 3
+      },
+      {
+        "true": "iodine_swab",
+        "pred": "cotton_swab",
+        "count": 3
+      },
+      {
+        "true": "medical_gloves",
+        "pred": "tweezer_metal",
+        "count": 3
+      },
+      {
+        "true": "medical_gloves",
+        "pred": "Bloody_objects",
+        "count": 3
+      },
+      {
+        "true": "medical_infusion_bag",
+        "pred": "unguent",
+        "count": 3
+      },
+      {
+        "true": "pill",
+        "pred": "paperbox",
+        "count": 3
+      },
+      {
+        "true": "plastic_medical_bag",
+        "pred": "Mask",
+        "count": 3
+      },
+      {
+        "true": "plastic_medical_bag",
+        "pred": "paperbox",
+        "count": 3
+      }
+    ],
+    "gate_ablation": {
+      "quality_not_suitable": {
+        "fire_count": 24,
+        "fire_rate": 0.0323,
+        "accept_rate_if_removed": 0.4778,
+        "delta_accept_rate": 0.0067,
+        "sel_acc_if_removed": 0.969
+      },
+      "loc_uncertain_low_knn": {
+        "fire_count": 29,
+        "fire_rate": 0.039,
+        "accept_rate_if_removed": 0.4711,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9714
+      },
+      "low_cal_conf": {
+        "fire_count": 326,
+        "fire_rate": 0.4388,
+        "accept_rate_if_removed": 0.5249,
+        "delta_accept_rate": 0.0538,
+        "sel_acc_if_removed": 0.9538
+      },
+      "ev_energy_and_mild_conf": {
+        "fire_count": 68,
+        "fire_rate": 0.0915,
+        "accept_rate_if_removed": 0.4711,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9714
+      },
+      "low_reliability_v2": {
+        "fire_count": 227,
+        "fire_rate": 0.3055,
+        "accept_rate_if_removed": 0.4711,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9714
+      },
+      "ev_knn_low": {
+        "fire_count": 300,
+        "fire_rate": 0.4038,
+        "accept_rate_if_removed": 0.5087,
+        "delta_accept_rate": 0.0377,
+        "sel_acc_if_removed": 0.9497
+      },
+      "high_mi": {
+        "fire_count": 46,
+        "fire_rate": 0.0619,
+        "accept_rate_if_removed": 0.4711,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9714
+      },
+      "ev_fam_breach": {
+        "fire_count": 278,
+        "fire_rate": 0.3742,
+        "accept_rate_if_removed": 0.4724,
+        "delta_accept_rate": 0.0013,
+        "sel_acc_if_removed": 0.9687
+      },
+      "high_expected_cost": {
+        "fire_count": 110,
+        "fire_rate": 0.148,
+        "accept_rate_if_removed": 0.4778,
+        "delta_accept_rate": 0.0067,
+        "sel_acc_if_removed": 0.9718
+      },
+      "ev_knn_hard": {
+        "fire_count": 73,
+        "fire_rate": 0.0983,
+        "accept_rate_if_removed": 0.4711,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9714
+      },
+      "ev_fam_deep_conf": {
+        "fire_count": 168,
+        "fire_rate": 0.2261,
+        "accept_rate_if_removed": 0.4711,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9714
+      },
+      "low_top2_margin": {
+        "fire_count": 146,
+        "fire_rate": 0.1965,
+        "accept_rate_if_removed": 0.4711,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": 0.9714
+      }
+    },
+    "per_class": {
+      "Bloody_objects": {
+        "who_group": "Infectious",
+        "support": 15,
+        "data_limited": true,
+        "top1_accuracy": 0.6,
+        "accept_count": 9,
+        "accept_rate": 0.6,
+        "accept_wilson_95ci": [
+          0.3575,
+          0.8018
+        ],
+        "human_review_rate": 0.4,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 0.7778
+      },
+      "Electronic_thermometer": {
+        "who_group": "General",
+        "support": 12,
+        "data_limited": true,
+        "top1_accuracy": 0.9167,
+        "accept_count": 6,
+        "accept_rate": 0.5,
+        "accept_wilson_95ci": [
+          0.2538,
+          0.7462
+        ],
+        "human_review_rate": 0.4167,
+        "reject_unknown_rate": 0.0833,
+        "selective_accuracy": 1.0
+      },
+      "Mask": {
+        "who_group": "Infectious",
+        "support": 25,
+        "data_limited": true,
+        "top1_accuracy": 0.68,
+        "accept_count": 9,
+        "accept_rate": 0.36,
+        "accept_wilson_95ci": [
+          0.2025,
+          0.5548
+        ],
+        "human_review_rate": 0.32,
+        "reject_unknown_rate": 0.32,
+        "selective_accuracy": 1.0
+      },
+      "N95": {
+        "who_group": "Infectious",
+        "support": 24,
+        "data_limited": true,
+        "top1_accuracy": 0.9167,
+        "accept_count": 16,
+        "accept_rate": 0.6667,
+        "accept_wilson_95ci": [
+          0.4671,
+          0.8203
+        ],
+        "human_review_rate": 0.2083,
+        "reject_unknown_rate": 0.125,
+        "selective_accuracy": 1.0
+      },
+      "Oxygen_cylinder": {
+        "who_group": "General",
+        "support": 10,
+        "data_limited": true,
+        "top1_accuracy": 0.9,
+        "accept_count": 7,
+        "accept_rate": 0.7,
+        "accept_wilson_95ci": [
+          0.3968,
+          0.8922
+        ],
+        "human_review_rate": 0.2,
+        "reject_unknown_rate": 0.1,
+        "selective_accuracy": 1.0
+      },
+      "Radioactive_objects": {
+        "who_group": "Radioactive",
+        "support": 4,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 2,
+        "accept_rate": 0.5,
+        "accept_wilson_95ci": [
+          0.15,
+          0.85
+        ],
+        "human_review_rate": 0.25,
+        "reject_unknown_rate": 0.25,
+        "selective_accuracy": 1.0
+      },
+      "bandage": {
+        "who_group": "Infectious",
+        "support": 13,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 7,
+        "accept_rate": 0.5385,
+        "accept_wilson_95ci": [
+          0.2914,
+          0.7679
+        ],
+        "human_review_rate": 0.3077,
+        "reject_unknown_rate": 0.1538,
+        "selective_accuracy": 1.0
+      },
+      "blade": {
+        "who_group": "Sharps",
+        "support": 10,
+        "data_limited": true,
+        "top1_accuracy": 0.9,
+        "accept_count": 4,
+        "accept_rate": 0.4,
+        "accept_wilson_95ci": [
+          0.1682,
+          0.6873
+        ],
+        "human_review_rate": 0.4,
+        "reject_unknown_rate": 0.2,
+        "selective_accuracy": 1.0
+      },
+      "capsule": {
+        "who_group": "Pharmaceutical",
+        "support": 22,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 15,
+        "accept_rate": 0.6818,
+        "accept_wilson_95ci": [
+          0.4732,
+          0.8364
+        ],
+        "human_review_rate": 0.2273,
+        "reject_unknown_rate": 0.0909,
+        "selective_accuracy": 1.0
+      },
+      "cotton_swab": {
+        "who_group": "Infectious",
+        "support": 28,
+        "data_limited": true,
+        "top1_accuracy": 0.3571,
+        "accept_count": 6,
+        "accept_rate": 0.2143,
+        "accept_wilson_95ci": [
+          0.1021,
+          0.3954
+        ],
+        "human_review_rate": 0.3929,
+        "reject_unknown_rate": 0.3929,
+        "selective_accuracy": 1.0
+      },
+      "covid_buffer": {
+        "who_group": "Infectious",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.6429,
+        "accept_count": 5,
+        "accept_rate": 0.3571,
+        "accept_wilson_95ci": [
+          0.1634,
+          0.6124
+        ],
+        "human_review_rate": 0.4286,
+        "reject_unknown_rate": 0.2143,
+        "selective_accuracy": 1.0
+      },
+      "covid_buffer_box": {
+        "who_group": "General",
+        "support": 12,
+        "data_limited": true,
+        "top1_accuracy": 1.0,
+        "accept_count": 10,
+        "accept_rate": 0.8333,
+        "accept_wilson_95ci": [
+          0.552,
+          0.953
+        ],
+        "human_review_rate": 0.1667,
+        "reject_unknown_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      "covid_test_case": {
+        "who_group": "Infectious",
+        "support": 21,
+        "data_limited": true,
+        "top1_accuracy": 0.8571,
+        "accept_count": 15,
+        "accept_rate": 0.7143,
+        "accept_wilson_95ci": [
+          0.5004,
+          0.8619
+        ],
+        "human_review_rate": 0.1905,
+        "reject_unknown_rate": 0.0952,
+        "selective_accuracy": 0.9333
+      },
+      "drug_packaging": {
+        "who_group": "Pharmaceutical",
+        "support": 34,
+        "data_limited": false,
+        "top1_accuracy": 0.8824,
+        "accept_count": 20,
+        "accept_rate": 0.5882,
+        "accept_wilson_95ci": [
+          0.4222,
+          0.7363
+        ],
+        "human_review_rate": 0.2353,
+        "reject_unknown_rate": 0.1765,
+        "selective_accuracy": 1.0
+      },
+      "gauze": {
+        "who_group": "Infectious",
+        "support": 13,
+        "data_limited": true,
+        "top1_accuracy": 0.3846,
+        "accept_count": 2,
+        "accept_rate": 0.1538,
+        "accept_wilson_95ci": [
+          0.0433,
+          0.4223
+        ],
+        "human_review_rate": 0.4615,
+        "reject_unknown_rate": 0.3846,
+        "selective_accuracy": 1.0
+      },
+      "glass_bottle": {
+        "who_group": "Sharps",
+        "support": 13,
+        "data_limited": true,
+        "top1_accuracy": 0.9231,
+        "accept_count": 9,
+        "accept_rate": 0.6923,
+        "accept_wilson_95ci": [
+          0.4237,
+          0.8732
+        ],
+        "human_review_rate": 0.0769,
+        "reject_unknown_rate": 0.2308,
+        "selective_accuracy": 1.0
+      },
+      "harris_uni_core": {
+        "who_group": "Infectious",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.9286,
+        "accept_count": 10,
+        "accept_rate": 0.7143,
+        "accept_wilson_95ci": [
+          0.4535,
+          0.8828
+        ],
+        "human_review_rate": 0.2143,
+        "reject_unknown_rate": 0.0714,
+        "selective_accuracy": 1.0
+      },
+      "harris_uni_core_cap": {
+        "who_group": "Infectious",
+        "support": 12,
+        "data_limited": true,
+        "top1_accuracy": 0.9167,
+        "accept_count": 7,
+        "accept_rate": 0.5833,
+        "accept_wilson_95ci": [
+          0.3195,
+          0.8067
+        ],
+        "human_review_rate": 0.3333,
+        "reject_unknown_rate": 0.0833,
+        "selective_accuracy": 1.0
+      },
+      "iodine_swab": {
+        "who_group": "Infectious",
+        "support": 10,
+        "data_limited": true,
+        "top1_accuracy": 0.6,
+        "accept_count": 4,
+        "accept_rate": 0.4,
+        "accept_wilson_95ci": [
+          0.1682,
+          0.6873
+        ],
+        "human_review_rate": 0.4,
+        "reject_unknown_rate": 0.2,
+        "selective_accuracy": 0.75
+      },
+      "medical_gloves": {
+        "who_group": "Infectious",
+        "support": 43,
+        "data_limited": false,
+        "top1_accuracy": 0.7209,
+        "accept_count": 19,
+        "accept_rate": 0.4419,
+        "accept_wilson_95ci": [
+          0.3043,
+          0.5889
+        ],
+        "human_review_rate": 0.2326,
+        "reject_unknown_rate": 0.3256,
+        "selective_accuracy": 1.0
+      },
+      "medical_infusion_bag": {
+        "who_group": "Infectious",
+        "support": 16,
+        "data_limited": true,
+        "top1_accuracy": 0.5625,
+        "accept_count": 1,
+        "accept_rate": 0.0625,
+        "accept_wilson_95ci": [
+          0.0111,
+          0.2833
+        ],
+        "human_review_rate": 0.25,
+        "reject_unknown_rate": 0.6875,
+        "selective_accuracy": 1.0
+      },
+      "mercury_thermometer": {
+        "who_group": "Sharps",
+        "support": 11,
+        "data_limited": true,
+        "top1_accuracy": 0.8182,
+        "accept_count": 5,
+        "accept_rate": 0.4545,
+        "accept_wilson_95ci": [
+          0.2127,
+          0.7199
+        ],
+        "human_review_rate": 0.2727,
+        "reject_unknown_rate": 0.2727,
+        "selective_accuracy": 1.0
+      },
+      "needle": {
+        "who_group": "Sharps",
+        "support": 11,
+        "data_limited": true,
+        "top1_accuracy": 0.4545,
+        "accept_count": 3,
+        "accept_rate": 0.2727,
+        "accept_wilson_95ci": [
+          0.0975,
+          0.5656
+        ],
+        "human_review_rate": 0.4545,
+        "reject_unknown_rate": 0.2727,
+        "selective_accuracy": 1.0
+      },
+      "paperbox": {
+        "who_group": "General",
+        "support": 41,
+        "data_limited": false,
+        "top1_accuracy": 0.878,
+        "accept_count": 20,
+        "accept_rate": 0.4878,
+        "accept_wilson_95ci": [
+          0.3425,
+          0.6352
+        ],
+        "human_review_rate": 0.439,
+        "reject_unknown_rate": 0.0732,
+        "selective_accuracy": 0.95
+      },
+      "pill": {
+        "who_group": "Pharmaceutical",
+        "support": 44,
+        "data_limited": false,
+        "top1_accuracy": 0.7955,
+        "accept_count": 30,
+        "accept_rate": 0.6818,
+        "accept_wilson_95ci": [
+          0.5344,
+          0.8
+        ],
+        "human_review_rate": 0.1591,
+        "reject_unknown_rate": 0.1591,
+        "selective_accuracy": 1.0
+      },
+      "plastic_medical_bag": {
+        "who_group": "Infectious",
+        "support": 31,
+        "data_limited": false,
+        "top1_accuracy": 0.6129,
+        "accept_count": 11,
+        "accept_rate": 0.3548,
+        "accept_wilson_95ci": [
+          0.2112,
+          0.5305
+        ],
+        "human_review_rate": 0.3548,
+        "reject_unknown_rate": 0.2903,
+        "selective_accuracy": 0.8182
+      },
+      "plastic_medical_bottle": {
+        "who_group": "Pharmaceutical",
+        "support": 31,
+        "data_limited": false,
+        "top1_accuracy": 0.7742,
+        "accept_count": 15,
+        "accept_rate": 0.4839,
+        "accept_wilson_95ci": [
+          0.3197,
+          0.6516
+        ],
+        "human_review_rate": 0.3871,
+        "reject_unknown_rate": 0.129,
+        "selective_accuracy": 1.0
+      },
+      "reagent_tube": {
+        "who_group": "Infectious",
+        "support": 38,
+        "data_limited": false,
+        "top1_accuracy": 0.7368,
+        "accept_count": 18,
+        "accept_rate": 0.4737,
+        "accept_wilson_95ci": [
+          0.3248,
+          0.6274
+        ],
+        "human_review_rate": 0.3947,
+        "reject_unknown_rate": 0.1316,
+        "selective_accuracy": 0.9444
+      },
+      "reagent_tube_cap": {
+        "who_group": "Infectious",
+        "support": 36,
+        "data_limited": false,
+        "top1_accuracy": 0.8611,
+        "accept_count": 25,
+        "accept_rate": 0.6944,
+        "accept_wilson_95ci": [
+          0.5314,
+          0.82
+        ],
+        "human_review_rate": 0.1111,
+        "reject_unknown_rate": 0.1944,
+        "selective_accuracy": 0.96
+      },
+      "scalpel": {
+        "who_group": "Sharps",
+        "support": 11,
+        "data_limited": true,
+        "top1_accuracy": 0.4545,
+        "accept_count": 3,
+        "accept_rate": 0.2727,
+        "accept_wilson_95ci": [
+          0.0975,
+          0.5656
+        ],
+        "human_review_rate": 0.2727,
+        "reject_unknown_rate": 0.4545,
+        "selective_accuracy": 1.0
+      },
+      "single_channel_pipette": {
+        "who_group": "Infectious",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.7143,
+        "accept_count": 6,
+        "accept_rate": 0.4286,
+        "accept_wilson_95ci": [
+          0.2138,
+          0.6741
+        ],
+        "human_review_rate": 0.3571,
+        "reject_unknown_rate": 0.2143,
+        "selective_accuracy": 1.0
+      },
+      "syringe": {
+        "who_group": "Sharps",
+        "support": 33,
+        "data_limited": false,
+        "top1_accuracy": 0.4242,
+        "accept_count": 7,
+        "accept_rate": 0.2121,
+        "accept_wilson_95ci": [
+          0.1068,
+          0.3775
+        ],
+        "human_review_rate": 0.303,
+        "reject_unknown_rate": 0.4848,
+        "selective_accuracy": 0.8571
+      },
+      "transferpettor_glass": {
+        "who_group": "Sharps",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.0714,
+        "accept_count": 0,
+        "accept_rate": 0.0,
+        "accept_wilson_95ci": [
+          0.0,
+          0.2153
+        ],
+        "human_review_rate": 0.5,
+        "reject_unknown_rate": 0.5,
+        "selective_accuracy": null
+      },
+      "transferpettor_plastic": {
+        "who_group": "Infectious",
+        "support": 13,
+        "data_limited": true,
+        "top1_accuracy": 0.3077,
+        "accept_count": 1,
+        "accept_rate": 0.0769,
+        "accept_wilson_95ci": [
+          0.0137,
+          0.3331
+        ],
+        "human_review_rate": 0.6154,
+        "reject_unknown_rate": 0.3077,
+        "selective_accuracy": 1.0
+      },
+      "tweezer_metal": {
+        "who_group": "Infectious",
+        "support": 14,
+        "data_limited": true,
+        "top1_accuracy": 0.2143,
+        "accept_count": 1,
+        "accept_rate": 0.0714,
+        "accept_wilson_95ci": [
+          0.0127,
+          0.3147
+        ],
+        "human_review_rate": 0.5714,
+        "reject_unknown_rate": 0.3571,
+        "selective_accuracy": 1.0
+      },
+      "tweezer_plastic": {
+        "who_group": "Infectious",
+        "support": 20,
+        "data_limited": true,
+        "top1_accuracy": 0.8,
+        "accept_count": 13,
+        "accept_rate": 0.65,
+        "accept_wilson_95ci": [
+          0.4329,
+          0.8188
+        ],
+        "human_review_rate": 0.1,
+        "reject_unknown_rate": 0.25,
+        "selective_accuracy": 1.0
+      },
+      "unguent": {
+        "who_group": "Pharmaceutical",
+        "support": 16,
+        "data_limited": true,
+        "top1_accuracy": 0.625,
+        "accept_count": 9,
+        "accept_rate": 0.5625,
+        "accept_wilson_95ci": [
+          0.3318,
+          0.769
+        ],
+        "human_review_rate": 0.1875,
+        "reject_unknown_rate": 0.25,
+        "selective_accuracy": 1.0
+      }
+    }
+  },
+  "synthetic_far_ood_after": {
+    "n_samples": 150,
+    "top1_accuracy": null,
+    "decision_counts": {
+      "REJECT-UNKNOWN": 88,
+      "HUMAN REVIEW": 62
+    },
+    "case_counts": {
+      "CASE_B_OOD_UNKNOWN": 88,
+      "CASE_D_UNCERTAIN_QUALITY": 56,
+      "CASE_C_UNSUPPORTED_OR_CROSS_DOMAIN": 6
+    },
+    "accept_rate": 0.0,
+    "human_review_rate": 0.4133,
+    "reject_unknown_rate": 0.5867,
+    "selective_accuracy": null,
+    "accepted_mean_expected_cost": 0.0,
+    "fg_activation_rate": 0.2733,
+    "signal_means": {
+      "cal_conf": 0.4218,
+      "knn_sim": 0.3562,
+      "s_e": 3.4785,
+      "mi": 0.0823
+    },
+    "safety_critical_errors": [],
+    "top_confusions": [],
+    "gate_ablation": {
+      "quality_not_suitable": {
+        "fire_count": 56,
+        "fire_rate": 0.3733,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "loc_uncertain_low_knn": {
+        "fire_count": 109,
+        "fire_rate": 0.7267,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "low_cal_conf": {
+        "fire_count": 138,
+        "fire_rate": 0.92,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_energy_and_mild_conf": {
+        "fire_count": 4,
+        "fire_rate": 0.0267,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "low_reliability_v2": {
+        "fire_count": 146,
+        "fire_rate": 0.9733,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_knn_low": {
+        "fire_count": 150,
+        "fire_rate": 1.0,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "high_mi": {
+        "fire_count": 19,
+        "fire_rate": 0.1267,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_fam_breach": {
+        "fire_count": 150,
+        "fire_rate": 1.0,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "high_expected_cost": {
+        "fire_count": 99,
+        "fire_rate": 0.66,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_knn_hard": {
+        "fire_count": 124,
+        "fire_rate": 0.8267,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_fam_deep_conf": {
+        "fire_count": 138,
+        "fire_rate": 0.92,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "low_top2_margin": {
+        "fire_count": 67,
+        "fire_rate": 0.4467,
+        "accept_rate_if_removed": 0.0,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      }
+    },
+    "per_class": {}
+  },
+  "raw_multiobject_test_scenes_29": {
+    "n_samples": 29,
+    "top1_accuracy": null,
+    "decision_counts": {
+      "ACCEPT": 4,
+      "HUMAN REVIEW": 6,
+      "REJECT-UNKNOWN": 19
+    },
+    "case_counts": {
+      "CASE_A_ACCEPTED": 4,
+      "CASE_D_UNCERTAIN_REVIEW": 3,
+      "CASE_B_OOD_UNKNOWN": 19,
+      "CASE_C_UNSUPPORTED_OR_CROSS_DOMAIN": 3
+    },
+    "accept_rate": 0.1379,
+    "human_review_rate": 0.2069,
+    "reject_unknown_rate": 0.6552,
+    "selective_accuracy": null,
+    "accepted_mean_expected_cost": 0.4398,
+    "fg_activation_rate": 0.5862,
+    "signal_means": {
+      "cal_conf": 0.4032,
+      "knn_sim": 0.4801,
+      "s_e": 2.1484,
+      "mi": 0.071
+    },
+    "safety_critical_errors": [],
+    "top_confusions": [],
+    "gate_ablation": {
+      "quality_not_suitable": {
+        "fire_count": 0,
+        "fire_rate": 0.0,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "loc_uncertain_low_knn": {
+        "fire_count": 12,
+        "fire_rate": 0.4138,
+        "accept_rate_if_removed": 0.1724,
+        "delta_accept_rate": 0.0345,
+        "sel_acc_if_removed": null
+      },
+      "low_cal_conf": {
+        "fire_count": 23,
+        "fire_rate": 0.7931,
+        "accept_rate_if_removed": 0.1724,
+        "delta_accept_rate": 0.0345,
+        "sel_acc_if_removed": null
+      },
+      "ev_energy_and_mild_conf": {
+        "fire_count": 5,
+        "fire_rate": 0.1724,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "low_reliability_v2": {
+        "fire_count": 21,
+        "fire_rate": 0.7241,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_knn_low": {
+        "fire_count": 22,
+        "fire_rate": 0.7586,
+        "accept_rate_if_removed": 0.1724,
+        "delta_accept_rate": 0.0345,
+        "sel_acc_if_removed": null
+      },
+      "high_mi": {
+        "fire_count": 2,
+        "fire_rate": 0.069,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_fam_breach": {
+        "fire_count": 22,
+        "fire_rate": 0.7586,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "high_expected_cost": {
+        "fire_count": 11,
+        "fire_rate": 0.3793,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_knn_hard": {
+        "fire_count": 7,
+        "fire_rate": 0.2414,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "ev_fam_deep_conf": {
+        "fire_count": 19,
+        "fire_rate": 0.6552,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      },
+      "low_top2_margin": {
+        "fire_count": 14,
+        "fire_rate": 0.4828,
+        "accept_rate_if_removed": 0.1379,
+        "delta_accept_rate": 0.0,
+        "sel_acc_if_removed": null
+      }
+    },
+    "per_class": {}
+  }
+}

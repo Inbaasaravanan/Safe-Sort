@@ -10,6 +10,19 @@ WASTE_GROUPS = [
     "General",
 ]
 
+CALIBRATED_V2_DEFAULTS = {
+    "accept_confidence_min": 0.68,
+    "min_top2_margin": 0.14,
+    "max_acceptable_mi": 0.125,
+    "c_rej": 2.0,
+    "tau_knn": 0.519313,
+    "tau_knn_hard": 0.425,
+    "tau_ood_familiarity": -1.695244,
+    "tau_ood_familiarity_hard": -2.15,
+    "tau_reliability_v2": -1.794287,
+    "s_e_threshold": 1.237407,
+}
+
 DEFAULT_COST_MATRIX = np.array(
     [
         [0.0, 3.0, 4.0, 5.0, 8.0],   # True: Infectious
@@ -72,6 +85,9 @@ def make_decision(
     mahalanobis_distance: float | None = None,
     image_quality: dict | None = None,
     min_top2_margin: float = 0.15,
+    use_calibrated_thresholds: bool = False,
+    calibrated_overrides: dict | None = None,
+    localization_uncertain: bool = False,
 ) -> dict:
     """
     Combine Energy OOD, Penultimate Feature-Space k-NN Similarity, optional
@@ -223,6 +239,19 @@ def make_decision(
     s_e_threshold = float(ood_params["s_e_threshold"])
     tau_norm_ent = float(ood_params.get("tau_norm_ent_p95", 0.45))
 
+    if use_calibrated_thresholds:
+        cal_cfg = {**CALIBRATED_V2_DEFAULTS, **(calibrated_overrides or {})}
+        accept_confidence_min = float(cal_cfg.get("accept_confidence_min", accept_confidence_min))
+        min_top2_margin = float(cal_cfg.get("min_top2_margin", min_top2_margin))
+        max_acceptable_mi = float(cal_cfg.get("max_acceptable_mi", max_acceptable_mi))
+        # Preserve safety-critical hazard policy: never raise c_rej above caller limit blindly
+        tau_knn = float(cal_cfg.get("tau_knn", tau_knn))
+        tau_knn_hard = float(cal_cfg.get("tau_knn_hard", tau_knn_hard))
+        tau_ood_fam = float(cal_cfg.get("tau_ood_familiarity", tau_ood_fam))
+        tau_ood_fam_hard = float(cal_cfg.get("tau_ood_familiarity_hard", tau_ood_fam_hard))
+        tau_rel = float(cal_cfg.get("tau_reliability_v2", tau_rel))
+        s_e_threshold = float(cal_cfg.get("s_e_threshold", s_e_threshold))
+
     ood_score = _sigmoid(tau_ood_fam - ood_familiarity)
 
     # Individual OOD evidence indicators (calibrated strictly on validation)
@@ -235,7 +264,7 @@ def make_decision(
     ev_high_ent_low_msp = norm_ent > tau_norm_ent and cal_conf < 0.55
 
     # Disagreement check: confident classifier on unfamiliar features, OR known features with split softmax
-    high_conf_unfamiliar = cal_conf >= 0.70 and (ev_knn_low or ev_fam_breach)
+    high_conf_unfamiliar = cal_conf >= accept_confidence_min and (ev_knn_low or ev_fam_breach)
     familiar_yet_ambiguous = (feature_similarity is not None and knn_sim_val >= tau_knn) and (
         cal_conf < accept_confidence_min
         or top2_margin < min_top2_margin
@@ -243,14 +272,22 @@ def make_decision(
     )
     signal_disagreement = bool(high_conf_unfamiliar or familiar_yet_ambiguous)
 
-    # Non-double-counted hard OOD criteria separating unrelated non-medical objects (Case B)
-    # from borderline / cross-domain biomedical waste (Case C) and blurry inputs (Case D).
-    is_strong_ood = bool(
-        ev_knn_hard
-        or (ev_fam_deep and cal_conf < 0.85)
-        or (ev_energy_low and (ev_knn_low or ev_fam_breach) and cal_conf < 0.85)
-    )
-    is_mild_ood = bool(ev_knn_low or ev_fam_breach or ev_energy_low)
+    if use_calibrated_thresholds:
+        # Prevent double-counting s_e + ood_familiarity into non-medical REJECT-UNKNOWN
+        # when feature-bank k-NN still indicates biomedical proximity; escalate borderline
+        # biomedical cases to HUMAN REVIEW while holding strong k-NN-backed OOD at REJECT-UNKNOWN.
+        is_strong_ood = bool(
+            ev_knn_hard
+            or (ev_fam_deep and (ev_knn_low or feature_similarity is None) and cal_conf < 0.85)
+            or (ev_energy_low and ev_knn_low and ev_fam_breach and cal_conf < 0.82)
+        )
+    else:
+        is_strong_ood = bool(
+            ev_knn_hard
+            or (ev_fam_deep and cal_conf < 0.85)
+            or (ev_energy_low and (ev_knn_low or ev_fam_breach) and cal_conf < 0.85)
+        )
+    is_mild_ood = bool(ev_knn_low or ev_fam_breach or (False if use_calibrated_thresholds else ev_energy_low))
 
     severe_unreadable_quality = bool(
         quality_status == "UNSUITABLE"
@@ -353,6 +390,10 @@ def make_decision(
         review_reasons.append(f"hazard-weighted misrouting cost {expected_cost:.2f} > {c_rej:.2f}")
     if is_mild_ood:
         review_reasons.append(f"borderline OOD anomaly score ({ood_score:.2f})")
+    if use_calibrated_thresholds and localization_uncertain and feature_similarity is not None and knn_sim_val < (tau_knn + 0.04):
+        review_reasons.append(
+            f"uncertain foreground localization fallback with modest feature support (k-NN={knn_sim_val:.3f})"
+        )
 
     if review_reasons:
         is_unsupported_or_weak = bool(

@@ -24,7 +24,10 @@ import {
   fetchOperatorDashboard,
   fetchOperatorPredictions,
 } from '../../services/operatorService';
-import { buildPredictionAnalytics } from '../../utils/analyticsHelpers';
+import {
+  buildPredictionAnalytics,
+  formatPredictedClassLabel,
+} from '../../utils/analyticsHelpers';
 import { formatDateTime, formatDecimal, formatPercent } from '../../utils/formatters';
 import { KpiStatGrid } from '../../components/clinical';
 import {
@@ -125,7 +128,7 @@ export function OperatorDashboardPage() {
 
   const columns = [
     { key: 'id', label: 'Inspection ID', render: (r) => <span className="mono">#{r.id}</span> },
-    { key: 'predicted_class', label: 'Predicted Class', render: (r) => r.predicted_class || 'Rejected (Unknown)' },
+    { key: 'predicted_class', label: 'Predicted Class', render: (r) => formatPredictedClassLabel(r) },
     { key: 'waste_category', label: 'Waste Stream', render: (r) => r.waste_category || '—' },
     {
       key: 'calibrated_confidence',

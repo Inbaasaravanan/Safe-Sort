@@ -86,7 +86,7 @@ export function AdminDashboardPage() {
     },
     {
       label: 'Unknown Detections',
-      value: computed.rejectUnknownCount || stats.rejected_predictions || 0,
+      value: predictions.length > 0 ? computed.rejectUnknownCount : (stats.rejected_predictions ?? 0),
       note: 'Rejected outside MedBin classes',
       accent: 'danger',
       icon: ShieldAlert,

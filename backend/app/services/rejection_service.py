@@ -16,6 +16,9 @@ def evaluate_rejection_policy(
     feature_similarity: float | None = None,
     mahalanobis_distance: float | None = None,
     image_quality: dict | None = None,
+    use_calibrated_thresholds: bool = False,
+    calibrated_overrides: dict | None = None,
+    localization_uncertain: bool = False,
 ) -> dict:
     """Apply SAFE-SORT multi-signal intelligent rejection policy."""
     return make_decision(
@@ -31,4 +34,7 @@ def evaluate_rejection_policy(
         feature_similarity=feature_similarity,
         mahalanobis_distance=mahalanobis_distance,
         image_quality=image_quality,
+        use_calibrated_thresholds=use_calibrated_thresholds,
+        calibrated_overrides=calibrated_overrides,
+        localization_uncertain=localization_uncertain,
     )

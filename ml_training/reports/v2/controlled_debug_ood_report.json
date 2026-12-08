@@ -1,0 +1,34 @@
+{
+  "device_used": "cuda",
+  "debug_known": {
+    "status": "NOT TESTED",
+    "reason": "Folder data\\debug_known contains 0 image files.",
+    "num_images": 0
+  },
+  "debug_unknown": {
+    "status": "NOT TESTED",
+    "reason": "Folder data\\debug_unknown contains 0 image files.",
+    "num_images": 0
+  },
+  "protocol_p1_heldout_unknown_biomedical": {
+    "status": "TESTED (Protocol P1 Unseen MedBin Classes)",
+    "source_report": "ml_training\\reports\\v2\\p1_openset_report.json",
+    "unknown_classes": [
+      "Electronic_thermometer",
+      "capsule",
+      "covid_test_case",
+      "medical_infusion_bag",
+      "mercury_thermometer"
+    ],
+    "n_unknown": 795,
+    "decision_breakdown": {
+      "REJECT-UNKNOWN": 711,
+      "HUMAN REVIEW": 49,
+      "ACCEPT": 35
+    },
+    "reject_unknown_rate": 0.8943396226415095,
+    "total_non_accept_interception_rate": 0.9559748427672956,
+    "false_acceptance_rate": 0.0440251572327044,
+    "known_test_selective_accuracy": 0.9703872437357631
+  }
+}

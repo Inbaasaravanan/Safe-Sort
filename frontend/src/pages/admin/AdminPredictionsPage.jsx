@@ -3,6 +3,7 @@ import { Download, Eye, RefreshCw, Search } from 'lucide-react';
 import { fetchAdminPredictions } from '../../services/adminService';
 import {
   exportPredictionsToCsv,
+  formatPredictedClassLabel,
   getNormalizedDecisionLabel,
 } from '../../utils/analyticsHelpers';
 import { formatDateTime, formatDecimal, formatPercent } from '../../utils/formatters';
@@ -87,7 +88,7 @@ export function AdminPredictionsPage() {
   const columns = [
     { key: 'id', label: 'ID', render: (row) => <span className="mono">#{row.id}</span> },
     { key: 'operator', label: 'Operator', render: (row) => row.operator?.name || `User #${row.user_id}` },
-    { key: 'predicted_class', label: 'Predicted Class', render: (row) => row.predicted_class || 'Rejected (Unknown)' },
+    { key: 'predicted_class', label: 'Predicted Class', render: (row) => formatPredictedClassLabel(row) },
     { key: 'waste_category', label: 'Waste Stream', render: (row) => row.waste_category || '—' },
     {
       key: 'calibrated_confidence',

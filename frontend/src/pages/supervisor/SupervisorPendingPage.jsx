@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ClipboardCheck, RefreshCw, Search } from 'lucide-react';
 import { fetchPendingReviews } from '../../services/reviewerService';
-import { getNormalizedDecisionLabel } from '../../utils/analyticsHelpers';
+import {
+  formatPredictedClassLabel,
+  getNormalizedDecisionLabel,
+} from '../../utils/analyticsHelpers';
 import { formatDateTime, formatDecimal, formatPercent } from '../../utils/formatters';
 import {
   Button,
@@ -63,7 +66,16 @@ export function SupervisorPendingPage() {
       label: 'Submitted By',
       render: (r) => r.prediction?.operator?.name || 'Operator',
     },
-    { key: 'original_prediction', label: 'Model Prediction', render: (r) => r.original_prediction || 'Rejected (Unknown)' },
+    {
+      key: 'original_prediction',
+      label: 'Model Prediction',
+      render: (r) =>
+        formatPredictedClassLabel({
+          predicted_class: r.original_prediction,
+          final_decision: r.prediction?.final_decision,
+          decision_category: r.prediction?.decision_category,
+        }),
+    },
     {
       key: 'calibrated_confidence',
       label: 'Confidence',

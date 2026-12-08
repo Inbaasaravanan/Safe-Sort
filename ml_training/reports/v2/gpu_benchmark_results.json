@@ -1,0 +1,32 @@
+{
+  "python_exe": "C:\\Python314\\python.exe",
+  "python_version": "3.14.7",
+  "pytorch_version": "2.15.0+cu132",
+  "cuda_available": true,
+  "torch_cuda_version": "13.2",
+  "nvidia_smi": {
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "driver_version": "617.42",
+    "memory_total": "4096 MiB",
+    "memory_free": "3251 MiB",
+    "memory_used": "712 MiB"
+  },
+  "single_image_cpu_ms_mean": 369.34,
+  "single_image_cpu_ms_median": 371.27,
+  "valid_batch64_cpu_ms": 20258.98,
+  "cuda_device_name": "NVIDIA GeForce RTX 2050",
+  "cuda_total_vram_mb": 4095.5,
+  "model_param_device": "cuda",
+  "gallery_tensor_device": "cuda",
+  "vram_before_load_mb": 0.0,
+  "vram_after_model_and_bank_mb": 50.75,
+  "vram_peak_single_infer_mb": 143.5,
+  "vram_peak_batch64_mb": 740.08,
+  "single_image_gpu_ms_mean": 102.55,
+  "single_image_gpu_ms_median": 98.14,
+  "single_image_speedup": 3.6,
+  "valid_batch64_gpu_fp32_ms": 4655.07,
+  "valid_batch64_gpu_amp_ms": 11080.4,
+  "batch64_speedup_fp32": 4.35,
+  "amp_vs_fp32_max_prob_diff": 0.01938
+}

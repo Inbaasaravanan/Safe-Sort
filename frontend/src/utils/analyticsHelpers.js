@@ -13,6 +13,15 @@ export function getNormalizedDecisionLabel(decision) {
   return decision || 'UNKNOWN';
 }
 
+export function formatPredictedClassLabel(record) {
+  if (!record) return '—';
+  if (record.predicted_class) return record.predicted_class;
+  const norm = getNormalizedDecisionLabel(record.final_decision || record.decision_category);
+  if (norm === 'REJECT-UNKNOWN') return 'Rejected (Unknown / OOD)';
+  if (norm === 'MANUAL REVIEW') return 'Withheld (Manual Review)';
+  return 'Rejected / Withheld';
+}
+
 export function buildPredictionAnalytics(predictions = []) {
   let acceptCount = 0;
   let rejectUnknownCount = 0;

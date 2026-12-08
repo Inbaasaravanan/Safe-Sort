@@ -12,6 +12,8 @@ def assess_image_quality(
     min_blur_laplacian: float = 15.0,
     min_pixel_std: float = 8.0,
     bg_info: dict | None = None,
+    fg_meta: dict | None = None,
+    use_foreground_aware: bool = False,
 ) -> dict:
     """
     Evaluate uploaded image resolution, sharpness, dynamic range, and suitability
@@ -29,15 +31,29 @@ def assess_image_quality(
     aspect_ratio = float(max(width, height) / max(min(width, height), 1))
 
     # Detect clean studio/uniform background so pure white/dark margins don't look like sensor clipping
-    fg_meta = bg_info
-    if fg_meta is None and min(width, height) >= min_side_reject and pixel_std >= 2.0:
-        fg_meta = detect_uniform_background_foreground(rgb_image)
+    bg_meta_probe = bg_info
+    if bg_meta_probe is None and min(width, height) >= min_side_reject and pixel_std >= 2.0:
+        bg_meta_probe = detect_uniform_background_foreground(rgb_image)
 
-    if fg_meta and fg_meta.get("fg_mask") is not None and not fg_meta.get("already_neutral"):
-        fg_mask = fg_meta["fg_mask"]
+    if use_foreground_aware and fg_meta and fg_meta.get("neutral_fg_mask") is not None:
+        neutral_fg = fg_meta["neutral_fg_mask"]
+        if np.sum(neutral_fg) >= 16:
+            ys_f, xs_f = np.where(neutral_fg)
+            fx1, fy1, fx2, fy2 = int(xs_f.min()), int(ys_f.min()), int(xs_f.max()) + 1, int(ys_f.max()) + 1
+            fg_vals = gray[neutral_fg]
+            pixel_std = float(np.std(fg_vals))
+            clipped_ratio = float(np.mean((fg_vals <= 2) | (fg_vals >= 253)))
+            fg_crop = gray[fy1:fy2, fx1:fx2]
+            fg_lap = float(cv2.Laplacian(fg_crop, cv2.CV_64F).var()) if fg_crop.size >= 16 else laplacian_var
+            effective_laplacian = max(laplacian_var, fg_lap)
+        else:
+            clipped_ratio = float(np.mean((gray <= 2) | (gray >= 253)))
+            effective_laplacian = laplacian_var
+    elif bg_meta_probe and bg_meta_probe.get("fg_mask") is not None and not bg_meta_probe.get("already_neutral"):
+        fg_mask = bg_meta_probe["fg_mask"]
         fg_vals = gray[fg_mask]
         clipped_ratio = float(np.mean((fg_vals <= 2) | (fg_vals >= 253))) if len(fg_vals) else 0.0
-        x1, y1, x2, y2 = fg_meta["fg_bounds"]
+        x1, y1, x2, y2 = bg_meta_probe["fg_bounds"]
         fg_gray = gray[y1:y2, x1:x2]
         fg_lap = float(cv2.Laplacian(fg_gray, cv2.CV_64F).var()) if fg_gray.size else laplacian_var
         effective_laplacian = max(laplacian_var, fg_lap)

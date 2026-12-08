@@ -1,0 +1,35 @@
+{
+  "valid_comp_applied_rate": 0.9694,
+  "valid_comp_modes": {
+    "cuda_saliency_grabcut": 689,
+    "fragmented_multi_region:0.41": 1,
+    "uniform_studio_dilated": 8,
+    "area_out_of_range:0.014": 4,
+    "low_fg_bg_separation:2.00": 1,
+    "fragmented_multi_region:0.43": 3,
+    "fragmented_multi_region:0.79": 1,
+    "fragmented_multi_region:0.45": 3,
+    "area_out_of_range:0.009": 1,
+    "area_out_of_range:0.011": 2,
+    "already_neutral": 1,
+    "area_out_of_range:0.013": 1,
+    "area_out_of_range:0.012": 1,
+    "fragmented_multi_region:0.46": 1,
+    "fragmented_multi_region:0.37": 1,
+    "fragmented_multi_region:0.48": 1
+  },
+  "valid_orig_non_suitable_count": 28,
+  "valid_orig_top1": 0.9013,
+  "valid_comp_top1": 0.7065,
+  "valid_comp_means": {
+    "conf": 0.6474,
+    "knn_sim": 0.5423,
+    "s_e": 3.1693
+  },
+  "synth_ood_with_robust_pp": {
+    "applied_count": 92,
+    "knn_max": 0.5188,
+    "knn_mean": 0.3758,
+    "s_e_mean": 3.2509
+  }
+}

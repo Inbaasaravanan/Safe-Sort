@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from flask import Blueprint, current_app, g, jsonify, request, send_from_directory
@@ -13,6 +14,19 @@ from app.utils.security import auth_required, role_required
 operator_bp = Blueprint("operator", __name__)
 
 
+def _load_calibrated_overrides() -> dict | None:
+    cfg_path = current_app.config.get("CALIBRATED_THRESHOLDS_PATH")
+    if not cfg_path:
+        return None
+    path = Path(cfg_path)
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def _get_prediction_service() -> PredictionService:
     model_meta = ModelMetadata.query.first()
     model_dir = Path(current_app.config["MODEL_DIR"])
@@ -23,9 +37,28 @@ def _get_prediction_service() -> PredictionService:
         if model_meta and model_meta.model_file_path and Path(model_meta.model_file_path).is_file()
         else default_ckpt
     )
+    use_robust_fg = bool(current_app.config.get("USE_ROBUST_FOREGROUND_PREPROCESSING", False))
+    use_fg_quality = bool(current_app.config.get("USE_FOREGROUND_AWARE_QUALITY", False))
+    use_cal_thresh = bool(current_app.config.get("USE_CALIBRATED_THRESHOLDS", False))
+    use_gpu_opt = bool(current_app.config.get("USE_GPU_KNN_AND_BATCHED_MC", True))
+
     service = current_app.extensions.get("safe_sort_prediction_service")
-    if service is None or service.checkpoint_path != ckpt_path:
-        service = PredictionService(ckpt_path)
+    if (
+        service is None
+        or service.checkpoint_path != ckpt_path
+        or service.use_robust_foreground != use_robust_fg
+        or service.use_foreground_aware_quality != use_fg_quality
+        or service.use_calibrated_thresholds != use_cal_thresh
+        or service.use_gpu_knn_and_batched_mc != use_gpu_opt
+    ):
+        service = PredictionService(
+            ckpt_path,
+            use_robust_foreground=use_robust_fg,
+            use_foreground_aware_quality=use_fg_quality,
+            use_calibrated_thresholds=use_cal_thresh,
+            use_gpu_knn_and_batched_mc=use_gpu_opt,
+            calibrated_thresholds=_load_calibrated_overrides() if use_cal_thresh else None,
+        )
         current_app.extensions["safe_sort_prediction_service"] = service
     return service
 

@@ -28,15 +28,18 @@ export function OperatorUploadPage() {
   const [submitting, setSubmitting] = useState(false);
 
   const [modelInfo, setModelInfo] = useState(null);
+  const [statusError, setStatusError] = useState('');
   const [checkingModel, setCheckingModel] = useState(true);
 
   async function loadModelStatus() {
     setCheckingModel(true);
+    setStatusError('');
     try {
       const status = await fetchModelStatus();
       setModelInfo(status);
-    } catch {
+    } catch (err) {
       setModelInfo(null);
+      setStatusError(err.message || 'Unable to verify Flask backend model status.');
     } finally {
       setCheckingModel(false);
     }
@@ -139,8 +142,11 @@ export function OperatorUploadPage() {
       {!checkingModel && (!modelInfo || !modelReady) && (
         <ErrorMessage
           variant="warning"
-          title="Model Not Ready"
-          message="Machine learning model weights are not loaded. Contact the administrator before running analysis."
+          title={statusError ? 'Backend / Model Status Unreachable' : 'Model Not Ready'}
+          message={
+            statusError ||
+            'Machine learning model weights are not loaded. Contact the administrator before running analysis.'
+          }
         />
       )}
 

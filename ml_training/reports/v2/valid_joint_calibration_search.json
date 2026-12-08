@@ -1,0 +1,150 @@
+{
+  "v2_baseline_exact": {
+    "params": {
+      "tau_knn": 0.530204,
+      "tau_knn_hard": 0.443977,
+      "tau_ood_familiarity": -1.401202,
+      "tau_ood_familiarity_hard": -2.051202,
+      "tau_reliability_v2": -1.406237,
+      "s_e_threshold": 1.549444,
+      "accept_conf": 0.7,
+      "min_margin": 0.15,
+      "max_mi": 0.25
+    },
+    "val_orig": {
+      "accept_rate": 0.8331,
+      "review_rate": 0.1446,
+      "reject_rate": 0.0223,
+      "sel_acc": 0.9733,
+      "wrong_acc": 16,
+      "safety_crit": 5
+    },
+    "val_comp": {
+      "accept_rate": 0.4687,
+      "review_rate": 0.2823,
+      "reject_rate": 0.249,
+      "sel_acc": 0.9763,
+      "wrong_acc": 8,
+      "safety_crit": 3
+    },
+    "synth_ood": {
+      "accept_rate": 0.0,
+      "review_rate": 0.04,
+      "reject_rate": 0.96,
+      "sel_acc": null,
+      "wrong_acc": 0,
+      "safety_crit": 0
+    }
+  },
+  "joint_rho97_conf60": {
+    "params": {
+      "tau_knn": 0.50653,
+      "tau_knn_hard": 0.42,
+      "tau_ood_familiarity": -1.964961,
+      "tau_ood_familiarity_hard": -2.2,
+      "tau_reliability_v2": -2.074108,
+      "s_e_threshold": 1.083392,
+      "accept_conf": 0.6,
+      "min_margin": 0.12,
+      "max_mi": 0.15
+    },
+    "val_orig": {
+      "accept_rate": 0.8581,
+      "review_rate": 0.1293,
+      "reject_rate": 0.0125,
+      "sel_acc": 0.9708,
+      "wrong_acc": 18,
+      "safety_crit": 5
+    },
+    "val_comp": {
+      "accept_rate": 0.5285,
+      "review_rate": 0.2712,
+      "reject_rate": 0.2003,
+      "sel_acc": 0.9474,
+      "wrong_acc": 20,
+      "safety_crit": 6
+    },
+    "synth_ood": {
+      "accept_rate": 0.0,
+      "review_rate": 0.0667,
+      "reject_rate": 0.9333,
+      "sel_acc": null,
+      "wrong_acc": 0,
+      "safety_crit": 0
+    }
+  },
+  "joint_rho96_conf62": {
+    "params": {
+      "tau_knn": 0.519333,
+      "tau_knn_hard": 0.43,
+      "tau_ood_familiarity": -1.793682,
+      "tau_ood_familiarity_hard": -2.15,
+      "tau_reliability_v2": -1.901532,
+      "s_e_threshold": 1.237423,
+      "accept_conf": 0.62,
+      "min_margin": 0.12,
+      "max_mi": 0.15
+    },
+    "val_orig": {
+      "accept_rate": 0.8498,
+      "review_rate": 0.1321,
+      "reject_rate": 0.0181,
+      "sel_acc": 0.9705,
+      "wrong_acc": 18,
+      "safety_crit": 5
+    },
+    "val_comp": {
+      "accept_rate": 0.5049,
+      "review_rate": 0.2782,
+      "reject_rate": 0.217,
+      "sel_acc": 0.9614,
+      "wrong_acc": 14,
+      "safety_crit": 4
+    },
+    "synth_ood": {
+      "accept_rate": 0.0,
+      "review_rate": 0.0667,
+      "reject_rate": 0.9333,
+      "sel_acc": null,
+      "wrong_acc": 0,
+      "safety_crit": 0
+    }
+  },
+  "joint_rho95_conf65": {
+    "params": {
+      "tau_knn": 0.519333,
+      "tau_knn_hard": 0.435,
+      "tau_ood_familiarity": -1.683524,
+      "tau_ood_familiarity_hard": -2.1,
+      "tau_reliability_v2": -1.854423,
+      "s_e_threshold": 1.237423,
+      "accept_conf": 0.65,
+      "min_margin": 0.14,
+      "max_mi": 0.15
+    },
+    "val_orig": {
+      "accept_rate": 0.847,
+      "review_rate": 0.1349,
+      "reject_rate": 0.0181,
+      "sel_acc": 0.9721,
+      "wrong_acc": 17,
+      "safety_crit": 5
+    },
+    "val_comp": {
+      "accept_rate": 0.5007,
+      "review_rate": 0.2684,
+      "reject_rate": 0.2309,
+      "sel_acc": 0.9667,
+      "wrong_acc": 12,
+      "safety_crit": 4
+    },
+    "synth_ood": {
+      "accept_rate": 0.0,
+      "review_rate": 0.0467,
+      "reject_rate": 0.9533,
+      "sel_acc": null,
+      "wrong_acc": 0,
+      "safety_crit": 0
+    }
+  }
+}

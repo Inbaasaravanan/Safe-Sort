@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Eye, RefreshCw, Search } from 'lucide-react';
 import { fetchReviewHistory } from '../../services/reviewerService';
+import { formatPredictedClassLabel } from '../../utils/analyticsHelpers';
 import { formatDateTime } from '../../utils/formatters';
 import {
   Button,
@@ -64,7 +65,16 @@ export function SupervisorHistoryPage() {
   const columns = [
     { key: 'id', label: 'Review ID', render: (r) => <span className="mono">#{r.id}</span> },
     { key: 'prediction_id', label: 'Inspection', render: (r) => <span className="mono">#{r.prediction_id}</span> },
-    { key: 'original_prediction', label: 'Model Prediction', render: (r) => r.original_prediction || 'Rejected (Unknown)' },
+    {
+      key: 'original_prediction',
+      label: 'Model Prediction',
+      render: (r) =>
+        formatPredictedClassLabel({
+          predicted_class: r.original_prediction,
+          final_decision: r.prediction?.final_decision,
+          decision_category: r.prediction?.decision_category,
+        }),
+    },
     { key: 'final_verified_class', label: 'Verified Class', render: (r) => r.final_verified_class || '—' },
     {
       key: 'review_status',

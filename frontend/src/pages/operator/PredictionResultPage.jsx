@@ -359,8 +359,13 @@ export function PredictionResultPage() {
                   {prediction?.quality_details?.width
                     ? ` · ${prediction.quality_details.width}×${prediction.quality_details.height} px`
                     : ''}
-                  {prediction?.quality_details?.laplacian_variance !== undefined
-                    ? ` · Sharpness ${formatDecimal(prediction.quality_details.laplacian_variance, 2)}`
+                  {prediction?.quality_details?.laplacian_var !== undefined ||
+                  prediction?.quality_details?.laplacian_variance !== undefined
+                    ? ` · Sharpness ${formatDecimal(
+                        prediction.quality_details.laplacian_var ??
+                          prediction.quality_details.laplacian_variance,
+                        2
+                      )}`
                     : ''}
                 </CardDescription>
               </div>

@@ -1,0 +1,17 @@
+{
+  "calibration_policy": "validation_joint_calibrated_v2",
+  "calibrated_strictly_on": "ml_training/processed_dataset/valid (n=719) + synth_far_ood (n=150)",
+  "source_checkpoint": "backend/models/v2/efficientnet_b0_medbin_v2_calibrated.pth",
+  "c_rej": 2.0,
+  "accept_confidence_min": 0.68,
+  "min_top2_margin": 0.14,
+  "max_acceptable_mi": 0.125,
+  "tau_knn": 0.519313,
+  "tau_knn_hard": 0.425,
+  "tau_ood_familiarity": -1.695244,
+  "tau_ood_familiarity_hard": -2.15,
+  "tau_reliability_v2": -1.794287,
+  "s_e_threshold": 1.237407,
+  "tau_norm_ent_p95": 0.54141,
+  "notes": "Jointly calibrated on validation ID quantiles (4th-5th pct) paired with non-double-counted strong-OOD rule requiring k-NN mismatch. Hazard cost matrix DEFAULT_COST_MATRIX and c_rej=2.0 preserved unchanged."
+}
