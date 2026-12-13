@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-12T13:35:30.961762+00:00",
+  "v1_intra_split": {
+    "train_vs_valid": {
+      "count_a": 5572,
+      "count_b": 719,
+      "exact_sha256_overlap": 0,
+      "source_prefix_overlap": 73,
+      "same_class_near_dupe_dhash_le_2": 177
+    },
+    "train_vs_test": {
+      "count_a": 5572,
+      "count_b": 743,
+      "exact_sha256_overlap": 0,
+      "source_prefix_overlap": 68,
+      "same_class_near_dupe_dhash_le_2": 182
+    },
+    "valid_vs_test": {
+      "count_a": 719,
+      "count_b": 743,
+      "exact_sha256_overlap": 0,
+      "source_prefix_overlap": 8,
+      "same_class_near_dupe_dhash_le_2": 62
+    }
+  },
+  "v3_intra_split": {
+    "train_vs_valid": {
+      "count_a": 6175,
+      "count_b": 1089,
+      "exact_sha256_overlap": 0,
+      "source_prefix_overlap": 90,
+      "same_class_near_dupe_dhash_le_2": 139
+    },
+    "train_vs_test_medbin": {
+      "count_a": 6175,
+      "count_b": 793,
+      "exact_sha256_overlap": 0,
+      "source_prefix_overlap": 72,
+      "same_class_near_dupe_dhash_le_2": 170
+    },
+    "train_vs_test_external": {
+      "count_a": 6175,
+      "count_b": 201,
+      "exact_sha256_overlap": 0,
+      "source_prefix_overlap": 0,
+      "same_class_near_dupe_dhash_le_2": 7
+    },
+    "valid_vs_test_medbin": {
+      "count_a": 1089,
+      "count_b": 793,
+      "exact_sha256_overlap": 0,
+      "source_prefix_overlap": 10,
+      "same_class_near_dupe_dhash_le_2": 66
+    },
+    "valid_vs_test_external": {
+      "count_a": 1089,
+      "count_b": 201,
+      "exact_sha256_overlap": 0,
+      "source_prefix_overlap": 0,
+      "same_class_near_dupe_dhash_le_2": 1
+    }
+  },
+  "cross_generation_v1_fit_vs_v3_test": {
+    "v1_train_vs_v3_test_medbin": {
+      "count_a": 5572,
+      "count_b": 793,
+      "exact_sha256_overlap": 603,
+      "source_prefix_overlap": 176,
+      "same_class_near_dupe_dhash_le_2": 48
+    },
+    "v1_valid_vs_v3_test_medbin": {
+      "count_a": 719,
+      "count_b": 793,
+      "exact_sha256_overlap": 83,
+      "source_prefix_overlap": 33,
+      "same_class_near_dupe_dhash_le_2": 66
+    },
+    "v1_train_valid_vs_v3_test_medbin_sha256_count": 686,
+    "strictly_unseen_all_models_test_medbin_count": 51,
+    "finding": "V1 and V3 partitions are each internally leak-free (0 SHA-256 overlap within V1 or within V3), but evaluating V1/V2 checkpoints against V3 test_medbin causes heavy cross-split contamination because V3 re-used V2 MedBin splits."
+  }
+}

@@ -1,0 +1,1534 @@
+{
+  "generated_at": "2026-12-12T14:14:18.671113+00:00",
+  "gpu_and_latency_telemetry": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "peak_vram_mb": 90.4,
+    "classifier_plus_mc20_plus_knn_mean_ms": 27.59,
+    "classifier_plus_mc20_plus_knn_p95_ms": 28.94,
+    "spatial_localizer_mean_ms": 26.47,
+    "spatial_localizer_p95_ms": 27.92
+  },
+  "phase1_data_integrity": {
+    "cross_gen_leakage_detected_in_legacy_report": 686,
+    "track_a_v3_test_medbin": {
+      "clean_37cls_closed_baseline": {
+        "n_samples": 793,
+        "num_model_classes": 37,
+        "classes_present": 37,
+        "top1_accuracy": 0.9407,
+        "top1_accuracy_wilson_95ci": [
+          0.9221,
+          0.9551
+        ],
+        "balanced_accuracy": 0.9287,
+        "macro_precision": 0.9372,
+        "macro_recall": 0.9287,
+        "macro_f1": 0.931,
+        "ece": 0.09733,
+        "brier_score": 0.11457,
+        "aurc": 0.01419,
+        "accept_rate": 1.0,
+        "accept_rate_wilson_95ci": [
+          0.9952,
+          1.0
+        ],
+        "selective_accuracy": 0.9407,
+        "decision_counts": {
+          "ACCEPT": 793
+        },
+        "mean_latency_ms": 2.28
+      },
+      "clean_37cls_safesort_calibrated": {
+        "n_samples": 793,
+        "num_model_classes": 37,
+        "classes_present": 37,
+        "top1_accuracy": 0.9382,
+        "top1_accuracy_wilson_95ci": [
+          0.9192,
+          0.9529
+        ],
+        "balanced_accuracy": 0.9265,
+        "macro_precision": 0.9338,
+        "macro_recall": 0.9265,
+        "macro_f1": 0.9282,
+        "ece": 0.05819,
+        "brier_score": 0.10627,
+        "aurc": 0.01429,
+        "accept_rate": 0.8878,
+        "accept_rate_wilson_95ci": [
+          0.8639,
+          0.9079
+        ],
+        "selective_accuracy": 0.9787,
+        "decision_counts": {
+          "HUMAN REVIEW": 81,
+          "ACCEPT": 704,
+          "REJECT-UNKNOWN": 8
+        },
+        "mean_latency_ms": 2.49
+      },
+      "v3_safesort_expanded_41cls_no_ctx_guard": {
+        "n_samples": 793,
+        "num_model_classes": 41,
+        "classes_present": 37,
+        "top1_accuracy": 0.9294,
+        "top1_accuracy_wilson_95ci": [
+          0.9094,
+          0.9452
+        ],
+        "balanced_accuracy": 0.9223,
+        "macro_precision": 0.9276,
+        "macro_recall": 0.9223,
+        "macro_f1": 0.9224,
+        "ece": 0.0342,
+        "brier_score": 0.11403,
+        "aurc": 0.01426,
+        "accept_rate": 0.8852,
+        "accept_rate_wilson_95ci": [
+          0.8612,
+          0.9056
+        ],
+        "selective_accuracy": 0.9772,
+        "decision_counts": {
+          "HUMAN REVIEW": 80,
+          "REJECT-UNKNOWN": 11,
+          "ACCEPT": 702
+        },
+        "mean_latency_ms": 3.31
+      },
+      "v3_safesort_expanded_41cls_with_ctx_guard": {
+        "n_samples": 793,
+        "num_model_classes": 41,
+        "classes_present": 37,
+        "top1_accuracy": 0.9332,
+        "top1_accuracy_wilson_95ci": [
+          0.9136,
+          0.9485
+        ],
+        "balanced_accuracy": 0.9253,
+        "macro_precision": 0.9311,
+        "macro_recall": 0.9253,
+        "macro_f1": 0.9256,
+        "ece": 0.04126,
+        "brier_score": 0.1138,
+        "aurc": 0.01402,
+        "accept_rate": 0.8134,
+        "accept_rate_wilson_95ci": [
+          0.7848,
+          0.839
+        ],
+        "selective_accuracy": 0.9798,
+        "decision_counts": {
+          "HUMAN REVIEW": 136,
+          "REJECT-UNKNOWN": 12,
+          "ACCEPT": 645
+        },
+        "mean_latency_ms": 2.68
+      }
+    },
+    "track_a_external_oakd": {
+      "clean_37cls_safesort_3_shared_classes": {
+        "n_samples": 128,
+        "num_model_classes": 37,
+        "classes_present": 3,
+        "top1_accuracy": 0.9922,
+        "top1_accuracy_wilson_95ci": [
+          0.9571,
+          0.9986
+        ],
+        "balanced_accuracy": 0.9825,
+        "macro_precision": 0.9964,
+        "macro_recall": 0.9825,
+        "macro_f1": 0.9892,
+        "ece": 0.05451,
+        "brier_score": 0.01283,
+        "aurc": 0.00021,
+        "accept_rate": 0.9844,
+        "accept_rate_wilson_95ci": [
+          0.9448,
+          0.9957
+        ],
+        "selective_accuracy": 1.0,
+        "decision_counts": {
+          "ACCEPT": 126,
+          "HUMAN REVIEW": 2
+        },
+        "mean_latency_ms": 2.58
+      },
+      "v3_safesort_expanded_7_classes": {
+        "n_samples": 201,
+        "num_model_classes": 41,
+        "classes_present": 7,
+        "top1_accuracy": 0.995,
+        "top1_accuracy_wilson_95ci": [
+          0.9724,
+          0.9991
+        ],
+        "balanced_accuracy": 0.9925,
+        "macro_precision": 0.9905,
+        "macro_recall": 0.9925,
+        "macro_f1": 0.9912,
+        "ece": 0.04165,
+        "brier_score": 0.0083,
+        "aurc": 0.00012,
+        "accept_rate": 0.99,
+        "accept_rate_wilson_95ci": [
+          0.9645,
+          0.9973
+        ],
+        "selective_accuracy": 1.0,
+        "decision_counts": {
+          "HUMAN REVIEW": 2,
+          "ACCEPT": 199
+        },
+        "mean_latency_ms": 3.25
+      }
+    },
+    "track_b_strictly_unseen": {
+      "n_samples": 51,
+      "legacy_v1_medbin": {
+        "n_samples": 51,
+        "num_model_classes": 37,
+        "classes_present": 25,
+        "top1_accuracy": 0.902,
+        "top1_accuracy_wilson_95ci": [
+          0.7902,
+          0.9574
+        ],
+        "balanced_accuracy": 0.944,
+        "macro_precision": 0.9627,
+        "macro_recall": 0.944,
+        "macro_f1": 0.9396,
+        "ece": 0.06938,
+        "brier_score": 0.14207,
+        "aurc": 0.00922,
+        "accept_rate": 1.0,
+        "accept_rate_wilson_95ci": [
+          0.93,
+          1.0
+        ],
+        "selective_accuracy": 0.902,
+        "decision_counts": {
+          "ACCEPT": 51
+        },
+        "mean_latency_ms": 2.55
+      },
+      "legacy_v2_safesort_calibrated": {
+        "n_samples": 51,
+        "num_model_classes": 37,
+        "classes_present": 25,
+        "top1_accuracy": 0.902,
+        "top1_accuracy_wilson_95ci": [
+          0.7902,
+          0.9574
+        ],
+        "balanced_accuracy": 0.944,
+        "macro_precision": 0.9627,
+        "macro_recall": 0.944,
+        "macro_f1": 0.9396,
+        "ece": 0.09675,
+        "brier_score": 0.14111,
+        "aurc": 0.00808,
+        "accept_rate": 0.8824,
+        "accept_rate_wilson_95ci": [
+          0.7662,
+          0.9449
+        ],
+        "selective_accuracy": 0.9778,
+        "decision_counts": {
+          "ACCEPT": 45,
+          "HUMAN REVIEW": 4,
+          "REJECT-UNKNOWN": 2
+        },
+        "mean_latency_ms": 2.9
+      },
+      "v3_safesort_expanded": {
+        "n_samples": 51,
+        "num_model_classes": 41,
+        "classes_present": 25,
+        "top1_accuracy": 0.8824,
+        "top1_accuracy_wilson_95ci": [
+          0.7662,
+          0.9449
+        ],
+        "balanced_accuracy": 0.936,
+        "macro_precision": 0.942,
+        "macro_recall": 0.936,
+        "macro_f1": 0.9167,
+        "ece": 0.09075,
+        "brier_score": 0.15687,
+        "aurc": 0.00968,
+        "accept_rate": 0.8431,
+        "accept_rate_wilson_95ci": [
+          0.7199,
+          0.9183
+        ],
+        "selective_accuracy": 1.0,
+        "decision_counts": {
+          "ACCEPT": 43,
+          "HUMAN REVIEW": 7,
+          "REJECT-UNKNOWN": 1
+        },
+        "mean_latency_ms": 2.68
+      }
+    }
+  },
+  "phase2_real_openset_recognition": {
+    "unseen_biomedical_36_vs_5_metrics": {
+      "max_softmax_probability": {
+        "auroc": 0.9564,
+        "aupr_id_positive": 0.9889,
+        "aupr_ood_positive": 0.859,
+        "fpr_at_95_tpr": 0.1796,
+        "val_95tpr_threshold": 0.70203,
+        "known_acceptance_coverage": 0.9493,
+        "known_false_rejection_rate": 0.0507,
+        "unknown_false_acceptance_rate": 0.1737,
+        "unknown_rejection_rate": 0.8263
+      },
+      "energy_based_ood": {
+        "auroc": 0.9621,
+        "aupr_id_positive": 0.9931,
+        "aupr_ood_positive": 0.7767,
+        "fpr_at_95_tpr": 0.1617,
+        "val_95tpr_threshold": 3.04067,
+        "known_acceptance_coverage": 0.946,
+        "known_false_rejection_rate": 0.054,
+        "unknown_false_acceptance_rate": 0.1437,
+        "unknown_rejection_rate": 0.8563
+      },
+      "cosine_knn": {
+        "auroc": 0.9657,
+        "aupr_id_positive": 0.9933,
+        "aupr_ood_positive": 0.8659,
+        "fpr_at_95_tpr": 0.1976,
+        "val_95tpr_threshold": 0.57865,
+        "known_acceptance_coverage": 0.9405,
+        "known_false_rejection_rate": 0.0595,
+        "unknown_false_acceptance_rate": 0.1257,
+        "unknown_rejection_rate": 0.8743
+      },
+      "mc_mutual_information": {
+        "auroc": 0.9554,
+        "aupr_id_positive": 0.99,
+        "aupr_ood_positive": 0.7964,
+        "fpr_at_95_tpr": 0.2515,
+        "val_95tpr_threshold": -0.0418,
+        "known_acceptance_coverage": 0.9372,
+        "known_false_rejection_rate": 0.0628,
+        "unknown_false_acceptance_rate": 0.1677,
+        "unknown_rejection_rate": 0.8323
+      },
+      "reliability_r_x": {
+        "auroc": 0.972,
+        "aupr_id_positive": 0.9946,
+        "aupr_ood_positive": 0.8844,
+        "fpr_at_95_tpr": 0.1377,
+        "val_95tpr_threshold": -1.60844,
+        "known_acceptance_coverage": 0.9283,
+        "known_false_rejection_rate": 0.0717,
+        "unknown_false_acceptance_rate": 0.0838,
+        "unknown_rejection_rate": 0.9162
+      },
+      "fused_ood_familiarity": {
+        "auroc": 0.9723,
+        "aupr_id_positive": 0.9946,
+        "aupr_ood_positive": 0.8869,
+        "fpr_at_95_tpr": 0.1257,
+        "val_95tpr_threshold": -1.85893,
+        "known_acceptance_coverage": 0.9449,
+        "known_false_rejection_rate": 0.0551,
+        "unknown_false_acceptance_rate": 0.1078,
+        "unknown_rejection_rate": 0.8922
+      }
+    },
+    "unseen_biomedical_36_vs_5_decisions": {
+      "known_decisions": {
+        "ACCEPT": 851,
+        "HUMAN REVIEW": 44,
+        "REJECT-UNKNOWN": 12
+      },
+      "known_acceptance_coverage": 0.9383,
+      "known_false_rejection_rate": 0.0617,
+      "known_selective_accuracy": 0.9859,
+      "unseen_decisions": {
+        "REJECT-UNKNOWN": 100,
+        "ACCEPT": 16,
+        "HUMAN REVIEW": 51
+      },
+      "unseen_false_acceptance_rate": 0.0958,
+      "unseen_non_accept_rejection_rate": 0.9042,
+      "unseen_direct_reject_unknown_rate": 0.5988
+    },
+    "real_coco_non_biomedical_ood": {
+      "max_softmax_probability": {
+        "auroc": 0.9576,
+        "aupr_id_positive": 0.9889,
+        "aupr_ood_positive": 0.8494,
+        "fpr_at_95_tpr": 0.253,
+        "val_95tpr_threshold": 0.60864,
+        "known_acceptance_coverage": 0.9316,
+        "known_false_rejection_rate": 0.0684,
+        "unknown_false_acceptance_rate": 0.1937,
+        "unknown_rejection_rate": 0.8063
+      },
+      "energy_based_ood": {
+        "auroc": 0.9792,
+        "aupr_id_positive": 0.9951,
+        "aupr_ood_positive": 0.8986,
+        "fpr_at_95_tpr": 0.1028,
+        "val_95tpr_threshold": 2.83111,
+        "known_acceptance_coverage": 0.9316,
+        "known_false_rejection_rate": 0.0684,
+        "unknown_false_acceptance_rate": 0.0514,
+        "unknown_rejection_rate": 0.9486
+      },
+      "cosine_knn": {
+        "auroc": 0.9907,
+        "aupr_id_positive": 0.9977,
+        "aupr_ood_positive": 0.9623,
+        "fpr_at_95_tpr": 0.0435,
+        "val_95tpr_threshold": 0.58281,
+        "known_acceptance_coverage": 0.9286,
+        "known_false_rejection_rate": 0.0714,
+        "unknown_false_acceptance_rate": 0.0277,
+        "unknown_rejection_rate": 0.9723
+      },
+      "mc_mutual_information": {
+        "auroc": 0.956,
+        "aupr_id_positive": 0.9894,
+        "aupr_ood_positive": 0.777,
+        "fpr_at_95_tpr": 0.2569,
+        "val_95tpr_threshold": -0.05512,
+        "known_acceptance_coverage": 0.9225,
+        "known_false_rejection_rate": 0.0775,
+        "unknown_false_acceptance_rate": 0.1739,
+        "unknown_rejection_rate": 0.8261
+      },
+      "fused_reliability_v2": {
+        "auroc": 0.9838,
+        "aupr_id_positive": 0.996,
+        "aupr_ood_positive": 0.9345,
+        "fpr_at_95_tpr": 0.087,
+        "val_95tpr_threshold": -1.89149,
+        "known_acceptance_coverage": 0.9235,
+        "known_false_rejection_rate": 0.0765,
+        "unknown_false_acceptance_rate": 0.0632,
+        "unknown_rejection_rate": 0.9368
+      },
+      "fused_ood_familiarity": {
+        "auroc": 0.991,
+        "aupr_id_positive": 0.9978,
+        "aupr_ood_positive": 0.9663,
+        "fpr_at_95_tpr": 0.0593,
+        "val_95tpr_threshold": -1.88923,
+        "known_acceptance_coverage": 0.9256,
+        "known_false_rejection_rate": 0.0744,
+        "unknown_false_acceptance_rate": 0.0277,
+        "unknown_rejection_rate": 0.9723
+      }
+    },
+    "engine_decisions_on_real_coco_test_ood": {
+      "known_decisions": {
+        "ACCEPT": 901,
+        "HUMAN REVIEW": 81,
+        "REJECT-UNKNOWN": 12
+      },
+      "known_acceptance_coverage": 0.9064,
+      "known_false_rejection_rate": 0.0936,
+      "known_selective_accuracy": 0.9789,
+      "ood_crops_decisions": {
+        "REJECT-UNKNOWN": 217,
+        "ACCEPT": 13,
+        "HUMAN REVIEW": 23
+      },
+      "ood_crops_false_acceptance_rate": 0.0514,
+      "ood_crops_non_accept_rejection_rate": 0.9486,
+      "ood_crops_direct_reject_unknown_rate": 0.8577
+    },
+    "engine_decisions_on_full_coco_scenes": {
+      "ood_scenes_decisions": {
+        "REJECT-UNKNOWN": 230,
+        "ACCEPT": 11,
+        "HUMAN REVIEW": 12
+      },
+      "ood_scenes_false_acceptance_rate": 0.0435,
+      "ood_scenes_non_accept_rejection_rate": 0.9565,
+      "ood_scenes_direct_reject_unknown_rate": 0.9091
+    }
+  },
+  "phase3_uncertainty_estimation": {
+    "production_v3_summary": {
+      "checkpoint": "efficientnet_b0_safesort_v3_expanded.pth",
+      "valid_acc": 0.9587,
+      "test_combined_acc": 0.9376,
+      "mean_mc_latency_ms": 2.516,
+      "valid_error_detection": {
+        "n_samples": 1089,
+        "n_errors": 45,
+        "error_rate": 0.0413,
+        "estimators": {
+          "msp_uncertainty_1_minus_msp": {
+            "misclassification_auroc": 0.8813,
+            "misclassification_aupr": 0.4076,
+            "aurc": 0.0083
+          },
+          "predictive_entropy": {
+            "misclassification_auroc": 0.8689,
+            "misclassification_aupr": 0.4104,
+            "aurc": 0.00917
+          },
+          "mutual_information": {
+            "misclassification_auroc": 0.8921,
+            "misclassification_aupr": 0.3895,
+            "aurc": 0.00753
+          },
+          "mc_predictive_variance": {
+            "misclassification_auroc": 0.8824,
+            "misclassification_aupr": 0.3248,
+            "aurc": 0.00787
+          },
+          "top_class_variance": {
+            "misclassification_auroc": 0.8776,
+            "misclassification_aupr": 0.3286,
+            "aurc": 0.0081
+          },
+          "neg_fused_reliability": {
+            "misclassification_auroc": 0.8838,
+            "misclassification_aupr": 0.4203,
+            "aurc": 0.00709
+          }
+        }
+      },
+      "test_medbin_error_detection": {
+        "n_samples": 793,
+        "n_errors": 62,
+        "error_rate": 0.0782,
+        "estimators": {
+          "msp_uncertainty_1_minus_msp": {
+            "misclassification_auroc": 0.8998,
+            "misclassification_aupr": 0.5569,
+            "aurc": 0.01498
+          },
+          "predictive_entropy": {
+            "misclassification_auroc": 0.8932,
+            "misclassification_aupr": 0.5183,
+            "aurc": 0.01529
+          },
+          "mutual_information": {
+            "misclassification_auroc": 0.9042,
+            "misclassification_aupr": 0.5234,
+            "aurc": 0.01478
+          },
+          "mc_predictive_variance": {
+            "misclassification_auroc": 0.8988,
+            "misclassification_aupr": 0.5153,
+            "aurc": 0.01509
+          },
+          "top_class_variance": {
+            "misclassification_auroc": 0.8913,
+            "misclassification_aupr": 0.463,
+            "aurc": 0.0155
+          },
+          "neg_fused_reliability": {
+            "misclassification_auroc": 0.906,
+            "misclassification_aupr": 0.5541,
+            "aurc": 0.01314
+          }
+        }
+      },
+      "test_combined_error_detection": {
+        "n_samples": 994,
+        "n_errors": 62,
+        "error_rate": 0.0624,
+        "estimators": {
+          "msp_uncertainty_1_minus_msp": {
+            "misclassification_auroc": 0.9047,
+            "misclassification_aupr": 0.5391,
+            "aurc": 0.01107
+          },
+          "predictive_entropy": {
+            "misclassification_auroc": 0.897,
+            "misclassification_aupr": 0.5001,
+            "aurc": 0.01153
+          },
+          "mutual_information": {
+            "misclassification_auroc": 0.9122,
+            "misclassification_aupr": 0.499,
+            "aurc": 0.01093
+          },
+          "mc_predictive_variance": {
+            "misclassification_auroc": 0.9076,
+            "misclassification_aupr": 0.4985,
+            "aurc": 0.01114
+          },
+          "top_class_variance": {
+            "misclassification_auroc": 0.9004,
+            "misclassification_aupr": 0.4483,
+            "aurc": 0.01153
+          },
+          "neg_fused_reliability": {
+            "misclassification_auroc": 0.9212,
+            "misclassification_aupr": 0.548,
+            "aurc": 0.00852
+          }
+        }
+      }
+    },
+    "experimental_spatial_mc_summary": {
+      "checkpoint": "experimental_v3_spatial_mc.pth",
+      "architecture_note": "Added nn.Dropout2d(p=0.15) in features[6] and features[7] + Dropout(0.35) head, BatchNorm locked.",
+      "valid_acc": 0.9568,
+      "test_combined_acc": 0.9376,
+      "mean_mc_latency_ms": 42.95,
+      "valid_error_detection": {
+        "n_samples": 1089,
+        "n_errors": 47,
+        "error_rate": 0.0432,
+        "estimators": {
+          "msp_uncertainty_1_minus_msp": {
+            "misclassification_auroc": 0.8889,
+            "misclassification_aupr": 0.5081,
+            "aurc": 0.00831
+          },
+          "predictive_entropy": {
+            "misclassification_auroc": 0.867,
+            "misclassification_aupr": 0.4241,
+            "aurc": 0.00986
+          },
+          "mutual_information": {
+            "misclassification_auroc": 0.9002,
+            "misclassification_aupr": 0.4746,
+            "aurc": 0.00746
+          },
+          "mc_predictive_variance": {
+            "misclassification_auroc": 0.899,
+            "misclassification_aupr": 0.3726,
+            "aurc": 0.00736
+          },
+          "top_class_variance": {
+            "misclassification_auroc": 0.8838,
+            "misclassification_aupr": 0.313,
+            "aurc": 0.00842
+          },
+          "neg_fused_reliability": {
+            "misclassification_auroc": 0.8757,
+            "misclassification_aupr": 0.4962,
+            "aurc": 0.00906
+          }
+        }
+      },
+      "test_medbin_error_detection": {
+        "n_samples": 793,
+        "n_errors": 61,
+        "error_rate": 0.0769,
+        "estimators": {
+          "msp_uncertainty_1_minus_msp": {
+            "misclassification_auroc": 0.8951,
+            "misclassification_aupr": 0.603,
+            "aurc": 0.01488
+          },
+          "predictive_entropy": {
+            "misclassification_auroc": 0.8853,
+            "misclassification_aupr": 0.5427,
+            "aurc": 0.01572
+          },
+          "mutual_information": {
+            "misclassification_auroc": 0.8939,
+            "misclassification_aupr": 0.5934,
+            "aurc": 0.01463
+          },
+          "mc_predictive_variance": {
+            "misclassification_auroc": 0.8822,
+            "misclassification_aupr": 0.3985,
+            "aurc": 0.01558
+          },
+          "top_class_variance": {
+            "misclassification_auroc": 0.8607,
+            "misclassification_aupr": 0.3157,
+            "aurc": 0.0176
+          },
+          "neg_fused_reliability": {
+            "misclassification_auroc": 0.8977,
+            "misclassification_aupr": 0.6373,
+            "aurc": 0.01472
+          }
+        }
+      },
+      "test_combined_error_detection": {
+        "n_samples": 994,
+        "n_errors": 62,
+        "error_rate": 0.0624,
+        "estimators": {
+          "msp_uncertainty_1_minus_msp": {
+            "misclassification_auroc": 0.9029,
+            "misclassification_aupr": 0.6063,
+            "aurc": 0.01113
+          },
+          "predictive_entropy": {
+            "misclassification_auroc": 0.8917,
+            "misclassification_aupr": 0.5421,
+            "aurc": 0.01189
+          },
+          "mutual_information": {
+            "misclassification_auroc": 0.9061,
+            "misclassification_aupr": 0.5937,
+            "aurc": 0.0105
+          },
+          "mc_predictive_variance": {
+            "misclassification_auroc": 0.8951,
+            "misclassification_aupr": 0.3962,
+            "aurc": 0.01118
+          },
+          "top_class_variance": {
+            "misclassification_auroc": 0.876,
+            "misclassification_aupr": 0.3087,
+            "aurc": 0.01247
+          },
+          "neg_fused_reliability": {
+            "misclassification_auroc": 0.9139,
+            "misclassification_aupr": 0.6413,
+            "aurc": 0.00968
+          }
+        }
+      }
+    },
+    "adoption_decision": {
+      "replace_production_v3": false,
+      "reason": "Production V3 head-only MC preserves higher clean accuracy and sub-1ms batched head latency (~20x faster than 20 full Spatial-MC forward passes on backbone); Spatial-MC retained as verified experimental comparison model."
+    }
+  },
+  "phase4_intelligent_rejection_ablations": {
+    "msp_only_065": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 924,
+          "REJECT-UNKNOWN": 70
+        },
+        "accept_coverage": 0.9296,
+        "selective_accuracy": 0.9719,
+        "hazard_weighted_accepted_cost": 0.02515,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 213,
+          "ACCEPT": 40
+        },
+        "false_acceptance_rate": 0.1581,
+        "non_accept_rejection_or_review_rate": 0.8419,
+        "strict_reject_unknown_rate": 0.8419,
+        "gate_activations": {}
+      }
+    },
+    "energy_only": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 938,
+          "REJECT-UNKNOWN": 56
+        },
+        "accept_coverage": 0.9437,
+        "selective_accuracy": 0.9584,
+        "hazard_weighted_accepted_cost": 0.07545,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 240,
+          "ACCEPT": 13
+        },
+        "false_acceptance_rate": 0.0514,
+        "non_accept_rejection_or_review_rate": 0.9486,
+        "strict_reject_unknown_rate": 0.9486,
+        "gate_activations": {}
+      }
+    },
+    "knn_only": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 967,
+          "REJECT-UNKNOWN": 27
+        },
+        "accept_coverage": 0.9728,
+        "selective_accuracy": 0.9535,
+        "hazard_weighted_accepted_cost": 0.10765,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 225,
+          "ACCEPT": 28
+        },
+        "false_acceptance_rate": 0.1107,
+        "non_accept_rejection_or_review_rate": 0.8893,
+        "strict_reject_unknown_rate": 0.8893,
+        "gate_activations": {}
+      }
+    },
+    "mi_only": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 957,
+          "HUMAN REVIEW": 37
+        },
+        "accept_coverage": 0.9628,
+        "selective_accuracy": 0.9561,
+        "hazard_weighted_accepted_cost": 0.07545,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "HUMAN REVIEW": 177,
+          "ACCEPT": 76
+        },
+        "false_acceptance_rate": 0.3004,
+        "non_accept_rejection_or_review_rate": 0.6996,
+        "strict_reject_unknown_rate": 0.0,
+        "gate_activations": {}
+      }
+    },
+    "fused_ood_familiarity": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 964,
+          "REJECT-UNKNOWN": 30
+        },
+        "accept_coverage": 0.9698,
+        "selective_accuracy": 0.9554,
+        "hazard_weighted_accepted_cost": 0.09457,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 232,
+          "ACCEPT": 21
+        },
+        "false_acceptance_rate": 0.083,
+        "non_accept_rejection_or_review_rate": 0.917,
+        "strict_reject_unknown_rate": 0.917,
+        "gate_activations": {}
+      }
+    },
+    "full_safesort_crej_1_0": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 900,
+          "HUMAN REVIEW": 77,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.9054,
+        "selective_accuracy": 0.9778,
+        "hazard_weighted_accepted_cost": 0.02515,
+        "gate_activations": {
+          "hazard_cost_gate": 68,
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 24,
+          "ACCEPT": 13
+        },
+        "false_acceptance_rate": 0.0514,
+        "non_accept_rejection_or_review_rate": 0.9486,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 196,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    },
+    "full_safesort_crej_2_0_default": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 910,
+          "HUMAN REVIEW": 67,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.9155,
+        "selective_accuracy": 0.9769,
+        "hazard_weighted_accepted_cost": 0.02515,
+        "gate_activations": {
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17,
+          "hazard_cost_gate": 22
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 23,
+          "ACCEPT": 14
+        },
+        "false_acceptance_rate": 0.0553,
+        "non_accept_rejection_or_review_rate": 0.9447,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 112,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    },
+    "full_safesort_crej_2_0_with_bmw_ctx": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 856,
+          "HUMAN REVIEW": 121,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.8612,
+        "selective_accuracy": 0.9801,
+        "hazard_weighted_accepted_cost": 0.01308,
+        "gate_activations": {
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17,
+          "bmw_context_guard": 54,
+          "hazard_cost_gate": 22
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 23,
+          "ACCEPT": 14
+        },
+        "false_acceptance_rate": 0.0553,
+        "non_accept_rejection_or_review_rate": 0.9447,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 112,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    },
+    "full_safesort_crej_3_0": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 912,
+          "HUMAN REVIEW": 65,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.9175,
+        "selective_accuracy": 0.977,
+        "hazard_weighted_accepted_cost": 0.02515,
+        "gate_activations": {
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17,
+          "hazard_cost_gate": 8
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 23,
+          "ACCEPT": 14
+        },
+        "false_acceptance_rate": 0.0553,
+        "non_accept_rejection_or_review_rate": 0.9447,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 61,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    },
+    "full_safesort_strict_sharps_cm": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 909,
+          "HUMAN REVIEW": 68,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.9145,
+        "selective_accuracy": 0.9769,
+        "hazard_weighted_accepted_cost": 0.02918,
+        "gate_activations": {
+          "hazard_cost_gate": 26,
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 23,
+          "ACCEPT": 14
+        },
+        "false_acceptance_rate": 0.0553,
+        "non_accept_rejection_or_review_rate": 0.9447,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 126,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    }
+  },
+  "phase5_domain_shift_and_multi_object": {
+    "preprocessing_ablation": {
+      "v3_valid_clean_crops_sub250": {
+        "robust_fg_false": {
+          "n_samples": 250,
+          "use_robust_foreground": false,
+          "foreground_activation_rate": 0.068,
+          "accept_rate": 0.86,
+          "mean_confidence": 0.9145,
+          "mean_knn_similarity": 0.7663,
+          "mean_latency_ms": 42.94,
+          "decision_counts": {
+            "ACCEPT": 215,
+            "LOW QUALITY": 6,
+            "HUMAN REVIEW": 27,
+            "REJECT-UNKNOWN": 2
+          },
+          "top1_accuracy": 0.96,
+          "selective_accuracy_on_accept": 0.9907
+        },
+        "robust_fg_true": {
+          "n_samples": 250,
+          "use_robust_foreground": true,
+          "foreground_activation_rate": 0.196,
+          "accept_rate": 0.776,
+          "mean_confidence": 0.869,
+          "mean_knn_similarity": 0.7304,
+          "mean_latency_ms": 84.95,
+          "decision_counts": {
+            "ACCEPT": 194,
+            "LOW QUALITY": 10,
+            "HUMAN REVIEW": 32,
+            "REJECT-UNKNOWN": 14
+          },
+          "top1_accuracy": 0.892,
+          "selective_accuracy_on_accept": 0.9742
+        }
+      },
+      "v3_test_medbin_clean_crops_sub250": {
+        "robust_fg_false": {
+          "n_samples": 250,
+          "use_robust_foreground": false,
+          "foreground_activation_rate": 0.0,
+          "accept_rate": 0.696,
+          "mean_confidence": 0.8887,
+          "mean_knn_similarity": 0.7286,
+          "mean_latency_ms": 35.14,
+          "decision_counts": {
+            "ACCEPT": 174,
+            "HUMAN REVIEW": 50,
+            "LOW QUALITY": 24,
+            "REJECT-UNKNOWN": 2
+          },
+          "top1_accuracy": 0.932,
+          "selective_accuracy_on_accept": 0.9655
+        },
+        "robust_fg_true": {
+          "n_samples": 250,
+          "use_robust_foreground": true,
+          "foreground_activation_rate": 0.0,
+          "accept_rate": 0.676,
+          "mean_confidence": 0.8882,
+          "mean_knn_similarity": 0.7286,
+          "mean_latency_ms": 40.57,
+          "decision_counts": {
+            "ACCEPT": 169,
+            "HUMAN REVIEW": 57,
+            "LOW QUALITY": 21,
+            "REJECT-UNKNOWN": 3
+          },
+          "top1_accuracy": 0.928,
+          "selective_accuracy_on_accept": 0.9763
+        }
+      },
+      "v3_test_external_oakd_n201": {
+        "robust_fg_false": {
+          "n_samples": 201,
+          "use_robust_foreground": false,
+          "foreground_activation_rate": 0.4826,
+          "accept_rate": 0.8806,
+          "mean_confidence": 0.9161,
+          "mean_knn_similarity": 0.7728,
+          "mean_latency_ms": 52.75,
+          "decision_counts": {
+            "HUMAN REVIEW": 13,
+            "ACCEPT": 177,
+            "REJECT-UNKNOWN": 7,
+            "LOW QUALITY": 4
+          },
+          "top1_accuracy": 0.9851,
+          "selective_accuracy_on_accept": 1.0
+        },
+        "robust_fg_true": {
+          "n_samples": 201,
+          "use_robust_foreground": true,
+          "foreground_activation_rate": 0.9403,
+          "accept_rate": 0.6318,
+          "mean_confidence": 0.745,
+          "mean_knn_similarity": 0.6337,
+          "mean_latency_ms": 272.69,
+          "decision_counts": {
+            "REJECT-UNKNOWN": 49,
+            "HUMAN REVIEW": 21,
+            "ACCEPT": 127,
+            "LOW QUALITY": 4
+          },
+          "top1_accuracy": 0.7711,
+          "selective_accuracy_on_accept": 0.9685
+        }
+      },
+      "synthetic_tabletop_domain_shift_n160": {
+        "robust_fg_false": {
+          "n_samples": 160,
+          "use_robust_foreground": false,
+          "foreground_activation_rate": 0.0625,
+          "accept_rate": 0.05,
+          "mean_confidence": 0.3964,
+          "mean_knn_similarity": 0.4696,
+          "mean_latency_ms": 40.48,
+          "decision_counts": {
+            "REJECT-UNKNOWN": 137,
+            "ACCEPT": 8,
+            "HUMAN REVIEW": 15
+          },
+          "top1_accuracy": 0.05,
+          "selective_accuracy_on_accept": 0.125
+        },
+        "robust_fg_true": {
+          "n_samples": 160,
+          "use_robust_foreground": true,
+          "foreground_activation_rate": 0.8063,
+          "accept_rate": 0.1,
+          "mean_confidence": 0.4613,
+          "mean_knn_similarity": 0.4833,
+          "mean_latency_ms": 263.61,
+          "decision_counts": {
+            "REJECT-UNKNOWN": 123,
+            "ACCEPT": 16,
+            "HUMAN REVIEW": 21
+          },
+          "top1_accuracy": 0.1688,
+          "selective_accuracy_on_accept": 0.375
+        }
+      },
+      "real_coco_non_biomedical_scenes_n80": {
+        "robust_fg_false": {
+          "n_samples": 80,
+          "use_robust_foreground": false,
+          "foreground_activation_rate": 0.025,
+          "accept_rate": 0.0375,
+          "mean_confidence": 0.3672,
+          "mean_knn_similarity": 0.4671,
+          "mean_latency_ms": 46.56,
+          "decision_counts": {
+            "REJECT-UNKNOWN": 71,
+            "ACCEPT": 3,
+            "HUMAN REVIEW": 6
+          },
+          "false_acceptance_rate": 0.0375,
+          "non_accept_rate": 0.9625
+        },
+        "robust_fg_true": {
+          "n_samples": 80,
+          "use_robust_foreground": true,
+          "foreground_activation_rate": 0.825,
+          "accept_rate": 0.0875,
+          "mean_confidence": 0.4369,
+          "mean_knn_similarity": 0.476,
+          "mean_latency_ms": 271.65,
+          "decision_counts": {
+            "REJECT-UNKNOWN": 64,
+            "HUMAN REVIEW": 9,
+            "ACCEPT": 7
+          },
+          "false_acceptance_rate": 0.0875,
+          "non_accept_rate": 0.9125
+        }
+      }
+    },
+    "multi_object_detection": {
+      "generated_at": "2026-12-12T14:13:33.336175+00:00",
+      "localizer_checkpoint": "medbin_localizer_v3.pth",
+      "synthetic_multi_object_scenes_n36": {
+        "separated_scenes": {
+          "scenes": 18,
+          "detected_boxes": 62
+        },
+        "overlapping_scenes": {
+          "scenes": 18,
+          "detected_boxes": 61
+        },
+        "gt_object_recall_iou_035": 0.5256,
+        "mean_detected_boxes_per_scene": 3.42,
+        "per_crop_decisions": {
+          "REJECT-UNKNOWN": 92,
+          "ACCEPT": 20,
+          "HUMAN REVIEW": 11
+        },
+        "per_crop_gt_match_rate": 0.2358
+      },
+      "real_coco_scenes_n30": {
+        "total_proposed_crops": 99,
+        "crop_and_scene_outcomes": {
+          "REJECT-UNKNOWN": 75,
+          "HUMAN REVIEW": 18,
+          "ACCEPT": 4,
+          "LOW QUALITY": 2
+        },
+        "false_accepts_on_real_non_biomedical": 4
+      }
+    }
+  },
+  "phase6_classification_reliability": {
+    "generated_at": "2026-12-12T14:09:54.197340+00:00",
+    "v3_closed_set_combined_n994": {
+      "n_samples": 994,
+      "num_model_classes": 41,
+      "classes_present": 41,
+      "top1_accuracy": 0.9406,
+      "top1_accuracy_wilson_95ci": [
+        0.9242,
+        0.9537
+      ],
+      "balanced_accuracy": 0.928,
+      "macro_precision": 0.934,
+      "macro_recall": 0.928,
+      "macro_f1": 0.9286,
+      "ece": 0.03416,
+      "brier_score": 0.09313,
+      "aurc": 0.01047,
+      "accept_rate": 0.9115,
+      "accept_rate_wilson_95ci": [
+        0.8922,
+        0.9276
+      ],
+      "selective_accuracy": 0.979,
+      "decision_counts": {
+        "HUMAN REVIEW": 76,
+        "REJECT-UNKNOWN": 12,
+        "ACCEPT": 906
+      },
+      "mean_latency_ms": 3.27
+    },
+    "v3_selective_with_rejection": {
+      "counts": {
+        "ACCEPT": 910,
+        "HUMAN REVIEW": 67,
+        "REJECT-UNKNOWN": 17
+      },
+      "accept_coverage": 0.9155,
+      "selective_accuracy": 0.9769,
+      "hazard_weighted_accepted_cost": 0.02515,
+      "gate_activations": {
+        "mi_gate": 37,
+        "conf_gate": 70,
+        "mild_ood_gate": 19,
+        "top2_margin_gate": 23,
+        "strong_ood_gate": 17,
+        "hazard_cost_gate": 22
+      }
+    },
+    "v3_selective_with_bmw_context_guard": {
+      "counts": {
+        "ACCEPT": 856,
+        "HUMAN REVIEW": 121,
+        "REJECT-UNKNOWN": 17
+      },
+      "accept_coverage": 0.8612,
+      "selective_accuracy": 0.9801,
+      "hazard_weighted_accepted_cost": 0.01308,
+      "gate_activations": {
+        "mi_gate": 37,
+        "conf_gate": 70,
+        "mild_ood_gate": 19,
+        "top2_margin_gate": 23,
+        "strong_ood_gate": 17,
+        "bmw_context_guard": 54,
+        "hazard_cost_gate": 22
+      }
+    },
+    "calibration_combined": {
+      "n_samples": 994,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.2906,
+        "ece": 0.04807,
+        "brier": 0.09769
+      },
+      "temperature_scaled_det": {
+        "nll": 0.27323,
+        "ece": 0.02519,
+        "brier": 0.09428
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.02988,
+        "brier": 0.09416
+      },
+      "ece_delta": -0.02288,
+      "brier_delta": -0.00341
+    },
+    "key_clinical_focus": {
+      "syringe": {
+        "support": 29,
+        "correct": 23,
+        "precision": 0.9583,
+        "recall": 0.7931,
+        "f1_score": 0.8679,
+        "recall_wilson_95ci": [
+          0.6161,
+          0.9015
+        ],
+        "accept_count": 23,
+        "accept_rate": 0.7931,
+        "accept_wilson_95ci": [
+          0.6161,
+          0.9015
+        ],
+        "underrepresented": true
+      },
+      "needle": {
+        "support": 9,
+        "correct": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "recall_wilson_95ci": [
+          0.7009,
+          1.0
+        ],
+        "accept_count": 9,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.7009,
+          1.0
+        ],
+        "underrepresented": true
+      },
+      "scalpel": {
+        "support": 12,
+        "correct": 11,
+        "precision": 0.9167,
+        "recall": 0.9167,
+        "f1_score": 0.9167,
+        "recall_wilson_95ci": [
+          0.6461,
+          0.9851
+        ],
+        "accept_count": 11,
+        "accept_rate": 0.9167,
+        "accept_wilson_95ci": [
+          0.6461,
+          0.9851
+        ],
+        "underrepresented": true
+      },
+      "blade": {
+        "support": 10,
+        "correct": 10,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1_score": 0.9091,
+        "recall_wilson_95ci": [
+          0.7225,
+          1.0
+        ],
+        "accept_count": 10,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.7225,
+          1.0
+        ],
+        "underrepresented": true
+      },
+      "tweezer_metal": {
+        "support": 13,
+        "correct": 9,
+        "precision": 0.75,
+        "recall": 0.6923,
+        "f1_score": 0.72,
+        "recall_wilson_95ci": [
+          0.4237,
+          0.8732
+        ],
+        "accept_count": 10,
+        "accept_rate": 0.7692,
+        "accept_wilson_95ci": [
+          0.4974,
+          0.9182
+        ],
+        "underrepresented": true
+      },
+      "pill": {
+        "support": 77,
+        "correct": 77,
+        "precision": 0.9747,
+        "recall": 1.0,
+        "f1_score": 0.9872,
+        "recall_wilson_95ci": [
+          0.9525,
+          1.0
+        ],
+        "accept_count": 70,
+        "accept_rate": 0.9091,
+        "accept_wilson_95ci": [
+          0.824,
+          0.9553
+        ],
+        "underrepresented": false
+      },
+      "capsule": {
+        "support": 28,
+        "correct": 27,
+        "precision": 0.9643,
+        "recall": 0.9643,
+        "f1_score": 0.9643,
+        "recall_wilson_95ci": [
+          0.8229,
+          0.9937
+        ],
+        "accept_count": 27,
+        "accept_rate": 0.9643,
+        "accept_wilson_95ci": [
+          0.8229,
+          0.9937
+        ],
+        "underrepresented": true
+      },
+      "drug_packaging": {
+        "support": 33,
+        "correct": 33,
+        "precision": 0.8684,
+        "recall": 1.0,
+        "f1_score": 0.9296,
+        "recall_wilson_95ci": [
+          0.8957,
+          1.0
+        ],
+        "accept_count": 31,
+        "accept_rate": 0.9394,
+        "accept_wilson_95ci": [
+          0.8039,
+          0.9832
+        ],
+        "underrepresented": false
+      },
+      "plastic_medical_bottle": {
+        "support": 29,
+        "correct": 28,
+        "precision": 0.9655,
+        "recall": 0.9655,
+        "f1_score": 0.9655,
+        "recall_wilson_95ci": [
+          0.8282,
+          0.9939
+        ],
+        "accept_count": 27,
+        "accept_rate": 0.931,
+        "accept_wilson_95ci": [
+          0.7804,
+          0.9809
+        ],
+        "underrepresented": true
+      },
+      "gauze": {
+        "support": 33,
+        "correct": 30,
+        "precision": 0.9375,
+        "recall": 0.9091,
+        "f1_score": 0.9231,
+        "recall_wilson_95ci": [
+          0.7643,
+          0.9686
+        ],
+        "accept_count": 28,
+        "accept_rate": 0.8485,
+        "accept_wilson_95ci": [
+          0.6908,
+          0.9335
+        ],
+        "underrepresented": false
+      },
+      "medical_gloves": {
+        "support": 132,
+        "correct": 131,
+        "precision": 0.9924,
+        "recall": 0.9924,
+        "f1_score": 0.9924,
+        "recall_wilson_95ci": [
+          0.9583,
+          0.9987
+        ],
+        "accept_count": 131,
+        "accept_rate": 0.9924,
+        "accept_wilson_95ci": [
+          0.9583,
+          0.9987
+        ],
+        "underrepresented": false
+      },
+      "Radioactive_objects": {
+        "support": 2,
+        "correct": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "recall_wilson_95ci": [
+          0.3424,
+          1.0
+        ],
+        "accept_count": 2,
+        "accept_rate": 1.0,
+        "accept_wilson_95ci": [
+          0.3424,
+          1.0
+        ],
+        "underrepresented": true
+      }
+    }
+  }
+}

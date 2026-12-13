@@ -1,0 +1,307 @@
+{
+  "generated_at": "2026-12-12T14:09:54.197340+00:00",
+  "v3_closed_set_combined_n994": {
+    "n_samples": 994,
+    "num_model_classes": 41,
+    "classes_present": 41,
+    "top1_accuracy": 0.9406,
+    "top1_accuracy_wilson_95ci": [
+      0.9242,
+      0.9537
+    ],
+    "balanced_accuracy": 0.928,
+    "macro_precision": 0.934,
+    "macro_recall": 0.928,
+    "macro_f1": 0.9286,
+    "ece": 0.03416,
+    "brier_score": 0.09313,
+    "aurc": 0.01047,
+    "accept_rate": 0.9115,
+    "accept_rate_wilson_95ci": [
+      0.8922,
+      0.9276
+    ],
+    "selective_accuracy": 0.979,
+    "decision_counts": {
+      "HUMAN REVIEW": 76,
+      "REJECT-UNKNOWN": 12,
+      "ACCEPT": 906
+    },
+    "mean_latency_ms": 3.27
+  },
+  "v3_selective_with_rejection": {
+    "counts": {
+      "ACCEPT": 910,
+      "HUMAN REVIEW": 67,
+      "REJECT-UNKNOWN": 17
+    },
+    "accept_coverage": 0.9155,
+    "selective_accuracy": 0.9769,
+    "hazard_weighted_accepted_cost": 0.02515,
+    "gate_activations": {
+      "mi_gate": 37,
+      "conf_gate": 70,
+      "mild_ood_gate": 19,
+      "top2_margin_gate": 23,
+      "strong_ood_gate": 17,
+      "hazard_cost_gate": 22
+    }
+  },
+  "v3_selective_with_bmw_context_guard": {
+    "counts": {
+      "ACCEPT": 856,
+      "HUMAN REVIEW": 121,
+      "REJECT-UNKNOWN": 17
+    },
+    "accept_coverage": 0.8612,
+    "selective_accuracy": 0.9801,
+    "hazard_weighted_accepted_cost": 0.01308,
+    "gate_activations": {
+      "mi_gate": 37,
+      "conf_gate": 70,
+      "mild_ood_gate": 19,
+      "top2_margin_gate": 23,
+      "strong_ood_gate": 17,
+      "bmw_context_guard": 54,
+      "hazard_cost_gate": 22
+    }
+  },
+  "calibration_combined": {
+    "n_samples": 994,
+    "temperature_T": 0.888552,
+    "raw_softmax": {
+      "nll": 0.2906,
+      "ece": 0.04807,
+      "brier": 0.09769
+    },
+    "temperature_scaled_det": {
+      "nll": 0.27323,
+      "ece": 0.02519,
+      "brier": 0.09428
+    },
+    "mc_20_pass_calibrated": {
+      "ece": 0.02988,
+      "brier": 0.09416
+    },
+    "ece_delta": -0.02288,
+    "brier_delta": -0.00341
+  },
+  "key_clinical_focus": {
+    "syringe": {
+      "support": 29,
+      "correct": 23,
+      "precision": 0.9583,
+      "recall": 0.7931,
+      "f1_score": 0.8679,
+      "recall_wilson_95ci": [
+        0.6161,
+        0.9015
+      ],
+      "accept_count": 23,
+      "accept_rate": 0.7931,
+      "accept_wilson_95ci": [
+        0.6161,
+        0.9015
+      ],
+      "underrepresented": true
+    },
+    "needle": {
+      "support": 9,
+      "correct": 9,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "recall_wilson_95ci": [
+        0.7009,
+        1.0
+      ],
+      "accept_count": 9,
+      "accept_rate": 1.0,
+      "accept_wilson_95ci": [
+        0.7009,
+        1.0
+      ],
+      "underrepresented": true
+    },
+    "scalpel": {
+      "support": 12,
+      "correct": 11,
+      "precision": 0.9167,
+      "recall": 0.9167,
+      "f1_score": 0.9167,
+      "recall_wilson_95ci": [
+        0.6461,
+        0.9851
+      ],
+      "accept_count": 11,
+      "accept_rate": 0.9167,
+      "accept_wilson_95ci": [
+        0.6461,
+        0.9851
+      ],
+      "underrepresented": true
+    },
+    "blade": {
+      "support": 10,
+      "correct": 10,
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1_score": 0.9091,
+      "recall_wilson_95ci": [
+        0.7225,
+        1.0
+      ],
+      "accept_count": 10,
+      "accept_rate": 1.0,
+      "accept_wilson_95ci": [
+        0.7225,
+        1.0
+      ],
+      "underrepresented": true
+    },
+    "tweezer_metal": {
+      "support": 13,
+      "correct": 9,
+      "precision": 0.75,
+      "recall": 0.6923,
+      "f1_score": 0.72,
+      "recall_wilson_95ci": [
+        0.4237,
+        0.8732
+      ],
+      "accept_count": 10,
+      "accept_rate": 0.7692,
+      "accept_wilson_95ci": [
+        0.4974,
+        0.9182
+      ],
+      "underrepresented": true
+    },
+    "pill": {
+      "support": 77,
+      "correct": 77,
+      "precision": 0.9747,
+      "recall": 1.0,
+      "f1_score": 0.9872,
+      "recall_wilson_95ci": [
+        0.9525,
+        1.0
+      ],
+      "accept_count": 70,
+      "accept_rate": 0.9091,
+      "accept_wilson_95ci": [
+        0.824,
+        0.9553
+      ],
+      "underrepresented": false
+    },
+    "capsule": {
+      "support": 28,
+      "correct": 27,
+      "precision": 0.9643,
+      "recall": 0.9643,
+      "f1_score": 0.9643,
+      "recall_wilson_95ci": [
+        0.8229,
+        0.9937
+      ],
+      "accept_count": 27,
+      "accept_rate": 0.9643,
+      "accept_wilson_95ci": [
+        0.8229,
+        0.9937
+      ],
+      "underrepresented": true
+    },
+    "drug_packaging": {
+      "support": 33,
+      "correct": 33,
+      "precision": 0.8684,
+      "recall": 1.0,
+      "f1_score": 0.9296,
+      "recall_wilson_95ci": [
+        0.8957,
+        1.0
+      ],
+      "accept_count": 31,
+      "accept_rate": 0.9394,
+      "accept_wilson_95ci": [
+        0.8039,
+        0.9832
+      ],
+      "underrepresented": false
+    },
+    "plastic_medical_bottle": {
+      "support": 29,
+      "correct": 28,
+      "precision": 0.9655,
+      "recall": 0.9655,
+      "f1_score": 0.9655,
+      "recall_wilson_95ci": [
+        0.8282,
+        0.9939
+      ],
+      "accept_count": 27,
+      "accept_rate": 0.931,
+      "accept_wilson_95ci": [
+        0.7804,
+        0.9809
+      ],
+      "underrepresented": true
+    },
+    "gauze": {
+      "support": 33,
+      "correct": 30,
+      "precision": 0.9375,
+      "recall": 0.9091,
+      "f1_score": 0.9231,
+      "recall_wilson_95ci": [
+        0.7643,
+        0.9686
+      ],
+      "accept_count": 28,
+      "accept_rate": 0.8485,
+      "accept_wilson_95ci": [
+        0.6908,
+        0.9335
+      ],
+      "underrepresented": false
+    },
+    "medical_gloves": {
+      "support": 132,
+      "correct": 131,
+      "precision": 0.9924,
+      "recall": 0.9924,
+      "f1_score": 0.9924,
+      "recall_wilson_95ci": [
+        0.9583,
+        0.9987
+      ],
+      "accept_count": 131,
+      "accept_rate": 0.9924,
+      "accept_wilson_95ci": [
+        0.9583,
+        0.9987
+      ],
+      "underrepresented": false
+    },
+    "Radioactive_objects": {
+      "support": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "recall_wilson_95ci": [
+        0.3424,
+        1.0
+      ],
+      "accept_count": 2,
+      "accept_rate": 1.0,
+      "accept_wilson_95ci": [
+        0.3424,
+        1.0
+      ],
+      "underrepresented": true
+    }
+  }
+}

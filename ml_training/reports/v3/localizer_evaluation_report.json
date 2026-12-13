@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-12-08T13:32:23.809364+00:00",
+  "device": "cuda",
+  "checkpoint_path": "I:\\Safe Sort Project\\backend\\models\\v3\\medbin_localizer_v3.pth",
+  "best_val_loss": 0.2747,
+  "valid_evaluation": {
+    "scene_images": 426,
+    "total_gt_boxes": 1283,
+    "recall_at_iou50": 0.7303,
+    "recall_at_iou30": 0.848,
+    "mean_best_iou": 0.5982,
+    "mean_latency_ms": 26.45
+  },
+  "test_evaluation": {
+    "scene_images": 29,
+    "total_gt_boxes": 209,
+    "recall_at_iou50": 0.5407,
+    "recall_at_iou30": 0.7225,
+    "mean_best_iou": 0.4823,
+    "mean_latency_ms": 25.84
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8047,
+      "val_loss": 0.4538
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4029,
+      "val_loss": 0.35
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.281,
+      "val_loss": 0.3135
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2179,
+      "val_loss": 0.2949
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1766,
+      "val_loss": 0.2883
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1303,
+      "val_loss": 0.3113
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1181,
+      "val_loss": 0.2946
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1019,
+      "val_loss": 0.2747
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0886,
+      "val_loss": 0.2801
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0792,
+      "val_loss": 0.2836
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0718,
+      "val_loss": 0.288
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0692,
+      "val_loss": 0.2946
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0631,
+      "val_loss": 0.2803
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.058,
+      "val_loss": 0.2919
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0568,
+      "val_loss": 0.2904
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.0575,
+      "val_loss": 0.2903
+    }
+  ]
+}

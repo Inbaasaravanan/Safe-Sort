@@ -62,6 +62,31 @@ def _extract_top_k(
     return top_list, margin
 
 
+def resolve_cost_matrix(
+    cost_matrix: np.ndarray | list[list[float]] | None = None,
+    calibrated_overrides: dict | None = None,
+) -> tuple[np.ndarray, str]:
+    """
+    Resolve configurable 5x5 misrouting cost matrix for the 5 waste groups.
+    Falls back to DEFAULT_COST_MATRIX (project safety policy, not an official WHO mandate).
+    """
+    candidate = cost_matrix
+    source = "explicit_override"
+    if candidate is None and isinstance(calibrated_overrides, dict) and calibrated_overrides.get("cost_matrix") is not None:
+        candidate = calibrated_overrides.get("cost_matrix")
+        source = "calibrated_config"
+    if candidate is None:
+        return DEFAULT_COST_MATRIX.copy(), "default_project_policy"
+
+    arr = np.asarray(candidate, dtype=np.float64)
+    expected_shape = (len(WASTE_GROUPS), len(WASTE_GROUPS))
+    if arr.shape != expected_shape:
+        raise ValueError(f"cost_matrix must have shape {expected_shape}, got {arr.shape}.")
+    if np.any(arr < 0):
+        raise ValueError("cost_matrix entries must be non-negative.")
+    return arr, source
+
+
 def _sigmoid(x: float) -> float:
     return float(1.0 / (1.0 + np.exp(-np.clip(x, -20.0, 20.0))))
 
@@ -80,7 +105,7 @@ def make_decision(
     reject_confidence_min: float = 0.45,
     max_acceptable_mi: float = 0.25,
     max_reject_mi: float = 0.50,
-    c_rej: float = 2.0,
+    c_rej: float | None = 2.0,
     feature_similarity: float | None = None,
     mahalanobis_distance: float | None = None,
     image_quality: dict | None = None,
@@ -88,6 +113,8 @@ def make_decision(
     use_calibrated_thresholds: bool = False,
     calibrated_overrides: dict | None = None,
     localization_uncertain: bool = False,
+    allow_low_quality_decision: bool = False,
+    cost_matrix: np.ndarray | list[list[float]] | None = None,
 ) -> dict:
     """
     Combine Energy OOD, Penultimate Feature-Space k-NN Similarity, optional
@@ -110,6 +137,22 @@ def make_decision(
     quality_issues = quality_info.get("issues", [])
 
     # Compute expected hazard misrouting risk R(y_hat | x) = sum_k q_k(x) * C[h(k), h(y_hat)]
+    effective_cost_matrix, cost_matrix_source = resolve_cost_matrix(
+        cost_matrix=cost_matrix,
+        calibrated_overrides=calibrated_overrides if use_calibrated_thresholds else None,
+    )
+    eff_c_rej = 2.0 if c_rej is None else float(c_rej)
+    if use_calibrated_thresholds and calibrated_overrides and calibrated_overrides.get("c_rej") is not None:
+        override_c_rej = float(calibrated_overrides["c_rej"])
+        eff_c_rej = override_c_rej if c_rej is None else min(eff_c_rej, override_c_rej)
+    c_rej = eff_c_rej
+
+    hazard_policy_meta = {
+        "c_rej": float(c_rej),
+        "cost_matrix_source": cost_matrix_source,
+        "policy_origin": "Project-defined configurable safety policy (not an official WHO mandate)",
+    }
+
     group_to_idx = {g: i for i, g in enumerate(WASTE_GROUPS)}
     pred_group_idx = group_to_idx.get(pred_group, 4)
     expected_cost = 0.0
@@ -117,7 +160,7 @@ def make_decision(
         g_name = class_to_waste_group.get(cls_name, "General")
         true_group_idx = group_to_idx.get(g_name, 4)
         expected_cost += float(calibrated_probs[k_idx]) * float(
-            DEFAULT_COST_MATRIX[true_group_idx, pred_group_idx]
+            effective_cost_matrix[true_group_idx, pred_group_idx]
         )
 
     is_v2 = bool(ood_params and ood_params.get("version") == "safesort_v2_multisignal" and "stats_v2" in ood_params)
@@ -140,6 +183,8 @@ def make_decision(
         ood_score = _sigmoid(tau_open - reliability)
 
         base_meta = {
+            "calibrated_confidence": float(cal_conf),
+            "max_softmax_prob": float(cal_conf),
             "ood_status": ood_status,
             "reliability_score": float(reliability),
             "ood_score": float(ood_score),
@@ -172,6 +217,27 @@ def make_decision(
                 "reason": (
                     f"Prediction is unreliable (calibrated confidence {cal_conf:.1%}, "
                     f"mutual information {mutual_information:.4f})."
+                ),
+            }
+
+        severe_or_unsuitable_v1 = bool(
+            quality_status == "UNSUITABLE"
+            or quality_info.get("severe_unreadable", False)
+            or not quality_info.get("suitable_for_accept", True)
+        )
+        if allow_low_quality_decision and quality_status != "SUITABLE" and severe_or_unsuitable_v1:
+            return {
+                **base_meta,
+                "final_decision": "LOW QUALITY",
+                "decision_category": "LOW QUALITY",
+                "case_type": "CASE_E_LOW_QUALITY",
+                "withhold_prediction": True,
+                "recommended_action": (
+                    "Recapture specimen photo under brighter lighting, sharp focus, and clearer centering."
+                ),
+                "reason": (
+                    f"Low image quality ({'; '.join(quality_issues[:2]) or quality_status}); "
+                    "classification withheld—retake photo before sorting."
                 ),
             }
 
@@ -308,6 +374,8 @@ def make_decision(
         ood_status = "IN_DISTRIBUTION"
 
     meta_v2 = {
+        "calibrated_confidence": float(cal_conf),
+        "max_softmax_prob": float(cal_conf),
         "ood_status": ood_status,
         "reliability_score": reliability_v2,
         "ood_score": ood_score,
@@ -318,6 +386,7 @@ def make_decision(
         "top2_margin": top2_margin,
         "top_3_predictions": top_3,
         "expected_misrouting_cost": float(expected_cost),
+        "hazard_cost_policy": hazard_policy_meta,
         "image_quality_status": quality_status,
         "signal_disagreement": signal_disagreement,
     }
@@ -329,16 +398,25 @@ def make_decision(
             severe_unreadable_quality or cal_conf < accept_confidence_min or is_mild_ood
         )
         issue_text = "; ".join(quality_issues[:2]) or f"quality status {quality_status}"
+        low_quality_active = bool(allow_low_quality_decision)
         return {
             **meta_v2,
-            "final_decision": "HUMAN REVIEW",
-            "decision_category": "MANUAL REVIEW",
-            "case_type": "CASE_D_UNCERTAIN_QUALITY",
+            "final_decision": "LOW QUALITY" if low_quality_active else "HUMAN REVIEW",
+            "decision_category": "LOW QUALITY" if low_quality_active else "MANUAL REVIEW",
+            "case_type": "CASE_E_LOW_QUALITY" if low_quality_active else "CASE_D_UNCERTAIN_QUALITY",
             "withhold_prediction": withhold_q,
-            "recommended_action": "Withhold automated sorting; re-capture a clear photograph or verify manually.",
+            "recommended_action": (
+                "Recapture specimen photo under brighter lighting, sharp focus, and clearer centering."
+                if low_quality_active
+                else "Withhold automated sorting; re-capture a clear photograph or verify manually."
+            ),
             "reason": (
-                f"Uncertain or degraded image suitability ({issue_text}); automatic decision withheld "
-                "and escalated for manual supervisor review."
+                f"Low image quality ({issue_text}); classification withheld—retake photo before sorting."
+                if low_quality_active
+                else (
+                    f"Uncertain or degraded image suitability ({issue_text}); automatic decision withheld "
+                    "and escalated for manual supervisor review."
+                )
             ),
         }
 

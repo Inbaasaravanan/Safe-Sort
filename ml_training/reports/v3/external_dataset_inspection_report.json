@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-08T13:09:16.474461+00:00",
+  "medical_waste_4": {
+    "present": true,
+    "dataset_label": "Medical_Waste_4.0",
+    "path": "ml_training\\external_datasets\\medical_waste_4\\Medical Waste 4.0",
+    "total_images": 4245,
+    "corrupt_images": 0,
+    "corrupt_examples": [],
+    "non_image_files_count": 1,
+    "non_image_files_sample": [
+      "readme.txt"
+    ],
+    "class_counts": {
+      "gauze": 393,
+      "glove_pair_latex": 330,
+      "glove_pair_nitrile": 330,
+      "glove_pair_surgery": 300,
+      "glove_single_latex": 303,
+      "glove_single_nitrile": 333,
+      "glove_single_surgery": 306,
+      "medical_cap": 306,
+      "medical_glasses": 318,
+      "shoe_cover_pair": 351,
+      "shoe_cover_single": 312,
+      "test_tube": 363,
+      "urine_bag": 300
+    },
+    "modality_counts": {
+      "rgb": 1415,
+      "stereo_left": 1415,
+      "stereo_right": 1415
+    },
+    "resolution_stats": {
+      "width_min_median_max": [
+        640,
+        640,
+        1920
+      ],
+      "height_min_median_max": [
+        400,
+        400,
+        1080
+      ]
+    },
+    "laplacian_var_p10_p50_p90": [
+      29.07,
+      47.96,
+      112.49
+    ],
+    "unique_capture_stems": 1415,
+    "unique_sha256": 4245
+  },
+  "medical_waste_4_canonical_map": {
+    "gauze": {
+      "mapped_class": "gauze",
+      "mapping_action": "direct_overlap_medbin",
+      "license": "CC BY 4.0",
+      "notes": "Sterile/used surgical gauze; matches MedBin 'gauze' semantically."
+    },
+    "glove_pair_latex": {
+      "mapped_class": "medical_gloves",
+      "mapping_action": "direct_overlap_medbin",
+      "license": "CC BY 4.0",
+      "notes": "Latex surgical/exam gloves pair -> MedBin 'medical_gloves'."
+    },
+    "glove_pair_nitrile": {
+      "mapped_class": "medical_gloves",
+      "mapping_action": "direct_overlap_medbin",
+      "license": "CC BY 4.0",
+      "notes": "Nitrile gloves pair -> MedBin 'medical_gloves'."
+    },
+    "glove_pair_surgery": {
+      "mapped_class": "medical_gloves",
+      "mapping_action": "direct_overlap_medbin",
+      "license": "CC BY 4.0",
+      "notes": "Surgical gloves pair -> MedBin 'medical_gloves'."
+    },
+    "glove_single_latex": {
+      "mapped_class": "medical_gloves",
+      "mapping_action": "direct_overlap_medbin",
+      "license": "CC BY 4.0",
+      "notes": "Single latex glove -> MedBin 'medical_gloves'."
+    },
+    "glove_single_nitrile": {
+      "mapped_class": "medical_gloves",
+      "mapping_action": "direct_overlap_medbin",
+      "license": "CC BY 4.0",
+      "notes": "Single nitrile glove -> MedBin 'medical_gloves'."
+    },
+    "glove_single_surgery": {
+      "mapped_class": "medical_gloves",
+      "mapping_action": "direct_overlap_medbin",
+      "license": "CC BY 4.0",
+      "notes": "Single surgical glove -> MedBin 'medical_gloves'."
+    },
+    "test_tube": {
+      "mapped_class": "reagent_tube",
+      "mapping_action": "verified_overlap_medbin",
+      "license": "CC BY 4.0",
+      "notes": "Laboratory specimen/reagent test tubes -> MedBin 'reagent_tube' (verified visually)."
+    },
+    "medical_cap": {
+      "mapped_class": "medical_cap",
+      "mapping_action": "new_expanded_class",
+      "license": "CC BY 4.0",
+      "notes": "New clinical PPE class not present in MedBin; added cleanly as 'medical_cap' (Yellow BMW bin)."
+    },
+    "medical_glasses": {
+      "mapped_class": "medical_glasses",
+      "mapping_action": "new_expanded_class",
+      "license": "CC BY 4.0",
+      "notes": "New PPE eye-protection class not present in MedBin; added cleanly as 'medical_glasses' (Red BMW bin)."
+    },
+    "shoe_cover_pair": {
+      "mapped_class": "shoe_cover",
+      "mapping_action": "new_expanded_class",
+      "license": "CC BY 4.0",
+      "notes": "New PPE shoe cover class; merged single+pair views cleanly as 'shoe_cover' (Red BMW bin)."
+    },
+    "shoe_cover_single": {
+      "mapped_class": "shoe_cover",
+      "mapping_action": "new_expanded_class",
+      "license": "CC BY 4.0",
+      "notes": "New PPE shoe cover class; merged single+pair views cleanly as 'shoe_cover' (Red BMW bin)."
+    },
+    "urine_bag": {
+      "mapped_class": "urine_bag",
+      "mapping_action": "new_expanded_class",
+      "license": "CC BY 4.0",
+      "notes": "Distinct catheter urine collection bag; kept distinct from MedBin 'medical_infusion_bag' (Red BMW bin)."
+    }
+  },
+  "trashbox_manual": {
+    "present": false,
+    "path": "ml_training\\external_datasets\\trashbox_manual"
+  }
+}

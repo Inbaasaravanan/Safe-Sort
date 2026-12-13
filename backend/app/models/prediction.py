@@ -60,8 +60,16 @@ class Prediction(db.Model):
         uselist=False,
         cascade="all, delete-orphan",
     )
+    detected_objects = db.relationship(
+        "PredictionObject",
+        back_populates="prediction",
+        order_by="PredictionObject.object_index",
+        cascade="all, delete-orphan",
+    )
 
     def to_dict(self, include_operator: bool = False) -> dict:
+        quality_details = _loads_json(self.quality_details)
+        qd = quality_details if isinstance(quality_details, dict) else {}
         payload = {
             "id": self.id,
             "user_id": self.user_id,
@@ -90,10 +98,34 @@ class Prediction(db.Model):
             "image_quality_status": self.image_quality_status,
             "signal_disagreement": bool(self.signal_disagreement),
             "top_3_predictions": _loads_json(self.top_3_predictions) or [],
-            "quality_details": _loads_json(self.quality_details),
+            "quality_details": quality_details,
+            "bmw_bin": qd.get("bmw_bin"),
+            "recommended_bin": qd.get("recommended_bin"),
+            "bmw_category": qd.get("bmw_category"),
+            "recommended_action": qd.get("recommended_action"),
+            "context_dependent": bool(qd.get("context_dependent", False)),
+            "context_warning": qd.get("context_warning"),
+            "context_review_triggered": bool(qd.get("context_review_triggered", False)),
+            "model_version_used": qd.get("model_version_used"),
+            "v2_verifier": qd.get("v2_verifier"),
+            "multi_object_detections": qd.get("multi_object_detections", []),
+            "detected_objects": [obj.to_dict() for obj in self.detected_objects],
+            "object_count": (
+                len(self.detected_objects)
+                if self.detected_objects
+                else (0 if self.final_decision == "NO OBJECTS DETECTED" else 1)
+            ),
+            "is_multi_object": bool(
+                qd.get("is_multi_object") or len(self.detected_objects) >= 2
+            ),
+            "detection_summary": qd.get("detection_summary"),
             "decision_category": (
                 self.decision_category
-                or ("MANUAL REVIEW" if self.final_decision in {"HUMAN REVIEW", "REJECT-UNCERTAIN"} else self.final_decision)
+                or (
+                    "LOW QUALITY"
+                    if self.final_decision == "LOW QUALITY"
+                    else ("MANUAL REVIEW" if self.final_decision in {"HUMAN REVIEW", "REJECT-UNCERTAIN"} else self.final_decision)
+                )
             ),
             "final_decision": self.final_decision,
             "rejection_reason": self.rejection_reason,

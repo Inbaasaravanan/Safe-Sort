@@ -4,7 +4,7 @@ from pathlib import Path
 from flask import Blueprint, current_app, g, jsonify, request, send_from_directory
 
 from app.extensions import db
-from app.models import ModelMetadata, Prediction, Review
+from app.models import ModelMetadata, Prediction, PredictionObject, Review
 from app.services.bootstrap_service import resolve_checkpoint_and_config
 from app.services.image_service import validate_upload_filename
 from app.services.prediction_service import PredictionService
@@ -14,7 +14,14 @@ from app.utils.security import auth_required, role_required
 operator_bp = Blueprint("operator", __name__)
 
 
-def _load_calibrated_overrides() -> dict | None:
+def _load_calibrated_overrides(prefer_v3: bool = False) -> dict | None:
+    if prefer_v3:
+        v3_thresh = Path(current_app.config["MODEL_DIR"]) / "v3" / "calibrated_thresholds_v3.json"
+        if v3_thresh.is_file():
+            try:
+                return json.loads(v3_thresh.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
     cfg_path = current_app.config.get("CALIBRATED_THRESHOLDS_PATH")
     if not cfg_path:
         return None
@@ -30,17 +37,34 @@ def _load_calibrated_overrides() -> dict | None:
 def _get_prediction_service() -> PredictionService:
     model_meta = ModelMetadata.query.first()
     model_dir = Path(current_app.config["MODEL_DIR"])
-    default_ckpt, _ = resolve_checkpoint_and_config(model_dir)
+    prefer_v3 = bool(current_app.config.get("USE_V3_EXPANDED_MODEL", False))
+    default_ckpt, _ = resolve_checkpoint_and_config(model_dir, prefer_v3=prefer_v3)
 
-    ckpt_path = (
-        Path(model_meta.model_file_path)
-        if model_meta and model_meta.model_file_path and Path(model_meta.model_file_path).is_file()
-        else default_ckpt
-    )
+    if prefer_v3 and "v3" in default_ckpt.parts and default_ckpt.is_file():
+        ckpt_path = default_ckpt
+    elif model_meta and model_meta.model_file_path and Path(model_meta.model_file_path).is_file():
+        ckpt_path = Path(model_meta.model_file_path)
+    else:
+        ckpt_path = default_ckpt
+
     use_robust_fg = bool(current_app.config.get("USE_ROBUST_FOREGROUND_PREPROCESSING", False))
     use_fg_quality = bool(current_app.config.get("USE_FOREGROUND_AWARE_QUALITY", False))
     use_cal_thresh = bool(current_app.config.get("USE_CALIBRATED_THRESHOLDS", False))
     use_gpu_opt = bool(current_app.config.get("USE_GPU_KNN_AND_BATCHED_MC", True))
+    use_indian_bmw = bool(current_app.config.get("USE_INDIAN_BMW_RULES", False))
+    use_context_bmw = bool(current_app.config.get("USE_CONTEXT_DEPENDENT_BMW_REVIEW", False))
+    use_low_quality = bool(current_app.config.get("USE_LOW_QUALITY_DECISION", False))
+    use_localizer = bool(current_app.config.get("USE_LOCALIZER_DETECTOR", False))
+    use_v2_verifier = bool(current_app.config.get("USE_V2_SECONDARY_VERIFIER", False))
+    use_multi_object = bool(current_app.config.get("USE_MULTI_OBJECT_DETECTION", False))
+    hazard_c_rej = float(current_app.config.get("HAZARD_REJECTION_COST", 2.0))
+    raw_cm = (current_app.config.get("HAZARD_COST_MATRIX_JSON") or "").strip()
+    hazard_cost_matrix = None
+    if raw_cm:
+        try:
+            hazard_cost_matrix = json.loads(raw_cm)
+        except ValueError:
+            hazard_cost_matrix = None
 
     service = current_app.extensions.get("safe_sort_prediction_service")
     if (
@@ -50,6 +74,14 @@ def _get_prediction_service() -> PredictionService:
         or service.use_foreground_aware_quality != use_fg_quality
         or service.use_calibrated_thresholds != use_cal_thresh
         or service.use_gpu_knn_and_batched_mc != use_gpu_opt
+        or service.use_indian_bmw_rules != use_indian_bmw
+        or service.use_context_dependent_bmw_review != use_context_bmw
+        or service.use_low_quality_decision != use_low_quality
+        or service.use_localizer_detector != use_localizer
+        or service.use_v2_secondary_verifier != use_v2_verifier
+        or service.use_multi_object_detection != use_multi_object
+        or service.hazard_rejection_cost != hazard_c_rej
+        or service.hazard_cost_matrix != hazard_cost_matrix
     ):
         service = PredictionService(
             ckpt_path,
@@ -57,7 +89,15 @@ def _get_prediction_service() -> PredictionService:
             use_foreground_aware_quality=use_fg_quality,
             use_calibrated_thresholds=use_cal_thresh,
             use_gpu_knn_and_batched_mc=use_gpu_opt,
-            calibrated_thresholds=_load_calibrated_overrides() if use_cal_thresh else None,
+            calibrated_thresholds=_load_calibrated_overrides(prefer_v3=prefer_v3) if use_cal_thresh else None,
+            use_indian_bmw_rules=use_indian_bmw,
+            use_context_dependent_bmw_review=use_context_bmw,
+            use_low_quality_decision=use_low_quality,
+            use_localizer_detector=use_localizer,
+            use_v2_secondary_verifier=use_v2_verifier,
+            use_multi_object_detection=use_multi_object,
+            hazard_rejection_cost=hazard_c_rej,
+            hazard_cost_matrix=hazard_cost_matrix,
         )
         current_app.extensions["safe_sort_prediction_service"] = service
     return service
@@ -124,6 +164,19 @@ def create_prediction():
     if err_msg:
         return jsonify({"error": err_msg}), 400
 
+    inspection_mode = (request.form.get("inspection_mode") or "auto").strip().lower()
+    if inspection_mode not in {"auto", "single", "multi"}:
+        return (
+            jsonify(
+                {
+                    "error": (
+                        "Invalid inspection_mode. Expected 'auto', 'single', or 'multi'."
+                    )
+                }
+            ),
+            400,
+        )
+
     service = _get_prediction_service()
     if not service.is_ready():
         return (
@@ -144,6 +197,7 @@ def create_prediction():
             file_storage=image_file,
             upload_dir=current_app.config["UPLOAD_FOLDER"],
             gradcam_dir=current_app.config["GRADCAM_FOLDER"],
+            inspection_mode=inspection_mode,
         )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
@@ -272,6 +326,10 @@ def get_prediction_uncertainty_analysis(prediction_id: int):
             "final_decision": data["final_decision"],
             "decision_category": data["decision_category"],
             "rejection_reason": data["rejection_reason"],
+            "detected_objects": data.get("detected_objects", []),
+            "object_count": data.get("object_count", 1),
+            "is_multi_object": data.get("is_multi_object", False),
+            "detection_summary": data.get("detection_summary"),
         }
     )
 
@@ -304,4 +362,50 @@ def get_prediction_gradcam(prediction_id: int):
         return jsonify({"error": "No Grad-CAM visualization stored for this prediction."}), 404
 
     filename = Path(prediction.gradcam_path).name
+    return send_from_directory(current_app.config["GRADCAM_FOLDER"], filename)
+
+
+@operator_bp.get("/predictions/<int:prediction_id>/objects/<int:object_index>/crop")
+@auth_required
+def get_prediction_object_crop(prediction_id: int, object_index: int):
+    prediction = db.get_or_404(Prediction, prediction_id)
+    if (
+        g.current_user.role == "operator"
+        and prediction.user_id != g.current_user.id
+    ):
+        return jsonify({"error": "Forbidden."}), 403
+
+    obj = PredictionObject.query.filter_by(
+        prediction_id=prediction.id, object_index=object_index
+    ).first()
+    if not obj or not obj.crop_path:
+        return jsonify({"error": "Object crop image not found."}), 404
+
+    filename = Path(obj.crop_path).name
+    file_path = Path(current_app.config["UPLOAD_FOLDER"]) / filename
+    if not file_path.is_file():
+        return jsonify({"error": "Object crop image file missing on disk."}), 404
+    return send_from_directory(current_app.config["UPLOAD_FOLDER"], filename)
+
+
+@operator_bp.get("/predictions/<int:prediction_id>/objects/<int:object_index>/gradcam")
+@auth_required
+def get_prediction_object_gradcam(prediction_id: int, object_index: int):
+    prediction = db.get_or_404(Prediction, prediction_id)
+    if (
+        g.current_user.role == "operator"
+        and prediction.user_id != g.current_user.id
+    ):
+        return jsonify({"error": "Forbidden."}), 403
+
+    obj = PredictionObject.query.filter_by(
+        prediction_id=prediction.id, object_index=object_index
+    ).first()
+    if not obj or not obj.gradcam_path:
+        return jsonify({"error": "Object Grad-CAM visualization not found."}), 404
+
+    filename = Path(obj.gradcam_path).name
+    file_path = Path(current_app.config["GRADCAM_FOLDER"]) / filename
+    if not file_path.is_file():
+        return jsonify({"error": "Object Grad-CAM file missing on disk."}), 404
     return send_from_directory(current_app.config["GRADCAM_FOLDER"], filename)

@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-12T14:09:01.698607+00:00",
+  "policy_documentation": {
+    "c_rej_default": 2.0,
+    "cost_matrix_note": "Project-defined configurable safety policy (not an official WHO mandate)."
+  },
+  "recommended_production_config": {
+    "known_combined_n994": {
+      "counts": {
+        "ACCEPT": 856,
+        "HUMAN REVIEW": 121,
+        "REJECT-UNKNOWN": 17
+      },
+      "accept_coverage": 0.8612,
+      "selective_accuracy": 0.9801,
+      "hazard_weighted_accepted_cost": 0.01308,
+      "gate_activations": {
+        "mi_gate": 37,
+        "conf_gate": 70,
+        "mild_ood_gate": 19,
+        "top2_margin_gate": 23,
+        "strong_ood_gate": 17,
+        "bmw_context_guard": 54,
+        "hazard_cost_gate": 22
+      }
+    },
+    "real_coco_test_ood": {
+      "n_samples": 253,
+      "counts": {
+        "REJECT-UNKNOWN": 216,
+        "HUMAN REVIEW": 23,
+        "ACCEPT": 14
+      },
+      "false_acceptance_rate": 0.0553,
+      "non_accept_rejection_or_review_rate": 0.9447,
+      "strict_reject_unknown_rate": 0.8538,
+      "gate_activations": {
+        "strong_ood_gate": 216,
+        "hazard_cost_gate": 112,
+        "mi_gate": 177,
+        "conf_gate": 213,
+        "top2_margin_gate": 93,
+        "mild_ood_gate": 21
+      }
+    }
+  },
+  "no_ctx_guard_comparison": {
+    "known_combined_n994": {
+      "counts": {
+        "ACCEPT": 910,
+        "HUMAN REVIEW": 67,
+        "REJECT-UNKNOWN": 17
+      },
+      "accept_coverage": 0.9155,
+      "selective_accuracy": 0.9769,
+      "hazard_weighted_accepted_cost": 0.02515,
+      "gate_activations": {
+        "mi_gate": 37,
+        "conf_gate": 70,
+        "mild_ood_gate": 19,
+        "top2_margin_gate": 23,
+        "strong_ood_gate": 17,
+        "hazard_cost_gate": 22
+      }
+    },
+    "real_coco_test_ood": {
+      "n_samples": 253,
+      "counts": {
+        "REJECT-UNKNOWN": 216,
+        "HUMAN REVIEW": 23,
+        "ACCEPT": 14
+      },
+      "false_acceptance_rate": 0.0553,
+      "non_accept_rejection_or_review_rate": 0.9447,
+      "strict_reject_unknown_rate": 0.8538,
+      "gate_activations": {
+        "strong_ood_gate": 216,
+        "hazard_cost_gate": 112,
+        "mi_gate": 177,
+        "conf_gate": 213,
+        "top2_margin_gate": 93,
+        "mild_ood_gate": 21
+      }
+    }
+  },
+  "low_quality_degradation_validation": {
+    "n": 60,
+    "counts": {
+      "LOW QUALITY": 42,
+      "HUMAN REVIEW": 2,
+      "ACCEPT": 15,
+      "REJECT-UNKNOWN": 1
+    }
+  }
+}

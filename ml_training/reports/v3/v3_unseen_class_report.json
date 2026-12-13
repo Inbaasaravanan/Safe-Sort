@@ -1,0 +1,173 @@
+{
+  "generated_at": "2026-12-12T14:07:40.632739+00:00",
+  "protocol": "V3_Unseen_Biomedical_Holdout_36_vs_5",
+  "model_checkpoint": "I:\\Safe Sort Project\\backend\\models\\v3\\experimental_v3_p1_36cls.pth",
+  "known_classes_count": 36,
+  "unseen_classes": [
+    "Electronic_thermometer",
+    "capsule",
+    "covid_test_case",
+    "medical_infusion_bag",
+    "mercury_thermometer"
+  ],
+  "known_test_samples": 907,
+  "unseen_biomedical_samples": 167,
+  "closed_set_known_accuracy": 0.9625,
+  "decision_engine_summary": {
+    "known_decisions": {
+      "ACCEPT": 851,
+      "HUMAN REVIEW": 44,
+      "REJECT-UNKNOWN": 12
+    },
+    "known_acceptance_coverage": 0.9383,
+    "known_false_rejection_rate": 0.0617,
+    "known_selective_accuracy": 0.9859,
+    "unseen_decisions": {
+      "REJECT-UNKNOWN": 100,
+      "ACCEPT": 16,
+      "HUMAN REVIEW": 51
+    },
+    "unseen_false_acceptance_rate": 0.0958,
+    "unseen_non_accept_rejection_rate": 0.9042,
+    "unseen_direct_reject_unknown_rate": 0.5988
+  },
+  "ood_confusion_2x2": {
+    "rows": [
+      "Known_Biomedical",
+      "Unseen_Biomedical"
+    ],
+    "cols": [
+      "Accepted",
+      "Rejected_or_HumanReview"
+    ],
+    "matrix": [
+      [
+        851,
+        56
+      ],
+      [
+        16,
+        151
+      ]
+    ]
+  },
+  "per_unseen_biomedical_class": {
+    "Electronic_thermometer": {
+      "support": 24,
+      "decisions": {
+        "REJECT-UNKNOWN": 23,
+        "HUMAN REVIEW": 1
+      },
+      "false_acceptance_rate": 0.0,
+      "non_accept_interception_rate": 1.0
+    },
+    "capsule": {
+      "support": 49,
+      "decisions": {
+        "ACCEPT": 2,
+        "REJECT-UNKNOWN": 31,
+        "HUMAN REVIEW": 16
+      },
+      "false_acceptance_rate": 0.0408,
+      "non_accept_interception_rate": 0.9592
+    },
+    "covid_test_case": {
+      "support": 39,
+      "decisions": {
+        "ACCEPT": 11,
+        "HUMAN REVIEW": 13,
+        "REJECT-UNKNOWN": 15
+      },
+      "false_acceptance_rate": 0.2821,
+      "non_accept_interception_rate": 0.7179
+    },
+    "medical_infusion_bag": {
+      "support": 32,
+      "decisions": {
+        "REJECT-UNKNOWN": 24,
+        "HUMAN REVIEW": 7,
+        "ACCEPT": 1
+      },
+      "false_acceptance_rate": 0.0312,
+      "non_accept_interception_rate": 0.9688
+    },
+    "mercury_thermometer": {
+      "support": 23,
+      "decisions": {
+        "HUMAN REVIEW": 14,
+        "REJECT-UNKNOWN": 7,
+        "ACCEPT": 2
+      },
+      "false_acceptance_rate": 0.087,
+      "non_accept_interception_rate": 0.913
+    }
+  },
+  "signal_ablation": {
+    "max_softmax_probability": {
+      "auroc": 0.9564,
+      "aupr_id_positive": 0.9889,
+      "aupr_ood_positive": 0.859,
+      "fpr_at_95_tpr": 0.1796,
+      "val_95tpr_threshold": 0.70203,
+      "known_acceptance_coverage": 0.9493,
+      "known_false_rejection_rate": 0.0507,
+      "unknown_false_acceptance_rate": 0.1737,
+      "unknown_rejection_rate": 0.8263
+    },
+    "energy_based_ood": {
+      "auroc": 0.9621,
+      "aupr_id_positive": 0.9931,
+      "aupr_ood_positive": 0.7767,
+      "fpr_at_95_tpr": 0.1617,
+      "val_95tpr_threshold": 3.04067,
+      "known_acceptance_coverage": 0.946,
+      "known_false_rejection_rate": 0.054,
+      "unknown_false_acceptance_rate": 0.1437,
+      "unknown_rejection_rate": 0.8563
+    },
+    "cosine_knn": {
+      "auroc": 0.9657,
+      "aupr_id_positive": 0.9933,
+      "aupr_ood_positive": 0.8659,
+      "fpr_at_95_tpr": 0.1976,
+      "val_95tpr_threshold": 0.57865,
+      "known_acceptance_coverage": 0.9405,
+      "known_false_rejection_rate": 0.0595,
+      "unknown_false_acceptance_rate": 0.1257,
+      "unknown_rejection_rate": 0.8743
+    },
+    "mc_mutual_information": {
+      "auroc": 0.9554,
+      "aupr_id_positive": 0.99,
+      "aupr_ood_positive": 0.7964,
+      "fpr_at_95_tpr": 0.2515,
+      "val_95tpr_threshold": -0.0418,
+      "known_acceptance_coverage": 0.9372,
+      "known_false_rejection_rate": 0.0628,
+      "unknown_false_acceptance_rate": 0.1677,
+      "unknown_rejection_rate": 0.8323
+    },
+    "reliability_r_x": {
+      "auroc": 0.972,
+      "aupr_id_positive": 0.9946,
+      "aupr_ood_positive": 0.8844,
+      "fpr_at_95_tpr": 0.1377,
+      "val_95tpr_threshold": -1.60844,
+      "known_acceptance_coverage": 0.9283,
+      "known_false_rejection_rate": 0.0717,
+      "unknown_false_acceptance_rate": 0.0838,
+      "unknown_rejection_rate": 0.9162
+    },
+    "fused_ood_familiarity": {
+      "auroc": 0.9723,
+      "aupr_id_positive": 0.9946,
+      "aupr_ood_positive": 0.8869,
+      "fpr_at_95_tpr": 0.1257,
+      "val_95tpr_threshold": -1.85893,
+      "known_acceptance_coverage": 0.9449,
+      "known_false_rejection_rate": 0.0551,
+      "unknown_false_acceptance_rate": 0.1078,
+      "unknown_rejection_rate": 0.8922
+    }
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "dataset_name": "MedBin_v7 + Medical_Waste_4.0",
+  "dataset_version": "safesort_v3_trusted_expanded",
+  "primary_dataset_root": "I:\\Safe Sort Project\\ml_training\\dataset",
+  "processed_dataset_path": "I:\\Safe Sort Project\\ml_training\\processed_dataset_v3",
+  "manifest_csv_path": "I:\\Safe Sort Project\\ml_training\\dataset_manifest.csv",
+  "number_of_verified_classes": 41,
+  "verified_classes": [
+    "Bloody_objects",
+    "Electronic_thermometer",
+    "Mask",
+    "N95",
+    "Oxygen_cylinder",
+    "Radioactive_objects",
+    "bandage",
+    "blade",
+    "capsule",
+    "cotton_swab",
+    "covid_buffer",
+    "covid_buffer_box",
+    "covid_test_case",
+    "drug_packaging",
+    "gauze",
+    "glass_bottle",
+    "harris_uni_core",
+    "harris_uni_core_cap",
+    "iodine_swab",
+    "medical_cap",
+    "medical_glasses",
+    "medical_gloves",
+    "medical_infusion_bag",
+    "mercury_thermometer",
+    "needle",
+    "paperbox",
+    "pill",
+    "plastic_medical_bag",
+    "plastic_medical_bottle",
+    "reagent_tube",
+    "reagent_tube_cap",
+    "scalpel",
+    "shoe_cover",
+    "single_channel_pipette",
+    "syringe",
+    "transferpettor_glass",
+    "transferpettor_plastic",
+    "tweezer_metal",
+    "tweezer_plastic",
+    "unguent",
+    "urine_bag"
+  ],
+  "medbin_original_classes": [
+    "Bloody_objects",
+    "Electronic_thermometer",
+    "Mask",
+    "N95",
+    "Oxygen_cylinder",
+    "Radioactive_objects",
+    "bandage",
+    "blade",
+    "capsule",
+    "cotton_swab",
+    "covid_buffer",
+    "covid_buffer_box",
+    "covid_test_case",
+    "drug_packaging",
+    "gauze",
+    "glass_bottle",
+    "harris_uni_core",
+    "harris_uni_core_cap",
+    "iodine_swab",
+    "medical_gloves",
+    "medical_infusion_bag",
+    "mercury_thermometer",
+    "needle",
+    "paperbox",
+    "pill",
+    "plastic_medical_bag",
+    "plastic_medical_bottle",
+    "reagent_tube",
+    "reagent_tube_cap",
+    "scalpel",
+    "single_channel_pipette",
+    "syringe",
+    "transferpettor_glass",
+    "transferpettor_plastic",
+    "tweezer_metal",
+    "tweezer_plastic",
+    "unguent"
+  ],
+  "added_external_classes": [
+    "medical_cap",
+    "medical_glasses",
+    "shoe_cover",
+    "urine_bag"
+  ],
+  "who_waste_groups": [
+    "Infectious",
+    "Sharps",
+    "Pharmaceutical",
+    "Radioactive",
+    "General"
+  ],
+  "verified_class_mapping": {
+    "Bloody_objects": "Infectious",
+    "Electronic_thermometer": "General",
+    "Mask": "Infectious",
+    "N95": "Infectious",
+    "Oxygen_cylinder": "General",
+    "Radioactive_objects": "Radioactive",
+    "bandage": "Infectious",
+    "blade": "Sharps",
+    "capsule": "Pharmaceutical",
+    "cotton_swab": "Infectious",
+    "covid_buffer": "Infectious",
+    "covid_buffer_box": "General",
+    "covid_test_case": "Infectious",
+    "drug_packaging": "Pharmaceutical",
+    "gauze": "Infectious",
+    "glass_bottle": "Sharps",
+    "harris_uni_core": "Infectious",
+    "harris_uni_core_cap": "Infectious",
+    "iodine_swab": "Infectious",
+    "medical_gloves": "Infectious",
+    "medical_infusion_bag": "Infectious",
+    "mercury_thermometer": "Sharps",
+    "needle": "Sharps",
+    "paperbox": "General",
+    "pill": "Pharmaceutical",
+    "plastic_medical_bag": "Infectious",
+    "plastic_medical_bottle": "Pharmaceutical",
+    "reagent_tube": "Infectious",
+    "reagent_tube_cap": "Infectious",
+    "scalpel": "Sharps",
+    "single_channel_pipette": "Infectious",
+    "syringe": "Sharps",
+    "transferpettor_glass": "Sharps",
+    "transferpettor_plastic": "Infectious",
+    "tweezer_metal": "Infectious",
+    "tweezer_plastic": "Infectious",
+    "unguent": "Pharmaceutical",
+    "medical_cap": "Infectious",
+    "medical_glasses": "Infectious",
+    "shoe_cover": "Infectious",
+    "urine_bag": "Infectious"
+  },
+  "indian_bmw_class_mapping": {
+    "Bloody_objects": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag / Container (Infectious Soiled Waste)",
+      "bmw_category": "Yellow - Human Anatomical / Blood-Soiled Waste",
+      "context_dependent": false
+    },
+    "Electronic_thermometer": {
+      "bmw_bin": "E-Waste / General",
+      "recommended_bin": "Healthcare E-Waste Collection Stream (Surface Disinfect First)",
+      "bmw_category": "Non-BMW - Electronic Equipment / E-Waste",
+      "context_dependent": false
+    },
+    "Mask": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag / Container (Infectious & Soiled PPE)",
+      "bmw_category": "Yellow - Soiled PPE / Respiratory Mask",
+      "context_dependent": false
+    },
+    "N95": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag / Container (Infectious & Soiled PPE)",
+      "bmw_category": "Yellow - Soiled Respirator / High-Risk Mask",
+      "context_dependent": false
+    },
+    "Oxygen_cylinder": {
+      "bmw_bin": "Pressurized Gas Return / Non-BMW",
+      "recommended_bin": "Return to Medical Gas Vendor (Never Discard in BMW Bins)",
+      "bmw_category": "Non-BMW - Pressurized Medical Gas Cylinder",
+      "context_dependent": false
+    },
+    "Radioactive_objects": {
+      "bmw_bin": "Radioactive Shielded (AERB)",
+      "recommended_bin": "AERB-Compliant Lead-Shielded Radioactive Container",
+      "bmw_category": "Special - Radioactive Healthcare Waste (Out of Standard BMW Bins)",
+      "context_dependent": false
+    },
+    "bandage": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag / Container (Soiled Dressings)",
+      "bmw_category": "Yellow - Soiled Dressing / Bandage",
+      "context_dependent": false
+    },
+    "blade": {
+      "bmw_bin": "White",
+      "recommended_bin": "White Container (Translucent, Puncture-Proof Sharps)",
+      "bmw_category": "White - Metallic Cutting Sharp (Surgical Blade)",
+      "context_dependent": false
+    },
+    "capsule": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag (If Expired / Discarded Medicines)",
+      "bmw_category": "Yellow - Discarded / Expired Pharmaceutical",
+      "context_dependent": true
+    },
+    "cotton_swab": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag / Container (Soiled Cotton & Swabs)",
+      "bmw_category": "Yellow - Soiled Clinical Swab",
+      "context_dependent": false
+    },
+    "covid_buffer": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Diagnostic Plastic Vial)",
+      "bmw_category": "Red - Contaminated Plastic Assay Buffer Vial",
+      "context_dependent": false
+    },
+    "covid_buffer_box": {
+      "bmw_bin": "General / Non-BMW",
+      "recommended_bin": "General Dry / Recyclable Waste (Only If Uncontaminated)",
+      "bmw_category": "General - Clean Secondary Paperboard Box",
+      "context_dependent": false
+    },
+    "covid_test_case": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Diagnostic Cassette)",
+      "bmw_category": "Red - Contaminated Rapid Diagnostic Plastic Cassette",
+      "context_dependent": false
+    },
+    "drug_packaging": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag (If Containing Expired Drugs) / General (Clean Outer Box)",
+      "bmw_category": "Yellow (Pharmaceutical) or General (Clean Outer Packaging)",
+      "context_dependent": true
+    },
+    "gauze": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag / Container (Soiled Gauze & Dressings)",
+      "bmw_category": "Yellow - Soiled Surgical Gauze",
+      "context_dependent": false
+    },
+    "glass_bottle": {
+      "bmw_bin": "Blue",
+      "recommended_bin": "Blue Puncture-Proof Box / Marked Container (Glassware)",
+      "bmw_category": "Blue - Medicine Glass Vials / Glassware",
+      "context_dependent": true
+    },
+    "harris_uni_core": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Plastic Lab Device)",
+      "bmw_category": "Red - Contaminated Plastic Punch / Tubing Assembly",
+      "context_dependent": false
+    },
+    "harris_uni_core_cap": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Plastic Cap)",
+      "bmw_category": "Red - Contaminated Plastic Protective Cap",
+      "context_dependent": false
+    },
+    "iodine_swab": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag / Container (Soiled & Antiseptic Swabs)",
+      "bmw_category": "Yellow - Chemical / Soiled Swab",
+      "context_dependent": false
+    },
+    "medical_cap": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag / Container (Infectious & Soiled PPE)",
+      "bmw_category": "Yellow - Disposable Surgical Cap",
+      "context_dependent": false
+    },
+    "medical_glasses": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Plastic Protective Goggles / Face Shield)",
+      "bmw_category": "Red - Contaminated Recyclable Plastic Eye Protection",
+      "context_dependent": false
+    },
+    "medical_gloves": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Recyclable Plastics)",
+      "bmw_category": "Red - Contaminated Recyclable Rubber / Latex / Nitrile",
+      "context_dependent": false
+    },
+    "medical_infusion_bag": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (IV Bottles & Infusion Tubing)",
+      "bmw_category": "Red - Contaminated Recyclable Plastic (IV Bag)",
+      "context_dependent": false
+    },
+    "mercury_thermometer": {
+      "bmw_bin": "Hazardous Mercury Spill Protocol",
+      "recommended_bin": "Dedicated Sealed Mercury Hazardous Waste Container (Non-BMW)",
+      "bmw_category": "Special - Heavy Metal / Mercury Hazardous Waste",
+      "context_dependent": false
+    },
+    "needle": {
+      "bmw_bin": "White",
+      "recommended_bin": "White Container (Translucent, Puncture-Proof Sharps)",
+      "bmw_category": "White - Waste Sharps (Hypodermic / Suture Needle)",
+      "context_dependent": false
+    },
+    "paperbox": {
+      "bmw_bin": "General / Non-BMW",
+      "recommended_bin": "General Dry / Recyclable Waste (If Uncontaminated)",
+      "bmw_category": "General - Uncontaminated Paperboard Packaging",
+      "context_dependent": false
+    },
+    "pill": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag (If Expired / Discarded Medicines)",
+      "bmw_category": "Yellow - Discarded / Expired Pharmaceutical",
+      "context_dependent": true
+    },
+    "plastic_medical_bag": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Recyclable Plastics)",
+      "bmw_category": "Red - Contaminated Recyclable Plastic Bag",
+      "context_dependent": false
+    },
+    "plastic_medical_bottle": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Empty Plastic Bottles) / Yellow (If Chemical Residue)",
+      "bmw_category": "Red (Recyclable Plastic Bottle) / Yellow (Residual Chemical)",
+      "context_dependent": true
+    },
+    "reagent_tube": {
+      "bmw_bin": "Blue / Yellow (Culture Check)",
+      "recommended_bin": "Blue Container (Glass Tube) / Yellow (Microbiology Culture / Plastic Pre-treated)",
+      "bmw_category": "Blue (Glass Labware) / Yellow (Infectious Culture Tube)",
+      "context_dependent": true
+    },
+    "reagent_tube_cap": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Plastic Caps & Tubes)",
+      "bmw_category": "Red - Contaminated Plastic Closure",
+      "context_dependent": false
+    },
+    "scalpel": {
+      "bmw_bin": "White",
+      "recommended_bin": "White Container (Translucent, Puncture-Proof Sharps)",
+      "bmw_category": "White - Metallic Cutting Sharp (Scalpel)",
+      "context_dependent": false
+    },
+    "shoe_cover": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Plastic Shoe Covers) / Yellow (If Heavily Blood-Soiled)",
+      "bmw_category": "Red - Contaminated Disposable Plastic PPE / Shoe Cover",
+      "context_dependent": false
+    },
+    "single_channel_pipette": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Lab Plastics)",
+      "bmw_category": "Red - Contaminated Recyclable Lab Plastic",
+      "context_dependent": false
+    },
+    "syringe": {
+      "bmw_bin": "Red / White (Needle Check)",
+      "recommended_bin": "Red Bin (Syringe Without Needle) / White Container (If Needle Attached)",
+      "bmw_category": "Red (Plastic Barrel) or White (Fixed-Needle Sharp)",
+      "context_dependent": true
+    },
+    "transferpettor_glass": {
+      "bmw_bin": "Blue",
+      "recommended_bin": "Blue Puncture-Proof Box / Container (Glass Pipette)",
+      "bmw_category": "Blue - Laboratory Glassware",
+      "context_dependent": false
+    },
+    "transferpettor_plastic": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Lab Plastics)",
+      "bmw_category": "Red - Contaminated Plastic Transfer Pipette",
+      "context_dependent": false
+    },
+    "tweezer_metal": {
+      "bmw_bin": "Blue",
+      "recommended_bin": "Blue Container / Central CSSD Autoclave Tray (Metallic)",
+      "bmw_category": "Blue - Metallic Medical Item (Or CSSD Reprocessing)",
+      "context_dependent": false
+    },
+    "tweezer_plastic": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Plastic Forceps)",
+      "bmw_category": "Red - Contaminated Recyclable Plastic Instrument",
+      "context_dependent": false
+    },
+    "unguent": {
+      "bmw_bin": "Yellow",
+      "recommended_bin": "Yellow Bag (Discarded Topical Medicines)",
+      "bmw_category": "Yellow - Discarded / Expired Pharmaceutical",
+      "context_dependent": true
+    },
+    "urine_bag": {
+      "bmw_bin": "Red",
+      "recommended_bin": "Red Bag / Bin (Contaminated Catheters & Urine Bags)",
+      "bmw_category": "Red - Contaminated Recyclable Plastic (Urine Collection Bag)",
+      "context_dependent": false
+    }
+  },
+  "mapping_verified": true,
+  "split_totals": {
+    "train": 6175,
+    "valid": 1089,
+    "test_medbin": 793,
+    "test_external": 201
+  },
+  "cross_split_leakage_count": 0
+}

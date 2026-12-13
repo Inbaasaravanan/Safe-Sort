@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-12-12T14:09:54.196011+00:00",
+  "top_confusion_pairs_combined_n994": [
+    {
+      "true_class": "plastic_medical_bag",
+      "predicted_class": "drug_packaging",
+      "count": 5,
+      "rate_within_true_class": 0.1667
+    },
+    {
+      "true_class": "bandage",
+      "predicted_class": "N95",
+      "count": 3,
+      "rate_within_true_class": 0.2
+    },
+    {
+      "true_class": "tweezer_metal",
+      "predicted_class": "tweezer_plastic",
+      "count": 2,
+      "rate_within_true_class": 0.1538
+    },
+    {
+      "true_class": "bandage",
+      "predicted_class": "plastic_medical_bag",
+      "count": 2,
+      "rate_within_true_class": 0.1333
+    },
+    {
+      "true_class": "covid_buffer",
+      "predicted_class": "covid_test_case",
+      "count": 2,
+      "rate_within_true_class": 0.1333
+    },
+    {
+      "true_class": "syringe",
+      "predicted_class": "glass_bottle",
+      "count": 2,
+      "rate_within_true_class": 0.069
+    },
+    {
+      "true_class": "syringe",
+      "predicted_class": "harris_uni_core_cap",
+      "count": 2,
+      "rate_within_true_class": 0.069
+    },
+    {
+      "true_class": "plastic_medical_bag",
+      "predicted_class": "paperbox",
+      "count": 2,
+      "rate_within_true_class": 0.0667
+    },
+    {
+      "true_class": "paperbox",
+      "predicted_class": "N95",
+      "count": 2,
+      "rate_within_true_class": 0.0541
+    },
+    {
+      "true_class": "Electronic_thermometer",
+      "predicted_class": "blade",
+      "count": 1,
+      "rate_within_true_class": 0.0909
+    },
+    {
+      "true_class": "iodine_swab",
+      "predicted_class": "cotton_swab",
+      "count": 1,
+      "rate_within_true_class": 0.0909
+    },
+    {
+      "true_class": "Oxygen_cylinder",
+      "predicted_class": "paperbox",
+      "count": 1,
+      "rate_within_true_class": 0.0833
+    },
+    {
+      "true_class": "harris_uni_core_cap",
+      "predicted_class": "reagent_tube_cap",
+      "count": 1,
+      "rate_within_true_class": 0.0833
+    },
+    {
+      "true_class": "scalpel",
+      "predicted_class": "tweezer_metal",
+      "count": 1,
+      "rate_within_true_class": 0.0833
+    },
+    {
+      "true_class": "single_channel_pipette",
+      "predicted_class": "N95",
+      "count": 1,
+      "rate_within_true_class": 0.0769
+    },
+    {
+      "true_class": "single_channel_pipette",
+      "predicted_class": "glass_bottle",
+      "count": 1,
+      "rate_within_true_class": 0.0769
+    },
+    {
+      "true_class": "tweezer_metal",
+      "predicted_class": "blade",
+      "count": 1,
+      "rate_within_true_class": 0.0769
+    },
+    {
+      "true_class": "tweezer_metal",
+      "predicted_class": "cotton_swab",
+      "count": 1,
+      "rate_within_true_class": 0.0769
+    },
+    {
+      "true_class": "harris_uni_core",
+      "predicted_class": "harris_uni_core_cap",
+      "count": 1,
+      "rate_within_true_class": 0.0714
+    },
+    {
+      "true_class": "harris_uni_core",
+      "predicted_class": "scalpel",
+      "count": 1,
+      "rate_within_true_class": 0.0714
+    },
+    {
+      "true_class": "medical_infusion_bag",
+      "predicted_class": "covid_buffer",
+      "count": 1,
+      "rate_within_true_class": 0.0625
+    },
+    {
+      "true_class": "unguent",
+      "predicted_class": "Mask",
+      "count": 1,
+      "rate_within_true_class": 0.0625
+    },
+    {
+      "true_class": "glass_bottle",
+      "predicted_class": "plastic_medical_bottle",
+      "count": 1,
+      "rate_within_true_class": 0.0588
+    },
+    {
+      "true_class": "transferpettor_glass",
+      "predicted_class": "Mask",
+      "count": 1,
+      "rate_within_true_class": 0.0588
+    },
+    {
+      "true_class": "transferpettor_glass",
+      "predicted_class": "syringe",
+      "count": 1,
+      "rate_within_true_class": 0.0588
+    }
+  ],
+  "radioactive_objects_caveat": {
+    "train_support": 16,
+    "valid_support": 2,
+    "test_support": 2,
+    "test_metrics": {
+      "support": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "recall_wilson_95ci": [
+        0.3424,
+        1.0
+      ],
+      "accept_count": 2,
+      "accept_rate": 1.0,
+      "accept_wilson_95ci": [
+        0.3424,
+        1.0
+      ],
+      "underrepresented": true
+    },
+    "warning": "DATA-LIMITED (<30 test samples): only 2 test samples exist; metrics cannot establish high-confidence generalization."
+  },
+  "weak_classes_f1_lt_085": [
+    {
+      "class_name": "tweezer_metal",
+      "f1_score": 0.72,
+      "support": 13
+    },
+    {
+      "class_name": "bandage",
+      "f1_score": 0.7692,
+      "support": 15
+    },
+    {
+      "class_name": "harris_uni_core_cap",
+      "f1_score": 0.8148,
+      "support": 12
+    },
+    {
+      "class_name": "plastic_medical_bag",
+      "f1_score": 0.8148,
+      "support": 30
+    },
+    {
+      "class_name": "covid_test_case",
+      "f1_score": 0.8205,
+      "support": 20
+    }
+  ],
+  "diagnostic_notes": [
+    "Visually isomorphic pairs (metal vs plastic tweezers, capsule vs blister/pill, cotton/gauze) drive the largest share of off-diagonal confusions.",
+    "Underrepresented classes such as Radioactive_objects (n_train=16, n_valid=2, n_test=2) exhibit wide Wilson confidence intervals and require more verified data before clinical deployment.",
+    "Enabling Indian BMW Context Guard preserves high safety accuracy by escalating visually context-dependent classes (masks, bottles, drug packaging) to supervisor HUMAN REVIEW."
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "generated_at": "2026-12-12T14:14:00.532908+00:00",
+  "active_config_flags": {
+    "USE_V3_EXPANDED_MODEL": true,
+    "USE_V2_SECONDARY_VERIFIER": true,
+    "USE_LOCALIZER_DETECTOR": true,
+    "USE_MULTI_OBJECT_DETECTION": true,
+    "USE_CALIBRATED_THRESHOLDS": true,
+    "USE_ROBUST_FOREGROUND_PREPROCESSING": false,
+    "USE_INDIAN_BMW_RULES": true,
+    "USE_CONTEXT_DEPENDENT_BMW_REVIEW": true,
+    "HAZARD_REJECTION_COST": 2.0
+  },
+  "registered_api_routes_count": 34,
+  "registered_api_routes": [
+    {
+      "rule": "/api/admin/analytics",
+      "endpoint": "api.admin.admin_analytics",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/admin/dashboard",
+      "endpoint": "api.admin.admin_dashboard",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/admin/dataset",
+      "endpoint": "api.admin.get_dataset_metadata",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/admin/dataset",
+      "endpoint": "api.admin.update_dataset_metadata",
+      "methods": [
+        "PATCH"
+      ]
+    },
+    {
+      "rule": "/api/admin/logs",
+      "endpoint": "api.admin.list_activity_logs",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/admin/model-status",
+      "endpoint": "api.admin.admin_model_status",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/admin/predictions",
+      "endpoint": "api.admin.list_all_predictions",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/admin/reviews",
+      "endpoint": "api.admin.list_all_reviews",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/admin/users",
+      "endpoint": "api.admin.list_users",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/admin/users",
+      "endpoint": "api.admin.create_user",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "rule": "/api/admin/users/<int:user_id>",
+      "endpoint": "api.admin.update_user",
+      "methods": [
+        "PATCH"
+      ]
+    },
+    {
+      "rule": "/api/auth/forgot-password",
+      "endpoint": "api.auth.forgot_password",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "rule": "/api/auth/login",
+      "endpoint": "api.auth.login",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "rule": "/api/auth/logout",
+      "endpoint": "api.auth.logout",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "rule": "/api/auth/me",
+      "endpoint": "api.auth.get_me",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/auth/register",
+      "endpoint": "api.auth.register",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "rule": "/api/auth/reset-password",
+      "endpoint": "api.auth.reset_password",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "rule": "/api/dataset/status",
+      "endpoint": "api.system.public_dataset_status",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/health",
+      "endpoint": "api.system.health_check",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/model/status",
+      "endpoint": "api.system.public_model_status",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/operator/dashboard",
+      "endpoint": "api.operator.operator_dashboard",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/operator/predictions",
+      "endpoint": "api.operator.operator_predictions",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/predictions",
+      "endpoint": "api.operator.create_prediction",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "rule": "/api/predictions/<int:prediction_id>",
+      "endpoint": "api.operator.get_prediction_detail",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/predictions/<int:prediction_id>/analysis",
+      "endpoint": "api.operator.get_prediction_uncertainty_analysis",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/predictions/<int:prediction_id>/gradcam",
+      "endpoint": "api.operator.get_prediction_gradcam",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/predictions/<int:prediction_id>/image",
+      "endpoint": "api.operator.get_prediction_image",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/predictions/<int:prediction_id>/objects/<int:object_index>/crop",
+      "endpoint": "api.operator.get_prediction_object_crop",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/predictions/<int:prediction_id>/objects/<int:object_index>/gradcam",
+      "endpoint": "api.operator.get_prediction_object_gradcam",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/predictions/<int:prediction_id>/request-review",
+      "endpoint": "api.operator.request_human_review",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "rule": "/api/reviewer/dashboard",
+      "endpoint": "api.reviewer.reviewer_dashboard",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/reviewer/history",
+      "endpoint": "api.reviewer.list_review_history",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/reviewer/pending",
+      "endpoint": "api.reviewer.list_pending_reviews",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "rule": "/api/reviewer/review/<int:prediction_id>",
+      "endpoint": "api.reviewer.submit_review",
+      "methods": [
+        "POST"
+      ]
+    }
+  ],
+  "dead_legacy_modules_removed": [
+    "backend/app/ml/inference_service.py (backed up in backups/master_upgrade_20261212)"
+  ],
+  "frontend_multi_object_review_synced": true
+}

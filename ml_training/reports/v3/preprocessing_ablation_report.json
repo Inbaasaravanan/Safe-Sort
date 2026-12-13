@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-12-12T14:13:33.332997+00:00",
+  "recommend_enable_robust_fg_in_env": false,
+  "ablation_by_domain": {
+    "v3_valid_clean_crops_sub250": {
+      "robust_fg_false": {
+        "n_samples": 250,
+        "use_robust_foreground": false,
+        "foreground_activation_rate": 0.068,
+        "accept_rate": 0.86,
+        "mean_confidence": 0.9145,
+        "mean_knn_similarity": 0.7663,
+        "mean_latency_ms": 42.94,
+        "decision_counts": {
+          "ACCEPT": 215,
+          "LOW QUALITY": 6,
+          "HUMAN REVIEW": 27,
+          "REJECT-UNKNOWN": 2
+        },
+        "top1_accuracy": 0.96,
+        "selective_accuracy_on_accept": 0.9907
+      },
+      "robust_fg_true": {
+        "n_samples": 250,
+        "use_robust_foreground": true,
+        "foreground_activation_rate": 0.196,
+        "accept_rate": 0.776,
+        "mean_confidence": 0.869,
+        "mean_knn_similarity": 0.7304,
+        "mean_latency_ms": 84.95,
+        "decision_counts": {
+          "ACCEPT": 194,
+          "LOW QUALITY": 10,
+          "HUMAN REVIEW": 32,
+          "REJECT-UNKNOWN": 14
+        },
+        "top1_accuracy": 0.892,
+        "selective_accuracy_on_accept": 0.9742
+      }
+    },
+    "v3_test_medbin_clean_crops_sub250": {
+      "robust_fg_false": {
+        "n_samples": 250,
+        "use_robust_foreground": false,
+        "foreground_activation_rate": 0.0,
+        "accept_rate": 0.696,
+        "mean_confidence": 0.8887,
+        "mean_knn_similarity": 0.7286,
+        "mean_latency_ms": 35.14,
+        "decision_counts": {
+          "ACCEPT": 174,
+          "HUMAN REVIEW": 50,
+          "LOW QUALITY": 24,
+          "REJECT-UNKNOWN": 2
+        },
+        "top1_accuracy": 0.932,
+        "selective_accuracy_on_accept": 0.9655
+      },
+      "robust_fg_true": {
+        "n_samples": 250,
+        "use_robust_foreground": true,
+        "foreground_activation_rate": 0.0,
+        "accept_rate": 0.676,
+        "mean_confidence": 0.8882,
+        "mean_knn_similarity": 0.7286,
+        "mean_latency_ms": 40.57,
+        "decision_counts": {
+          "ACCEPT": 169,
+          "HUMAN REVIEW": 57,
+          "LOW QUALITY": 21,
+          "REJECT-UNKNOWN": 3
+        },
+        "top1_accuracy": 0.928,
+        "selective_accuracy_on_accept": 0.9763
+      }
+    },
+    "v3_test_external_oakd_n201": {
+      "robust_fg_false": {
+        "n_samples": 201,
+        "use_robust_foreground": false,
+        "foreground_activation_rate": 0.4826,
+        "accept_rate": 0.8806,
+        "mean_confidence": 0.9161,
+        "mean_knn_similarity": 0.7728,
+        "mean_latency_ms": 52.75,
+        "decision_counts": {
+          "HUMAN REVIEW": 13,
+          "ACCEPT": 177,
+          "REJECT-UNKNOWN": 7,
+          "LOW QUALITY": 4
+        },
+        "top1_accuracy": 0.9851,
+        "selective_accuracy_on_accept": 1.0
+      },
+      "robust_fg_true": {
+        "n_samples": 201,
+        "use_robust_foreground": true,
+        "foreground_activation_rate": 0.9403,
+        "accept_rate": 0.6318,
+        "mean_confidence": 0.745,
+        "mean_knn_similarity": 0.6337,
+        "mean_latency_ms": 272.69,
+        "decision_counts": {
+          "REJECT-UNKNOWN": 49,
+          "HUMAN REVIEW": 21,
+          "ACCEPT": 127,
+          "LOW QUALITY": 4
+        },
+        "top1_accuracy": 0.7711,
+        "selective_accuracy_on_accept": 0.9685
+      }
+    },
+    "synthetic_tabletop_domain_shift_n160": {
+      "robust_fg_false": {
+        "n_samples": 160,
+        "use_robust_foreground": false,
+        "foreground_activation_rate": 0.0625,
+        "accept_rate": 0.05,
+        "mean_confidence": 0.3964,
+        "mean_knn_similarity": 0.4696,
+        "mean_latency_ms": 40.48,
+        "decision_counts": {
+          "REJECT-UNKNOWN": 137,
+          "ACCEPT": 8,
+          "HUMAN REVIEW": 15
+        },
+        "top1_accuracy": 0.05,
+        "selective_accuracy_on_accept": 0.125
+      },
+      "robust_fg_true": {
+        "n_samples": 160,
+        "use_robust_foreground": true,
+        "foreground_activation_rate": 0.8063,
+        "accept_rate": 0.1,
+        "mean_confidence": 0.4613,
+        "mean_knn_similarity": 0.4833,
+        "mean_latency_ms": 263.61,
+        "decision_counts": {
+          "REJECT-UNKNOWN": 123,
+          "ACCEPT": 16,
+          "HUMAN REVIEW": 21
+        },
+        "top1_accuracy": 0.1688,
+        "selective_accuracy_on_accept": 0.375
+      }
+    },
+    "real_coco_non_biomedical_scenes_n80": {
+      "robust_fg_false": {
+        "n_samples": 80,
+        "use_robust_foreground": false,
+        "foreground_activation_rate": 0.025,
+        "accept_rate": 0.0375,
+        "mean_confidence": 0.3672,
+        "mean_knn_similarity": 0.4671,
+        "mean_latency_ms": 46.56,
+        "decision_counts": {
+          "REJECT-UNKNOWN": 71,
+          "ACCEPT": 3,
+          "HUMAN REVIEW": 6
+        },
+        "false_acceptance_rate": 0.0375,
+        "non_accept_rate": 0.9625
+      },
+      "robust_fg_true": {
+        "n_samples": 80,
+        "use_robust_foreground": true,
+        "foreground_activation_rate": 0.825,
+        "accept_rate": 0.0875,
+        "mean_confidence": 0.4369,
+        "mean_knn_similarity": 0.476,
+        "mean_latency_ms": 271.65,
+        "decision_counts": {
+          "REJECT-UNKNOWN": 64,
+          "HUMAN REVIEW": 9,
+          "ACCEPT": 7
+        },
+        "false_acceptance_rate": 0.0875,
+        "non_accept_rate": 0.9125
+      }
+    }
+  }
+}

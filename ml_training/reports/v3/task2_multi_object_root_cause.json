@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-12T14:43:20.133010+00:00",
+  "dataset_test_29scenes_diag": {
+    "scenes_evaluated": 29,
+    "total_gt_objects": 209,
+    "total_predicted_boxes": 150,
+    "detector_precision_iou30": 0.9133,
+    "detector_recall_iou30": 0.6842,
+    "detector_recall_iou50": 0.512,
+    "uncropped_multi_scene_any_match_rate": 0.25,
+    "oracle_gt_crop_stretch_acc": 0.7177,
+    "oracle_gt_crop_square_pad_acc": 0.7081,
+    "e2e_detected_crop_cls_acc": 0.7343,
+    "e2e_overall_detect_and_classify_acc": 0.5024,
+    "misses_in_small_boxes_lt3pct": 52,
+    "misses_in_touching_or_overlapping": 59,
+    "by_spatial_regime": {
+      "single": {
+        "gt_boxes": 1,
+        "det_recall_iou30": 1.0,
+        "det_recall_iou50": 1.0,
+        "oracle_gt_crop_stretch_acc": 1.0,
+        "oracle_gt_crop_square_pad_acc": 1.0,
+        "e2e_matched_crop_cls_acc": 1.0,
+        "e2e_full_recall_and_correct": 1.0
+      },
+      "separated": {
+        "gt_boxes": 39,
+        "det_recall_iou30": 0.8205,
+        "det_recall_iou50": 0.6154,
+        "oracle_gt_crop_stretch_acc": 0.8718,
+        "oracle_gt_crop_square_pad_acc": 0.7692,
+        "e2e_matched_crop_cls_acc": 0.7812,
+        "e2e_full_recall_and_correct": 0.641
+      },
+      "touching": {
+        "gt_boxes": 81,
+        "det_recall_iou30": 0.7407,
+        "det_recall_iou50": 0.5802,
+        "oracle_gt_crop_stretch_acc": 0.7284,
+        "oracle_gt_crop_square_pad_acc": 0.716,
+        "e2e_matched_crop_cls_acc": 0.8,
+        "e2e_full_recall_and_correct": 0.5926
+      },
+      "overlapping_or_occluded": {
+        "gt_boxes": 88,
+        "det_recall_iou30": 0.5682,
+        "det_recall_iou50": 0.3977,
+        "oracle_gt_crop_stretch_acc": 0.6364,
+        "oracle_gt_crop_square_pad_acc": 0.6705,
+        "e2e_matched_crop_cls_acc": 0.62,
+        "e2e_full_recall_and_correct": 0.3523
+      }
+    }
+  },
+  "dataset_valid_120scenes_diag": {
+    "scenes_evaluated": 120,
+    "total_gt_objects": 401,
+    "total_predicted_boxes": 325,
+    "detector_precision_iou30": 0.9108,
+    "detector_recall_iou30": 0.7406,
+    "detector_recall_iou50": 0.6359,
+    "uncropped_multi_scene_any_match_rate": 0.425,
+    "oracle_gt_crop_stretch_acc": 0.8155,
+    "oracle_gt_crop_square_pad_acc": 0.7656,
+    "e2e_detected_crop_cls_acc": 0.8013,
+    "e2e_overall_detect_and_classify_acc": 0.5935,
+    "misses_in_small_boxes_lt3pct": 83,
+    "misses_in_touching_or_overlapping": 80,
+    "by_spatial_regime": {
+      "single": {
+        "gt_boxes": 40,
+        "det_recall_iou30": 0.975,
+        "det_recall_iou50": 0.975,
+        "oracle_gt_crop_stretch_acc": 0.9,
+        "oracle_gt_crop_square_pad_acc": 0.925,
+        "e2e_matched_crop_cls_acc": 0.8718,
+        "e2e_full_recall_and_correct": 0.85
+      },
+      "separated": {
+        "gt_boxes": 103,
+        "det_recall_iou30": 0.7767,
+        "det_recall_iou50": 0.6311,
+        "oracle_gt_crop_stretch_acc": 0.8835,
+        "oracle_gt_crop_square_pad_acc": 0.7087,
+        "e2e_matched_crop_cls_acc": 0.8375,
+        "e2e_full_recall_and_correct": 0.6505
+      },
+      "touching": {
+        "gt_boxes": 106,
+        "det_recall_iou30": 0.8774,
+        "det_recall_iou50": 0.7264,
+        "oracle_gt_crop_stretch_acc": 0.7736,
+        "oracle_gt_crop_square_pad_acc": 0.7642,
+        "e2e_matched_crop_cls_acc": 0.7742,
+        "e2e_full_recall_and_correct": 0.6792
+      },
+      "overlapping_or_occluded": {
+        "gt_boxes": 152,
+        "det_recall_iou30": 0.5592,
+        "det_recall_iou50": 0.4868,
+        "oracle_gt_crop_stretch_acc": 0.7763,
+        "oracle_gt_crop_square_pad_acc": 0.7632,
+        "e2e_matched_crop_cls_acc": 0.7647,
+        "e2e_full_recall_and_correct": 0.4276
+      }
+    }
+  }
+}

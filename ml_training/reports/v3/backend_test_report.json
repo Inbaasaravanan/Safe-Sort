@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-12T14:28:00+00:00",
+  "python_executable": "C:\\Python314\\python.exe",
+  "python_version": "3.14.7",
+  "py_compile_status": "PASSED",
+  "pytest_command": "python -m pytest -v tests",
+  "total_tests": 35,
+  "passed": 35,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 63.44,
+  "live_e2e_probe": {
+    "database_engine": "mysql",
+    "health_http": 200,
+    "model_status_http": 200,
+    "verified_classes": 41,
+    "auth_register_http": 201,
+    "auth_login_http": 200,
+    "syringe_single_http": 201,
+    "syringe_decision": "HUMAN REVIEW",
+    "gradcam_http": 200,
+    "coco_phone_ood_http": 201,
+    "coco_phone_ood_decision": "REJECT-UNKNOWN",
+    "multi_object_http": 201,
+    "multi_object_count": 2,
+    "multi_object_decisions": ["ACCEPT", "HUMAN REVIEW"],
+    "supervisor_object_crop_http": 200,
+    "escalate_http": 200,
+    "supervisor_review_http": 200,
+    "operator_history_http": 200
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-12T14:28:00+00:00",
+  "vite_build_command": "npm run build",
+  "vite_build_status": "PASSED",
+  "vite_modules_transformed": 2125,
+  "vite_build_duration_seconds": 9.83,
+  "smoke_test_command": "node --test tests/frontend_smoke.test.mjs",
+  "smoke_tests_total": 5,
+  "smoke_tests_passed": 5,
+  "smoke_tests_failed": 0,
+  "smoke_tests_duration_ms": 188.81,
+  "live_vite_dev_http": 200,
+  "ui_enhancements": [
+    "Extracted shared BoundingBoxOverlay.jsx SVG component",
+    "Upgraded SupervisorReviewDetailPage.jsx with color-coded interactive bounding boxes, per-object Grad-CAM/crop switching, and MultiObjectResultsPanel"
+  ]
+}

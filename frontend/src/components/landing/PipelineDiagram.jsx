@@ -22,7 +22,7 @@ export function HeroArchitectureVisual() {
         <div>
           <div className="clinical-dossier-title">SAFE-SORT Inference Protocol</div>
           <div style={{ fontSize: '0.72rem', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
-            MedBin 37-Class Open-Set Verification Gate
+            MedBin 41-Class Open-Set Verification Gate
           </div>
         </div>
         <span className="clinical-dossier-badge">EfficientNet-B0</span>
@@ -49,7 +49,7 @@ export function HeroArchitectureVisual() {
             </div>
             <div>
               <div className="clinical-stage-name">2. Backbone Feature &amp; Logit Extraction</div>
-              <div className="clinical-stage-sub">1280-d embeddings, 37 MedBin logits &amp; Grad-CAM overlay</div>
+              <div className="clinical-stage-sub">1280-d embeddings, 41 MedBin+MW4 logits &amp; Grad-CAM overlay</div>
             </div>
           </div>
           <span className="clinical-stage-tag">Classification</span>

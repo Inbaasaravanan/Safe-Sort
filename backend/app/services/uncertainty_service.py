@@ -19,6 +19,37 @@ def _features_have_dropout(features_module: nn.Module) -> bool:
     )
 
 
+def _summarize_mc_passes(stacked: torch.Tensor) -> dict:
+    """Compute calibrated entropy, MI, and predictive variance metrics from [N, 1, C] passes."""
+    mean_probs = torch.mean(stacked, dim=0)[0]  # [C]
+    eps = 1e-12
+    clamped_mean = mean_probs.clamp(min=eps, max=1.0)
+    predictive_entropy = float(-torch.sum(clamped_mean * torch.log(clamped_mean)).item())
+
+    clamped_passes = stacked.clamp(min=eps, max=1.0)
+    per_pass_ent = -torch.sum(clamped_passes * torch.log(clamped_passes), dim=-1)
+    expected_entropy = float(torch.mean(per_pass_ent, dim=0)[0].item())
+    mutual_information = max(0.0, predictive_entropy - expected_entropy)
+
+    num_classes = max(int(mean_probs.numel()), 2)
+    normalized_entropy = float(predictive_entropy / max(float(np.log(num_classes)), 1e-6))
+
+    per_class_var = torch.var(stacked, dim=0, unbiased=False)[0]  # [C]
+    predictive_variance = float(torch.sum(per_class_var).item())
+    top_idx = int(torch.argmax(mean_probs).item())
+    top_class_variance = float(per_class_var[top_idx].item())
+
+    return {
+        "mean_probs": mean_probs.cpu().numpy(),
+        "predictive_entropy": predictive_entropy,
+        "normalized_entropy": normalized_entropy,
+        "expected_entropy": expected_entropy,
+        "mutual_information": mutual_information,
+        "predictive_variance": predictive_variance,
+        "top_class_variance": top_class_variance,
+    }
+
+
 def estimate_mc_uncertainty_from_pooled(
     model: nn.Module,
     pooled_features: torch.Tensor,
@@ -47,25 +78,7 @@ def estimate_mc_uncertainty_from_pooled(
             stacked = torch.cat(pass_probs, dim=0)
 
     model.eval()
-    mean_probs = torch.mean(stacked, dim=0)[0]  # [C]
-    eps = 1e-12
-    clamped_mean = mean_probs.clamp(min=eps, max=1.0)
-    predictive_entropy = float(-torch.sum(clamped_mean * torch.log(clamped_mean)).item())
-
-    clamped_passes = stacked.clamp(min=eps, max=1.0)
-    per_pass_ent = -torch.sum(clamped_passes * torch.log(clamped_passes), dim=-1)
-    expected_entropy = float(torch.mean(per_pass_ent, dim=0)[0].item())
-    mutual_information = max(0.0, predictive_entropy - expected_entropy)
-    num_classes = max(int(mean_probs.numel()), 2)
-    normalized_entropy = float(predictive_entropy / max(float(np.log(num_classes)), 1e-6))
-
-    return {
-        "mean_probs": mean_probs.cpu().numpy(),
-        "predictive_entropy": predictive_entropy,
-        "normalized_entropy": normalized_entropy,
-        "expected_entropy": expected_entropy,
-        "mutual_information": mutual_information,
-    }
+    return _summarize_mc_passes(stacked)
 
 
 def estimate_mc_uncertainty(
@@ -78,7 +91,7 @@ def estimate_mc_uncertainty(
     """
     Execute N stochastic MC Dropout forward passes (BatchNorm in eval mode) and
     return mean calibrated probabilities, predictive entropy, expected entropy,
-    and mutual information.
+    mutual information, and predictive variance.
     """
     can_split_head = (
         hasattr(model, "features")
@@ -109,23 +122,4 @@ def estimate_mc_uncertainty(
 
     model.eval()
     stacked = torch.cat(pass_probs, dim=0)  # [N, 1, C]
-    mean_probs = torch.mean(stacked, dim=0)[0]  # [C]
-
-    eps = 1e-12
-    clamped_mean = mean_probs.clamp(min=eps, max=1.0)
-    predictive_entropy = float(-torch.sum(clamped_mean * torch.log(clamped_mean)).item())
-
-    clamped_passes = stacked.clamp(min=eps, max=1.0)
-    per_pass_ent = -torch.sum(clamped_passes * torch.log(clamped_passes), dim=-1)
-    expected_entropy = float(torch.mean(per_pass_ent, dim=0)[0].item())
-    mutual_information = max(0.0, predictive_entropy - expected_entropy)
-    num_classes = max(int(mean_probs.numel()), 2)
-    normalized_entropy = float(predictive_entropy / max(float(np.log(num_classes)), 1e-6))
-
-    return {
-        "mean_probs": mean_probs.cpu().numpy(),
-        "predictive_entropy": predictive_entropy,
-        "normalized_entropy": normalized_entropy,
-        "expected_entropy": expected_entropy,
-        "mutual_information": mutual_information,
-    }
+    return _summarize_mc_passes(stacked)

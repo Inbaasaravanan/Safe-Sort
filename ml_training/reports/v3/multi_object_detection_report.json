@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-12T14:13:33.336175+00:00",
+  "localizer_checkpoint": "medbin_localizer_v3.pth",
+  "synthetic_multi_object_scenes_n36": {
+    "separated_scenes": {
+      "scenes": 18,
+      "detected_boxes": 62
+    },
+    "overlapping_scenes": {
+      "scenes": 18,
+      "detected_boxes": 61
+    },
+    "gt_object_recall_iou_035": 0.5256,
+    "mean_detected_boxes_per_scene": 3.42,
+    "per_crop_decisions": {
+      "REJECT-UNKNOWN": 92,
+      "ACCEPT": 20,
+      "HUMAN REVIEW": 11
+    },
+    "per_crop_gt_match_rate": 0.2358
+  },
+  "real_coco_scenes_n30": {
+    "total_proposed_crops": 99,
+    "crop_and_scene_outcomes": {
+      "REJECT-UNKNOWN": 75,
+      "HUMAN REVIEW": 18,
+      "ACCEPT": 4,
+      "LOW QUALITY": 2
+    },
+    "false_accepts_on_real_non_biomedical": 4
+  }
+}

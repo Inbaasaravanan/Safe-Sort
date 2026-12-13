@@ -1,0 +1,192 @@
+{
+  "architecture": "EfficientNet-B0",
+  "model_version": "efficientnet_b0_safesort_v3_expanded",
+  "mode": "safesort_v3_expanded",
+  "trained_at": "2026-12-08T13:58:29.957484+00:00",
+  "input_size": 224,
+  "dropout_p": 0.35,
+  "mc_passes": 20,
+  "class_names": [
+    "Bloody_objects",
+    "Electronic_thermometer",
+    "Mask",
+    "N95",
+    "Oxygen_cylinder",
+    "Radioactive_objects",
+    "bandage",
+    "blade",
+    "capsule",
+    "cotton_swab",
+    "covid_buffer",
+    "covid_buffer_box",
+    "covid_test_case",
+    "drug_packaging",
+    "gauze",
+    "glass_bottle",
+    "harris_uni_core",
+    "harris_uni_core_cap",
+    "iodine_swab",
+    "medical_cap",
+    "medical_glasses",
+    "medical_gloves",
+    "medical_infusion_bag",
+    "mercury_thermometer",
+    "needle",
+    "paperbox",
+    "pill",
+    "plastic_medical_bag",
+    "plastic_medical_bottle",
+    "reagent_tube",
+    "reagent_tube_cap",
+    "scalpel",
+    "shoe_cover",
+    "single_channel_pipette",
+    "syringe",
+    "transferpettor_glass",
+    "transferpettor_plastic",
+    "tweezer_metal",
+    "tweezer_plastic",
+    "unguent",
+    "urine_bag"
+  ],
+  "class_to_waste_group": {
+    "Bloody_objects": "Infectious",
+    "Electronic_thermometer": "General",
+    "Mask": "Infectious",
+    "N95": "Infectious",
+    "Oxygen_cylinder": "General",
+    "Radioactive_objects": "Radioactive",
+    "bandage": "Infectious",
+    "blade": "Sharps",
+    "capsule": "Pharmaceutical",
+    "cotton_swab": "Infectious",
+    "covid_buffer": "Infectious",
+    "covid_buffer_box": "General",
+    "covid_test_case": "Infectious",
+    "drug_packaging": "Pharmaceutical",
+    "gauze": "Infectious",
+    "glass_bottle": "Sharps",
+    "harris_uni_core": "Infectious",
+    "harris_uni_core_cap": "Infectious",
+    "iodine_swab": "Infectious",
+    "medical_gloves": "Infectious",
+    "medical_infusion_bag": "Infectious",
+    "mercury_thermometer": "Sharps",
+    "needle": "Sharps",
+    "paperbox": "General",
+    "pill": "Pharmaceutical",
+    "plastic_medical_bag": "Infectious",
+    "plastic_medical_bottle": "Pharmaceutical",
+    "reagent_tube": "Infectious",
+    "reagent_tube_cap": "Infectious",
+    "scalpel": "Sharps",
+    "single_channel_pipette": "Infectious",
+    "syringe": "Sharps",
+    "transferpettor_glass": "Sharps",
+    "transferpettor_plastic": "Infectious",
+    "tweezer_metal": "Infectious",
+    "tweezer_plastic": "Infectious",
+    "unguent": "Pharmaceutical",
+    "medical_cap": "Infectious",
+    "medical_glasses": "Infectious",
+    "shoe_cover": "Infectious",
+    "urine_bag": "Infectious"
+  },
+  "calibration": {
+    "temperature": 0.888551652431488,
+    "before": {
+      "nll": 0.2606877088546753,
+      "ece": 0.05210086406371921,
+      "brier": 0.08318553483973228
+    },
+    "after": {
+      "nll": 0.2425752580165863,
+      "ece": 0.027070773165088092,
+      "brier": 0.07897571826894735
+    }
+  },
+  "ood_params": {
+    "version": "safesort_v2_multisignal",
+    "weights": {
+      "knn_sim": 0.45,
+      "s_e": 0.15,
+      "msp": 0.15,
+      "neg_mi": 0.15,
+      "neg_norm_ent": 0.1
+    },
+    "ood_familiarity_weights": {
+      "knn_sim": 0.65,
+      "s_e": 0.2,
+      "neg_norm_ent": 0.15
+    },
+    "stats_v2": {
+      "knn_sim": {
+        "mu": 0.7731390278803525,
+        "sigma": 0.09497895392332727
+      },
+      "s_e": {
+        "mu": 5.437771951418825,
+        "sigma": 1.3328897800090846
+      },
+      "msp": {
+        "mu": 0.9234023137827112,
+        "sigma": 0.128400444743097
+      },
+      "neg_mi": {
+        "mu": -0.01234541702098087,
+        "sigma": 0.020363263395344996
+      },
+      "neg_norm_ent": {
+        "mu": -0.09794818949712754,
+        "sigma": 0.11933216413996563
+      }
+    },
+    "rho_knn": 0.985,
+    "rho_joint": 0.98,
+    "tau_knn": 0.5312973856925964,
+    "tau_knn_hard": 0.47129738569259644,
+    "tau_ood_familiarity": -2.554577033530717,
+    "tau_reliability_v2": -2.7292199148357983,
+    "s_e_threshold": 2.830578327178955,
+    "tau_mi_p95": 0.05483374744653702,
+    "tau_norm_ent_p95": 0.33422085642814636,
+    "rho": 0.98,
+    "lambda_weight": 1.0,
+    "tau_open": -2.7292199148357983,
+    "stats": {
+      "mu_e": 5.437771951418825,
+      "sigma_e": 1.3328897800090846,
+      "mu_mi": 0.01234541702098087,
+      "sigma_mi": 0.020363263395344996
+    },
+    "score_direction": "Higher feature_knn_sim, s_E, ood_familiarity, and reliability_v2 indicate known in-distribution MedBin samples; ood_anomaly_score = -ood_familiarity (higher = stronger OOD)."
+  },
+  "calibrated_thresholds": {
+    "source": "validation_quantile_calibration_v3",
+    "accept_confidence_min": 0.65,
+    "min_top2_margin": 0.12,
+    "max_acceptable_mi": 0.25,
+    "tau_knn": 0.5312973856925964,
+    "tau_knn_hard": 0.47129738569259644,
+    "tau_ood_familiarity": -2.554577033530717,
+    "tau_ood_familiarity_hard": -3.004577033530717,
+    "tau_reliability_v2": -2.7292199148357983,
+    "s_e_threshold": 2.830578327178955
+  },
+  "validation_metrics": {
+    "best_val_loss": 0.24955,
+    "val_accuracy": 0.95776,
+    "test_medbin_accuracy": 0.926860025220681,
+    "test_medbin_macro_f1": 0.9195978412209715,
+    "test_external_accuracy": 0.9950248756218906,
+    "test_external_macro_f1": 0.9912128877646119,
+    "synth_ood_auroc": 0.9998486759142496
+  },
+  "feature_bank_samples": 6175,
+  "feature_bank_dim": 1280,
+  "feature_bank_summary": {
+    "num_reference_samples": 6175,
+    "feature_dim": 1280,
+    "k_neighbors": 5
+  }
+}

@@ -21,9 +21,12 @@ def compute_closed_set_metrics(
     class_names: list[str] | None = None,
 ) -> dict:
     y_pred = np.argmax(probs, axis=1)
+    present_labels = sorted(set(np.asarray(y_true, dtype=int).tolist()))
+    label_indices = list(range(len(class_names))) if class_names is not None else None
     report = classification_report(
         y_true,
         y_pred,
+        labels=label_indices,
         target_names=class_names,
         output_dict=True,
         zero_division=0,
@@ -31,12 +34,18 @@ def compute_closed_set_metrics(
     return {
         "accuracy": float(accuracy_score(y_true, y_pred)),
         "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
-        "macro_precision": float(precision_score(y_true, y_pred, average="macro", zero_division=0)),
-        "macro_recall": float(recall_score(y_true, y_pred, average="macro", zero_division=0)),
-        "macro_f1": float(f1_score(y_true, y_pred, average="macro", zero_division=0)),
+        "macro_precision": float(
+            precision_score(y_true, y_pred, labels=present_labels, average="macro", zero_division=0)
+        ),
+        "macro_recall": float(
+            recall_score(y_true, y_pred, labels=present_labels, average="macro", zero_division=0)
+        ),
+        "macro_f1": float(
+            f1_score(y_true, y_pred, labels=present_labels, average="macro", zero_division=0)
+        ),
         "ece": compute_ece(probs, y_true),
         "brier_score": compute_brier_score(probs, y_true),
-        "confusion_matrix": confusion_matrix(y_true, y_pred).tolist(),
+        "confusion_matrix": confusion_matrix(y_true, y_pred, labels=label_indices).tolist(),
         "per_class": report,
     }
 

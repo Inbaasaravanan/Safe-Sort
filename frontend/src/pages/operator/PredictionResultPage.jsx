@@ -26,10 +26,10 @@ import {
   requestPredictionReview,
 } from '../../services/operatorService';
 import { fetchModelStatus } from '../../services/systemService';
-import { exportPredictionsToCsv } from '../../utils/analyticsHelpers';
+import { exportPredictionsToCsv, summarizeDetectedObjects } from '../../utils/analyticsHelpers';
 import { formatDateTime, formatDecimal, formatPercent } from '../../utils/formatters';
 import { AuthorizedImage } from '../../components/common/AuthorizedImage';
-import { MedBinTaxonomyPanel } from '../../components/clinical';
+import { BoundingBoxOverlay, MedBinTaxonomyPanel, MultiObjectResultsPanel } from '../../components/clinical';
 import {
   Button,
   Card,
@@ -81,21 +81,41 @@ function getDecisionBannerMeta(prediction) {
       Icon: CheckCircle2,
     };
   }
+  if (cat === 'LOW QUALITY' || prediction?.final_decision === 'LOW QUALITY') {
+    return {
+      title: 'LOW QUALITY — Image Unsuitable for Automated Segregation',
+      bg: '#F8FAFC',
+      border: '#94A3B8',
+      text: '#334155',
+      Icon: AlertTriangle,
+    };
+  }
   if (cat === 'REJECT-UNKNOWN' || prediction?.final_decision === 'REJECT-UNKNOWN') {
     return {
-      title: 'REJECTED — Unknown / Out-of-Distribution Object',
+      title: 'REJECT-UNKNOWN — Unknown / Out-of-Distribution Object',
       bg: '#FEF2F2',
       border: '#FECACA',
       text: '#991B1B',
       Icon: ShieldAlert,
     };
   }
+  if (cat === 'NO OBJECTS DETECTED' || prediction?.final_decision === 'NO OBJECTS DETECTED') {
+    return {
+      title: 'NO OBJECTS DETECTED — No Biomedical Waste Objects Found',
+      bg: '#F8FAFC',
+      border: '#94A3B8',
+      text: '#334155',
+      Icon: ScanSearch,
+    };
+  }
   const caseType = prediction?.quality_details?.case_type;
   return {
     title:
-      caseType === 'CASE_C_UNSUPPORTED_OR_CROSS_DOMAIN'
-        ? 'MANUAL REVIEW — Auto-Classification Rejected (Unsupported / Cross-Domain Biomedical)'
-        : 'MANUAL REVIEW — Supervisor Verification Required',
+      caseType === 'CASE_CONTEXT_BMW_AMBIGUITY'
+        ? 'MANUAL REVIEW — Context-Dependent Indian BMW Verification Required'
+        : caseType === 'CASE_C_UNSUPPORTED_OR_CROSS_DOMAIN'
+          ? 'MANUAL REVIEW — Auto-Classification Rejected (Unsupported / Cross-Domain Biomedical)'
+          : 'MANUAL REVIEW — Supervisor Verification Required',
     bg: '#FFFBEB',
     border: '#FDE68A',
     text: '#92400E',
@@ -103,7 +123,21 @@ function getDecisionBannerMeta(prediction) {
   };
 }
 
+function getBmwSwatchColor(bmwBin) {
+  const b = (bmwBin || '').toLowerCase();
+  if (b.startsWith('yellow')) return '#CA8A04';
+  if (b.startsWith('red')) return '#DC2626';
+  if (b.startsWith('white')) return '#475569';
+  if (b.startsWith('blue')) return '#2563EB';
+  if (b.includes('radioactive') || b.includes('mercury')) return '#9333EA';
+  if (b.includes('low quality') || b.includes('reject')) return '#64748B';
+  return '#0F766E';
+}
+
 function getRecommendedActionText(prediction) {
+  if (prediction?.recommended_action) {
+    return prediction.recommended_action;
+  }
   if (prediction?.quality_details?.recommended_action) {
     return prediction.quality_details.recommended_action;
   }
@@ -111,8 +145,14 @@ function getRecommendedActionText(prediction) {
   if (cat === 'ACCEPT') {
     return 'Route safely to the verified biomedical waste stream and retain audit log.';
   }
+  if (cat === 'LOW QUALITY' || prediction?.final_decision === 'LOW QUALITY') {
+    return 'Recapture specimen image under brighter lighting and clear focus before sorting.';
+  }
   if (cat === 'REJECT-UNKNOWN' || prediction?.final_decision === 'REJECT-UNKNOWN') {
-    return 'Reject from automated biomedical sorting; isolate and verify outside MedBin categories.';
+    return 'Reject from automated biomedical sorting; isolate and verify outside known classes.';
+  }
+  if (cat === 'NO OBJECTS DETECTED' || prediction?.final_decision === 'NO OBJECTS DETECTED') {
+    return 'No biomedical waste objects detected. Frame the specimen cleanly inside the camera view and retry.';
   }
   return 'Reject automatic classification and route specimen for manual supervisor inspection.';
 }
@@ -123,6 +163,7 @@ export function PredictionResultPage() {
   const [review, setReview] = useState(null);
   const [modelStatus, setModelStatus] = useState(null);
   const [activeTab, setActiveTab] = useState('all');
+  const [selectedObjectNum, setSelectedObjectNum] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [escalating, setEscalating] = useState(false);
@@ -191,6 +232,9 @@ export function PredictionResultPage() {
   const uncMeta = getUncertaintyLevel(prediction);
   const banner = getDecisionBannerMeta(prediction);
   const BannerIcon = banner.Icon;
+  const objSummary = summarizeDetectedObjects(prediction);
+  const activeObject =
+    objSummary.objects.find((item) => item.object_number === selectedObjectNum) || null;
   const top3 = (prediction?.top_3_predictions || []).map((item) => ({
     name: item.class_name,
     group: item.waste_group,
@@ -247,7 +291,9 @@ export function PredictionResultPage() {
           <Button variant="secondary" size="sm" leftIcon={Download} onClick={handleExportCase}>
             Export CSV
           </Button>
-          {!review && prediction?.final_decision !== 'ACCEPT' && (
+          {!review &&
+            prediction?.final_decision !== 'ACCEPT' &&
+            prediction?.final_decision !== 'NO OBJECTS DETECTED' && (
             <Button
               variant="primary"
               size="sm"
@@ -375,22 +421,48 @@ export function PredictionResultPage() {
                 <AuthorizedImage
                   endpointPath={`/predictions/${prediction?.id}/image`}
                   alt={`Uploaded sample for prediction ${prediction?.id}`}
+                  renderOverlay={
+                    objSummary.objects.some((item) => Array.isArray(item.bbox) && item.bbox.length === 4)
+                      ? ({ width, height }) => (
+                          <BoundingBoxOverlay
+                            objects={objSummary.objects}
+                            width={width}
+                            height={height}
+                            selectedObjectNumber={selectedObjectNum}
+                            onSelectObject={setSelectedObjectNum}
+                          />
+                        )
+                      : null
+                  }
                 />
               </div>
+              {objSummary.objects.length > 0 && (
+                <div style={{ marginTop: '10px', fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>
+                  Detected <strong>{objSummary.totalObjects}</strong> object{objSummary.totalObjects === 1 ? '' : 's'} (Accepted: {objSummary.acceptedCount}, Rejected: {objSummary.rejectedCount}, Human Review: {objSummary.humanReviewCount + objSummary.lowQualityCount}). Click a box or card to focus its crop &amp; Grad-CAM.
+                </div>
+              )}
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
               <div>
-                <CardTitle>Grad-CAM Saliency Explanation</CardTitle>
+                <CardTitle>
+                  {activeObject ? `Object #${activeObject.object_number} Grad-CAM Explanation` : 'Grad-CAM Saliency Explanation'}
+                </CardTitle>
                 <CardDescription>Spatial gradient heatmap extracted from <code className="mono">features[-1]</code>.</CardDescription>
               </div>
             </CardHeader>
             <CardContent>
               <div className="specimen-preview-frame">
                 <AuthorizedImage
-                  endpointPath={prediction?.gradcam_path ? `/predictions/${prediction?.id}/gradcam` : null}
+                  endpointPath={
+                    activeObject?.gradcam_path
+                      ? `/predictions/${prediction?.id}/objects/${activeObject.object_number}/gradcam`
+                      : prediction?.gradcam_path
+                        ? `/predictions/${prediction?.id}/gradcam`
+                        : null
+                  }
                   alt={`Grad-CAM heatmap for prediction ${prediction?.id}`}
                   emptyLabel="No Grad-CAM overlay stored for this case."
                 />
@@ -404,6 +476,16 @@ export function PredictionResultPage() {
             </CardContent>
           </Card>
         </div>
+      )}
+
+      {/* Per-Object Multi-Object Breakdown & Independent Decisions */}
+      {showClassification && (objSummary.noObjectsDetected || objSummary.objects.length > 0) && (
+        <MultiObjectResultsPanel
+          prediction={prediction}
+          summary={objSummary}
+          selectedObjectNumber={selectedObjectNum}
+          onSelectObject={setSelectedObjectNum}
+        />
       )}
 
       {/* Module 03: Core Classification Summary */}
@@ -421,17 +503,43 @@ export function PredictionResultPage() {
           <CardContent style={{ display: 'grid', gap: '16px' }}>
             <div className="clinical-kv-grid">
               <div className="clinical-kv-cell">
-                <span className="clinical-kv-label">Predicted Waste Class</span>
+                <span className="clinical-kv-label">Predicted Object</span>
                 <span className="clinical-kv-value">
                   {prediction?.predicted_class ||
-                    (prediction?.final_decision === 'REJECT-UNKNOWN'
-                      ? 'Rejected (Unknown / OOD)'
-                      : 'Rejected Auto-Classification (Manual Review)')}
+                    (prediction?.final_decision === 'NO OBJECTS DETECTED'
+                      ? 'No biomedical waste objects detected.'
+                      : prediction?.final_decision === 'REJECT-UNKNOWN'
+                        ? 'Rejected (Unknown / OOD)'
+                        : prediction?.final_decision === 'LOW QUALITY'
+                          ? 'Withheld (Low Image Quality)'
+                          : 'Rejected Auto-Classification (Manual Review)')}
                 </span>
               </div>
               <div className="clinical-kv-cell">
-                <span className="clinical-kv-label">WHO Waste Category</span>
-                <span className="clinical-kv-value">{prediction?.waste_category || 'Not Assigned'}</span>
+                <span className="clinical-kv-label">Biomedical Waste Category</span>
+                <span className="clinical-kv-value">
+                  {prediction?.bmw_category || prediction?.waste_category || 'Not Assigned'}
+                </span>
+              </div>
+              <div className="clinical-kv-cell">
+                <span className="clinical-kv-label">Recommended Bin (BMW Rules 2016)</span>
+                <span
+                  className="clinical-kv-value"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '10px',
+                      height: '10px',
+                      borderRadius: '999px',
+                      backgroundColor: getBmwSwatchColor(prediction?.bmw_bin),
+                      border: '1px solid rgba(15, 23, 42, 0.25)',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span>{prediction?.recommended_bin || prediction?.waste_category || 'Manual Verification Required'}</span>
+                </span>
               </div>
               <div className="clinical-kv-cell">
                 <span className="clinical-kv-label">Calibrated Confidence (MSP)</span>
@@ -440,12 +548,47 @@ export function PredictionResultPage() {
                 </span>
               </div>
               <div className="clinical-kv-cell">
-                <span className="clinical-kv-label">Raw Softmax / Top-2 Margin</span>
+                <span className="clinical-kv-label">Uncertainty (MI) / Top-2 Margin</span>
                 <span className="clinical-kv-value mono">
-                  {formatPercent(prediction?.raw_confidence)} / {formatPercent(prediction?.top2_margin)}
+                  {formatDecimal(prediction?.mutual_information, 4)} / {formatPercent(prediction?.top2_margin)}
                 </span>
               </div>
             </div>
+
+            {prediction?.context_warning && (
+              <div className="auth-notice-box" style={{ borderColor: '#FDE68A', backgroundColor: '#FFFBEB', color: '#92400E' }}>
+                <strong>Clinical Context Verification:</strong> {prediction.context_warning}
+              </div>
+            )}
+
+            {Array.isArray(prediction?.multi_object_detections) && prediction.multi_object_detections.length >= 2 && (
+              <div className="auth-notice-box" style={{ borderColor: '#BAE6FD', backgroundColor: '#F0F9FF', color: '#0369A1' }}>
+                <strong>Multi-Object Inspection Complete ({prediction.multi_object_detections.length} Objects):</strong>{' '}
+                {objSummary.isMultiObject
+                  ? `Each object was cropped and evaluated independently (${objSummary.acceptedCount} accepted, ${objSummary.rejectedCount} rejected, ${objSummary.humanReviewCount + objSummary.lowQualityCount} human review). Review individual cards above before bin segregation.`
+                  : 'Spatial detector identified multiple distinct items in this frame. Separate items before assigning a final biomedical waste bin.'}
+              </div>
+            )}
+
+            {prediction?.v2_verifier?.checked && (
+              <div
+                className="auth-notice-box"
+                style={
+                  prediction.v2_verifier.agrees_with_v3
+                    ? { borderColor: '#BBF7D0', backgroundColor: '#F0FDF4', color: '#166534' }
+                    : { borderColor: '#FDE68A', backgroundColor: '#FFFBEB', color: '#92400E' }
+                }
+              >
+                <strong>Secondary 37-Class V2 Verifier:</strong>{' '}
+                {prediction.v2_verifier.agrees_with_v3
+                  ? `Agreed with V3 (${prediction.v2_verifier.v2_top1_class} at ${formatPercent(prediction.v2_verifier.v2_confidence)}).`
+                  : `Predicted ${prediction.v2_verifier.v2_top1_class} (${formatPercent(prediction.v2_verifier.v2_confidence)})${
+                      prediction.v2_verifier.escalated_for_disagreement
+                        ? ' — conflict escalated to Manual Review.'
+                        : ' (advisory cross-check recorded).'
+                    }`}
+              </div>
+            )}
 
             {prediction?.signal_disagreement && (
               <div className="auth-notice-box" style={{ borderColor: '#FDE68A', backgroundColor: '#FFFBEB', color: '#92400E' }}>

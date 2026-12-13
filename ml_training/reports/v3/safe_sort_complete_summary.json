@@ -1,0 +1,73 @@
+{
+  "project_title": "SAFE-SORT: An Uncertainty-Aware Open-Set Deep Learning Framework for Reliable Biomedical Waste Classification and Intelligent Rejection",
+  "generated_at": "2026-12-12T14:28:00+00:00",
+  "backup_location": "backups/master_upgrade_20261212",
+  "active_production_model": {
+    "checkpoint": "backend/models/v3/efficientnet_b0_safesort_v3_expanded.pth",
+    "classes": 41,
+    "temperature_T": 0.888552,
+    "max_acceptable_mi_updated_on_valid": 0.067465,
+    "use_robust_foreground_preprocessing_env": false,
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "peak_vram_mb": 90.4,
+    "classifier_mc20_knn_mean_ms": 27.59,
+    "spatial_localizer_mean_ms": 26.47
+  },
+  "phase1_data_integrity": {
+    "legacy_v3_comparison_leakage_rows": 686,
+    "strictly_unseen_cross_gen_subset": 51,
+    "clean_37cls_baseline_test_medbin_acc": 0.9407,
+    "clean_37cls_safesort_selective_acc": 0.9787,
+    "v3_41cls_test_medbin_top1": 0.9294,
+    "v3_41cls_test_medbin_selective_acc": 0.9772,
+    "v3_41cls_test_medbin_with_bmw_ctx_selective_acc": 0.9798,
+    "v3_41cls_external_oakd_top1": 0.995,
+    "v3_41cls_external_oakd_selective_acc": 1.0,
+    "v3_41cls_combined_n994_top1": 0.9406,
+    "v3_41cls_combined_n994_macro_f1": 0.9286
+  },
+  "phase2_real_openset": {
+    "unseen_biomedical_36_vs_5_fused_fam_auroc": 0.9723,
+    "unseen_biomedical_36_vs_5_interception_rate": 0.9042,
+    "coco_real_non_biomedical_crops_n253_fused_fam_auroc": 0.991,
+    "coco_real_non_biomedical_crops_fpr_at_95": 0.0593,
+    "coco_real_non_biomedical_crops_interception_rate": 0.9486,
+    "coco_real_non_biomedical_scenes_n253_interception_rate": 0.9565,
+    "known_test_n994_acceptance_coverage_with_p975_mi": 0.9064,
+    "known_test_n994_selective_acc_with_p975_mi": 0.9789
+  },
+  "phase3_uncertainty": {
+    "prod_v3_neg_reliability_error_auroc": 0.9212,
+    "prod_v3_mi_error_auroc": 0.9122,
+    "prod_v3_predictive_variance_error_auroc": 0.9076,
+    "prod_v3_aurc": 0.00852,
+    "experimental_spatial_mc_mi_error_auroc": 0.9061,
+    "experimental_spatial_mc_latency_ms": 42.95,
+    "ece_before_temperature_scaling_combined": 0.04807,
+    "ece_after_temperature_scaling_combined": 0.02519,
+    "replace_production_with_spatial_mc": false
+  },
+  "phase4_decision_engine": {
+    "recommended_bmw_ctx_known_selective_acc": 0.9801,
+    "recommended_bmw_ctx_known_coverage": 0.8612,
+    "recommended_bmw_ctx_hwac": 0.01308,
+    "coco_test_ood_non_accept_rate": 0.9447,
+    "coco_test_ood_far": 0.0553,
+    "low_quality_stress_flagged_count": 44,
+    "low_quality_stress_total": 60
+  },
+  "phase5_domain_shift_and_multi_object": {
+    "oakd_external_top1_robust_fg_false": 0.9851,
+    "oakd_external_top1_robust_fg_true": 0.7711,
+    "synthetic_tabletop_crops_uncropped_top1": 0.05,
+    "localizer_multi_object_box_recall_iou035": 0.5256,
+    "real_coco_scenes_false_accepts_per_box": "4/99"
+  },
+  "phase7_to_9_verification": {
+    "py_compile": "PASSED",
+    "backend_pytest": "35/35 PASSED (63.44s)",
+    "frontend_build": "PASSED (9.83s)",
+    "frontend_smoke_tests": "5/5 PASSED (188.81ms)",
+    "mysql_live_e2e_probe": "PASSED (all endpoints 200/201)"
+  }
+}

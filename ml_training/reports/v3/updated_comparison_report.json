@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-12T13:45:02.827894+00:00",
+  "protocol": "zero_leakage_fair_baseline_comparison",
+  "note": "Supersedes v3_three_way_comparison.json where legacy v1/v2 overlapped 603/793 test_medbin crops. Track A evaluates a clean 37-class baseline trained strictly on v3/train vs untouched 41-class V3. Track B evaluates legacy V1, legacy V2, and V3 strictly on the test_medbin subset never seen by any model.",
+  "track_a_v3_split_test_medbin_n793": {
+    "clean_37cls_closed_baseline": {
+      "n_samples": 793,
+      "num_model_classes": 37,
+      "classes_present": 37,
+      "top1_accuracy": 0.9407,
+      "top1_accuracy_wilson_95ci": [
+        0.9221,
+        0.9551
+      ],
+      "balanced_accuracy": 0.9287,
+      "macro_precision": 0.9372,
+      "macro_recall": 0.9287,
+      "macro_f1": 0.931,
+      "ece": 0.09733,
+      "brier_score": 0.11457,
+      "aurc": 0.01419,
+      "accept_rate": 1.0,
+      "accept_rate_wilson_95ci": [
+        0.9952,
+        1.0
+      ],
+      "selective_accuracy": 0.9407,
+      "decision_counts": {
+        "ACCEPT": 793
+      },
+      "mean_latency_ms": 2.28
+    },
+    "clean_37cls_safesort_calibrated": {
+      "n_samples": 793,
+      "num_model_classes": 37,
+      "classes_present": 37,
+      "top1_accuracy": 0.9382,
+      "top1_accuracy_wilson_95ci": [
+        0.9192,
+        0.9529
+      ],
+      "balanced_accuracy": 0.9265,
+      "macro_precision": 0.9338,
+      "macro_recall": 0.9265,
+      "macro_f1": 0.9282,
+      "ece": 0.05819,
+      "brier_score": 0.10627,
+      "aurc": 0.01429,
+      "accept_rate": 0.8878,
+      "accept_rate_wilson_95ci": [
+        0.8639,
+        0.9079
+      ],
+      "selective_accuracy": 0.9787,
+      "decision_counts": {
+        "HUMAN REVIEW": 81,
+        "ACCEPT": 704,
+        "REJECT-UNKNOWN": 8
+      },
+      "mean_latency_ms": 2.49
+    },
+    "v3_safesort_expanded_41cls_no_ctx_guard": {
+      "n_samples": 793,
+      "num_model_classes": 41,
+      "classes_present": 37,
+      "top1_accuracy": 0.9294,
+      "top1_accuracy_wilson_95ci": [
+        0.9094,
+        0.9452
+      ],
+      "balanced_accuracy": 0.9223,
+      "macro_precision": 0.9276,
+      "macro_recall": 0.9223,
+      "macro_f1": 0.9224,
+      "ece": 0.0342,
+      "brier_score": 0.11403,
+      "aurc": 0.01426,
+      "accept_rate": 0.8852,
+      "accept_rate_wilson_95ci": [
+        0.8612,
+        0.9056
+      ],
+      "selective_accuracy": 0.9772,
+      "decision_counts": {
+        "HUMAN REVIEW": 80,
+        "REJECT-UNKNOWN": 11,
+        "ACCEPT": 702
+      },
+      "mean_latency_ms": 3.31
+    },
+    "v3_safesort_expanded_41cls_with_ctx_guard": {
+      "n_samples": 793,
+      "num_model_classes": 41,
+      "classes_present": 37,
+      "top1_accuracy": 0.9332,
+      "top1_accuracy_wilson_95ci": [
+        0.9136,
+        0.9485
+      ],
+      "balanced_accuracy": 0.9253,
+      "macro_precision": 0.9311,
+      "macro_recall": 0.9253,
+      "macro_f1": 0.9256,
+      "ece": 0.04126,
+      "brier_score": 0.1138,
+      "aurc": 0.01402,
+      "accept_rate": 0.8134,
+      "accept_rate_wilson_95ci": [
+        0.7848,
+        0.839
+      ],
+      "selective_accuracy": 0.9798,
+      "decision_counts": {
+        "HUMAN REVIEW": 136,
+        "REJECT-UNKNOWN": 12,
+        "ACCEPT": 645
+      },
+      "mean_latency_ms": 2.68
+    }
+  },
+  "track_a_external_oakd_camera_n201": {
+    "clean_37cls_safesort_3_shared_classes": {
+      "n_samples": 128,
+      "num_model_classes": 37,
+      "classes_present": 3,
+      "top1_accuracy": 0.9922,
+      "top1_accuracy_wilson_95ci": [
+        0.9571,
+        0.9986
+      ],
+      "balanced_accuracy": 0.9825,
+      "macro_precision": 0.9964,
+      "macro_recall": 0.9825,
+      "macro_f1": 0.9892,
+      "ece": 0.05451,
+      "brier_score": 0.01283,
+      "aurc": 0.00021,
+      "accept_rate": 0.9844,
+      "accept_rate_wilson_95ci": [
+        0.9448,
+        0.9957
+      ],
+      "selective_accuracy": 1.0,
+      "decision_counts": {
+        "ACCEPT": 126,
+        "HUMAN REVIEW": 2
+      },
+      "mean_latency_ms": 2.58
+    },
+    "v3_safesort_expanded_7_classes": {
+      "n_samples": 201,
+      "num_model_classes": 41,
+      "classes_present": 7,
+      "top1_accuracy": 0.995,
+      "top1_accuracy_wilson_95ci": [
+        0.9724,
+        0.9991
+      ],
+      "balanced_accuracy": 0.9925,
+      "macro_precision": 0.9905,
+      "macro_recall": 0.9925,
+      "macro_f1": 0.9912,
+      "ece": 0.04165,
+      "brier_score": 0.0083,
+      "aurc": 0.00012,
+      "accept_rate": 0.99,
+      "accept_rate_wilson_95ci": [
+        0.9645,
+        0.9973
+      ],
+      "selective_accuracy": 1.0,
+      "decision_counts": {
+        "HUMAN REVIEW": 2,
+        "ACCEPT": 199
+      },
+      "mean_latency_ms": 3.25
+    }
+  },
+  "track_b_strictly_unseen_across_all_models": {
+    "n_samples": 51,
+    "legacy_v1_medbin": {
+      "n_samples": 51,
+      "num_model_classes": 37,
+      "classes_present": 25,
+      "top1_accuracy": 0.902,
+      "top1_accuracy_wilson_95ci": [
+        0.7902,
+        0.9574
+      ],
+      "balanced_accuracy": 0.944,
+      "macro_precision": 0.9627,
+      "macro_recall": 0.944,
+      "macro_f1": 0.9396,
+      "ece": 0.06938,
+      "brier_score": 0.14207,
+      "aurc": 0.00922,
+      "accept_rate": 1.0,
+      "accept_rate_wilson_95ci": [
+        0.93,
+        1.0
+      ],
+      "selective_accuracy": 0.902,
+      "decision_counts": {
+        "ACCEPT": 51
+      },
+      "mean_latency_ms": 2.55
+    },
+    "legacy_v2_safesort_calibrated": {
+      "n_samples": 51,
+      "num_model_classes": 37,
+      "classes_present": 25,
+      "top1_accuracy": 0.902,
+      "top1_accuracy_wilson_95ci": [
+        0.7902,
+        0.9574
+      ],
+      "balanced_accuracy": 0.944,
+      "macro_precision": 0.9627,
+      "macro_recall": 0.944,
+      "macro_f1": 0.9396,
+      "ece": 0.09675,
+      "brier_score": 0.14111,
+      "aurc": 0.00808,
+      "accept_rate": 0.8824,
+      "accept_rate_wilson_95ci": [
+        0.7662,
+        0.9449
+      ],
+      "selective_accuracy": 0.9778,
+      "decision_counts": {
+        "ACCEPT": 45,
+        "HUMAN REVIEW": 4,
+        "REJECT-UNKNOWN": 2
+      },
+      "mean_latency_ms": 2.9
+    },
+    "v3_safesort_expanded": {
+      "n_samples": 51,
+      "num_model_classes": 41,
+      "classes_present": 25,
+      "top1_accuracy": 0.8824,
+      "top1_accuracy_wilson_95ci": [
+        0.7662,
+        0.9449
+      ],
+      "balanced_accuracy": 0.936,
+      "macro_precision": 0.942,
+      "macro_recall": 0.936,
+      "macro_f1": 0.9167,
+      "ece": 0.09075,
+      "brier_score": 0.15687,
+      "aurc": 0.00968,
+      "accept_rate": 0.8431,
+      "accept_rate_wilson_95ci": [
+        0.7199,
+        0.9183
+      ],
+      "selective_accuracy": 1.0,
+      "decision_counts": {
+        "ACCEPT": 43,
+        "HUMAN REVIEW": 7,
+        "REJECT-UNKNOWN": 1
+      },
+      "mean_latency_ms": 2.68
+    }
+  }
+}

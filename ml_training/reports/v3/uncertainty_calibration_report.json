@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-12T13:57:17.501945+00:00",
+  "production_v3": {
+    "valid": {
+      "n_samples": 1089,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.25137,
+        "ece": 0.05485,
+        "brier": 0.07731
+      },
+      "temperature_scaled_det": {
+        "nll": 0.23454,
+        "ece": 0.02502,
+        "brier": 0.07301
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.03205,
+        "brier": 0.07415
+      }
+    },
+    "test_medbin": {
+      "n_samples": 793,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.34448,
+        "ece": 0.04231,
+        "brier": 0.11955
+      },
+      "temperature_scaled_det": {
+        "nll": 0.33166,
+        "ece": 0.02402,
+        "brier": 0.11677
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.02931,
+        "brier": 0.11647
+      }
+    },
+    "test_external": {
+      "n_samples": 201,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.07799,
+        "ece": 0.07082,
+        "brier": 0.01145
+      },
+      "temperature_scaled_det": {
+        "nll": 0.04271,
+        "ece": 0.03909,
+        "brier": 0.00558
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.04346,
+        "brier": 0.00612
+      }
+    },
+    "test_combined": {
+      "n_samples": 994,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.2906,
+        "ece": 0.04807,
+        "brier": 0.09769
+      },
+      "temperature_scaled_det": {
+        "nll": 0.27323,
+        "ece": 0.02519,
+        "brier": 0.09428
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.02988,
+        "brier": 0.09416
+      }
+    }
+  },
+  "experimental_spatial_mc": {
+    "valid": {
+      "n_samples": 1089,
+      "temperature_T": 0.951294,
+      "raw_softmax": {
+        "nll": 0.23356,
+        "ece": 0.02313,
+        "brier": 0.0691
+      },
+      "temperature_scaled_det": {
+        "nll": 0.23083,
+        "ece": 0.01493,
+        "brier": 0.06823
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.05304,
+        "brier": 0.07288
+      }
+    },
+    "test_medbin": {
+      "n_samples": 793,
+      "temperature_T": 0.951294,
+      "raw_softmax": {
+        "nll": 0.32141,
+        "ece": 0.02395,
+        "brier": 0.11551
+      },
+      "temperature_scaled_det": {
+        "nll": 0.31874,
+        "ece": 0.02092,
+        "brier": 0.11471
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.0619,
+        "brier": 0.1211
+      }
+    },
+    "test_external": {
+      "n_samples": 201,
+      "temperature_T": 0.951294,
+      "raw_softmax": {
+        "nll": 0.06068,
+        "ece": 0.0492,
+        "brier": 0.00957
+      },
+      "temperature_scaled_det": {
+        "nll": 0.04817,
+        "ece": 0.03777,
+        "brier": 0.00788
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.07152,
+        "brier": 0.01362
+      }
+    },
+    "test_combined": {
+      "n_samples": 994,
+      "temperature_T": 0.951294,
+      "raw_softmax": {
+        "nll": 0.26868,
+        "ece": 0.02708,
+        "brier": 0.09409
+      },
+      "temperature_scaled_det": {
+        "nll": 0.26402,
+        "ece": 0.01995,
+        "brier": 0.09311
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.06385,
+        "brier": 0.09937
+      }
+    }
+  }
+}

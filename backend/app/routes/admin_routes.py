@@ -1,6 +1,7 @@
+import json
 from pathlib import Path
 
-from flask import Blueprint, g, jsonify, request
+from flask import Blueprint, current_app, g, jsonify, request
 from sqlalchemy import func
 
 from app.extensions import db
@@ -49,6 +50,47 @@ def admin_dashboard():
         ActivityLog.query.order_by(ActivityLog.timestamp.desc()).limit(10).all()
     )
 
+    model_dict = model_meta.to_dict() if model_meta else None
+    dataset_dict = dataset_meta.to_dict() if dataset_meta else None
+    prefer_v3 = bool(current_app.config.get("USE_V3_EXPANDED_MODEL", False))
+    if prefer_v3 and model_dict is not None:
+        from app.services.bootstrap_service import resolve_checkpoint_and_config, resolve_dataset_config_path
+
+        resolved_ckpt, resolved_cfg = resolve_checkpoint_and_config(
+            Path(current_app.config["MODEL_DIR"]), prefer_v3=True
+        )
+        if "v3" in resolved_ckpt.parts and resolved_ckpt.is_file() and resolved_cfg.is_file():
+            try:
+                mcfg = json.loads(resolved_cfg.read_text(encoding="utf-8"))
+                model_dict["model_version"] = mcfg.get("model_version", model_dict.get("model_version"))
+                model_dict["model_file_path"] = str(resolved_ckpt)
+                model_dict["calibration_temperature"] = (mcfg.get("calibration") or {}).get(
+                    "temperature", model_dict.get("calibration_temperature")
+                )
+                model_dict["ood_threshold"] = (mcfg.get("ood_params") or {}).get(
+                    "tau_ood_familiarity", model_dict.get("ood_threshold")
+                )
+                model_dict["validation_metrics"] = mcfg.get(
+                    "validation_metrics", model_dict.get("validation_metrics")
+                )
+            except (OSError, ValueError):
+                pass
+        if dataset_dict is not None:
+            ds_cfg_path = resolve_dataset_config_path(
+                Path(dataset_dict.get("dataset_path") or current_app.config["MEDBIN_DATASET_PATH"]),
+                prefer_v3=True,
+            )
+            if ds_cfg_path.is_file():
+                try:
+                    dcfg = json.loads(ds_cfg_path.read_text(encoding="utf-8"))
+                    dataset_dict["dataset_name"] = dcfg.get("dataset_name", dataset_dict.get("dataset_name"))
+                    dataset_dict["dataset_version"] = dcfg.get("dataset_version", dataset_dict.get("dataset_version"))
+                    dataset_dict["number_of_verified_classes"] = int(
+                        dcfg.get("number_of_verified_classes", dataset_dict.get("number_of_verified_classes") or 0)
+                    )
+                except (OSError, ValueError):
+                    pass
+
     return jsonify(
         {
             "stats": {
@@ -60,8 +102,8 @@ def admin_dashboard():
                 "rejected_predictions": rejected_predictions,
                 "pending_reviews": pending_reviews,
             },
-            "model": model_meta.to_dict() if model_meta else None,
-            "dataset": dataset_meta.to_dict() if dataset_meta else None,
+            "model": model_dict,
+            "dataset": dataset_dict,
             "recent_logs": [entry.to_dict() for entry in recent_logs],
         }
     )
@@ -219,8 +261,33 @@ def admin_model_status():
     model_meta = ModelMetadata.query.first()
     if not model_meta:
         return jsonify({"model": None, "weights_present": False})
-    weights_present = Path(model_meta.model_file_path).exists()
-    return jsonify({"model": model_meta.to_dict(), "weights_present": weights_present})
+    model_dict = model_meta.to_dict()
+    model_dir = Path(current_app.config["MODEL_DIR"])
+    prefer_v3 = bool(current_app.config.get("USE_V3_EXPANDED_MODEL", False))
+    from app.services.bootstrap_service import resolve_checkpoint_and_config
+
+    resolved_ckpt, resolved_cfg = resolve_checkpoint_and_config(model_dir, prefer_v3=prefer_v3)
+    if prefer_v3 and "v3" in resolved_ckpt.parts and resolved_ckpt.is_file():
+        weights_present = True
+        if resolved_cfg.is_file():
+            try:
+                cfg = json.loads(resolved_cfg.read_text(encoding="utf-8"))
+                model_dict["model_version"] = cfg.get("model_version", model_dict.get("model_version"))
+                model_dict["model_file_path"] = str(resolved_ckpt)
+                model_dict["calibration_temperature"] = (cfg.get("calibration") or {}).get(
+                    "temperature", model_dict.get("calibration_temperature")
+                )
+                model_dict["ood_threshold"] = (cfg.get("ood_params") or {}).get(
+                    "tau_ood_familiarity", model_dict.get("ood_threshold")
+                )
+                model_dict["validation_metrics"] = cfg.get(
+                    "validation_metrics", model_dict.get("validation_metrics")
+                )
+            except (OSError, ValueError):
+                pass
+    else:
+        weights_present = Path(model_meta.model_file_path).exists()
+    return jsonify({"model": model_dict, "weights_present": weights_present})
 
 
 @admin_bp.get("/dataset")

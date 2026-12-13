@@ -10,12 +10,15 @@ export async function fetchOperatorPredictions() {
   return response.data;
 }
 
-export async function submitPredictionImage(file) {
+export async function submitPredictionImage(file, inspectionMode = 'auto') {
   const formData = new FormData();
   formData.append('image', file);
+  if (inspectionMode) {
+    formData.append('inspection_mode', inspectionMode);
+  }
   const response = await apiClient.post('/predictions', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
-    timeout: 120000,
+    timeout: 180000,
   });
   return response.data;
 }

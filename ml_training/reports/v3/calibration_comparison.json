@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-12T14:09:54.194893+00:00",
+  "temperature_T": 0.888552,
+  "splits": {
+    "valid": {
+      "n_samples": 1089,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.25137,
+        "ece": 0.05485,
+        "brier": 0.07731
+      },
+      "temperature_scaled_det": {
+        "nll": 0.23454,
+        "ece": 0.02502,
+        "brier": 0.07301
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.03205,
+        "brier": 0.07415
+      },
+      "ece_delta": -0.02983,
+      "brier_delta": -0.0043
+    },
+    "test_medbin": {
+      "n_samples": 793,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.34448,
+        "ece": 0.04231,
+        "brier": 0.11955
+      },
+      "temperature_scaled_det": {
+        "nll": 0.33166,
+        "ece": 0.02402,
+        "brier": 0.11677
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.02931,
+        "brier": 0.11647
+      },
+      "ece_delta": -0.01829,
+      "brier_delta": -0.00278
+    },
+    "test_external": {
+      "n_samples": 201,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.07799,
+        "ece": 0.07082,
+        "brier": 0.01145
+      },
+      "temperature_scaled_det": {
+        "nll": 0.04271,
+        "ece": 0.03909,
+        "brier": 0.00558
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.04346,
+        "brier": 0.00612
+      },
+      "ece_delta": -0.03173,
+      "brier_delta": -0.00587
+    },
+    "test_combined": {
+      "n_samples": 994,
+      "temperature_T": 0.888552,
+      "raw_softmax": {
+        "nll": 0.2906,
+        "ece": 0.04807,
+        "brier": 0.09769
+      },
+      "temperature_scaled_det": {
+        "nll": 0.27323,
+        "ece": 0.02519,
+        "brier": 0.09428
+      },
+      "mc_20_pass_calibrated": {
+        "ece": 0.02988,
+        "brier": 0.09416
+      },
+      "ece_delta": -0.02288,
+      "brier_delta": -0.00341
+    }
+  }
+}

@@ -1,0 +1,1231 @@
+{
+  "generated_at": "2026-12-12T13:57:17.540513+00:00",
+  "production_v3_combined_curves": {
+    "msp_uncertainty_1_minus_msp": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.006849315068493178,
+        "selective_accuracy": 0.9931506849315068
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.010362694300518172,
+        "selective_accuracy": 0.9896373056994818
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.005249343832021025,
+        "selective_accuracy": 0.994750656167979
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.004672897196261627,
+        "selective_accuracy": 0.9953271028037384
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.008421052631578996,
+        "selective_accuracy": 0.991578947368421
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.009578544061302652,
+        "selective_accuracy": 0.9904214559386973
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.00877192982456143,
+        "selective_accuracy": 0.9912280701754386
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.00972447325769854,
+        "selective_accuracy": 0.9902755267423015
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.009036144578313254,
+        "selective_accuracy": 0.9909638554216867
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.008438818565400852,
+        "selective_accuracy": 0.9915611814345991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.01055408970976257,
+        "selective_accuracy": 0.9894459102902374
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.012422360248447228,
+        "selective_accuracy": 0.9875776397515528
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.015258215962441368,
+        "selective_accuracy": 0.9847417840375586
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.023359288097886566,
+        "selective_accuracy": 0.9766407119021134
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.03276955602537002,
+        "selective_accuracy": 0.96723044397463
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "predictive_entropy": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.006849315068493178,
+        "selective_accuracy": 0.9931506849315068
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.010362694300518172,
+        "selective_accuracy": 0.9896373056994818
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.005249343832021025,
+        "selective_accuracy": 0.994750656167979
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.004672897196261627,
+        "selective_accuracy": 0.9953271028037384
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.010526315789473717,
+        "selective_accuracy": 0.9894736842105263
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.009578544061302652,
+        "selective_accuracy": 0.9904214559386973
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.00877192982456143,
+        "selective_accuracy": 0.9912280701754386
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.00972447325769854,
+        "selective_accuracy": 0.9902755267423015
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.009036144578313254,
+        "selective_accuracy": 0.9909638554216867
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.009845288326300938,
+        "selective_accuracy": 0.9901547116736991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.01055408970976257,
+        "selective_accuracy": 0.9894459102902374
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.011180124223602483,
+        "selective_accuracy": 0.9888198757763975
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.015258215962441368,
+        "selective_accuracy": 0.9847417840375586
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.023359288097886566,
+        "selective_accuracy": 0.9766407119021134
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.04016913319238902,
+        "selective_accuracy": 0.959830866807611
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "mutual_information": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.013698630136986356,
+        "selective_accuracy": 0.9863013698630136
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.010362694300518172,
+        "selective_accuracy": 0.9896373056994818
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.008982035928143728,
+        "selective_accuracy": 0.9910179640718563
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.007874015748031482,
+        "selective_accuracy": 0.9921259842519685
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.007009345794392496,
+        "selective_accuracy": 0.9929906542056075
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.0063157894736841635,
+        "selective_accuracy": 0.9936842105263158
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.005747126436781658,
+        "selective_accuracy": 0.9942528735632183
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.007017543859649145,
+        "selective_accuracy": 0.9929824561403509
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.00648298217179899,
+        "selective_accuracy": 0.993517017828201
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.0075301204819276935,
+        "selective_accuracy": 0.9924698795180723
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.008438818565400852,
+        "selective_accuracy": 0.9915611814345991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.0079155672823219,
+        "selective_accuracy": 0.9920844327176781
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.009937888198757738,
+        "selective_accuracy": 0.9900621118012423
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.012910798122065748,
+        "selective_accuracy": 0.9870892018779343
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.021134593993325956,
+        "selective_accuracy": 0.978865406006674
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.03699788583509511,
+        "selective_accuracy": 0.9630021141649049
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "mc_predictive_variance": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.013698630136986356,
+        "selective_accuracy": 0.9863013698630136
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.010362694300518172,
+        "selective_accuracy": 0.9896373056994818
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.007874015748031482,
+        "selective_accuracy": 0.9921259842519685
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.007009345794392496,
+        "selective_accuracy": 0.9929906542056075
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.0063157894736841635,
+        "selective_accuracy": 0.9936842105263158
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.005747126436781658,
+        "selective_accuracy": 0.9942528735632183
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.007017543859649145,
+        "selective_accuracy": 0.9929824561403509
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.008103727714748765,
+        "selective_accuracy": 0.9918962722852512
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.0075301204819276935,
+        "selective_accuracy": 0.9924698795180723
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.008438818565400852,
+        "selective_accuracy": 0.9915611814345991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.00923482849604218,
+        "selective_accuracy": 0.9907651715039578
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.009937888198757738,
+        "selective_accuracy": 0.9900621118012423
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.014084507042253502,
+        "selective_accuracy": 0.9859154929577465
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.023359288097886566,
+        "selective_accuracy": 0.9766407119021134
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.038054968287526414,
+        "selective_accuracy": 0.9619450317124736
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "top_class_variance": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.013698630136986356,
+        "selective_accuracy": 0.9863013698630136
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.010362694300518172,
+        "selective_accuracy": 0.9896373056994818
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.007874015748031482,
+        "selective_accuracy": 0.9921259842519685
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.007009345794392496,
+        "selective_accuracy": 0.9929906542056075
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.0063157894736841635,
+        "selective_accuracy": 0.9936842105263158
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.005747126436781658,
+        "selective_accuracy": 0.9942528735632183
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.00877192982456143,
+        "selective_accuracy": 0.9912280701754386
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.008103727714748765,
+        "selective_accuracy": 0.9918962722852512
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.0075301204819276935,
+        "selective_accuracy": 0.9924698795180723
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.008438818565400852,
+        "selective_accuracy": 0.9915611814345991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.00923482849604218,
+        "selective_accuracy": 0.9907651715039578
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.009937888198757738,
+        "selective_accuracy": 0.9900621118012423
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.015258215962441368,
+        "selective_accuracy": 0.9847417840375586
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.025583982202447175,
+        "selective_accuracy": 0.9744160177975528
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.04122621564482032,
+        "selective_accuracy": 0.9587737843551797
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "neg_fused_reliability": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.0034843205574912606,
+        "selective_accuracy": 0.9965156794425087
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.0029940119760478723,
+        "selective_accuracy": 0.9970059880239521
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.005249343832021025,
+        "selective_accuracy": 0.994750656167979
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.004672897196261627,
+        "selective_accuracy": 0.9953271028037384
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.0063157894736841635,
+        "selective_accuracy": 0.9936842105263158
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.007662835249042099,
+        "selective_accuracy": 0.9923371647509579
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.00877192982456143,
+        "selective_accuracy": 0.9912280701754386
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.008103727714748765,
+        "selective_accuracy": 0.9918962722852512
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.0075301204819276935,
+        "selective_accuracy": 0.9924698795180723
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.008438818565400852,
+        "selective_accuracy": 0.9915611814345991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.0079155672823219,
+        "selective_accuracy": 0.9920844327176781
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.009937888198757738,
+        "selective_accuracy": 0.9900621118012423
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.012910798122065748,
+        "selective_accuracy": 0.9870892018779343
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.020022246941045596,
+        "selective_accuracy": 0.9799777530589544
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.03382663847780132,
+        "selective_accuracy": 0.9661733615221987
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ]
+  },
+  "experimental_spatial_mc_combined_curves": {
+    "msp_uncertainty_1_minus_msp": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.006849315068493178,
+        "selective_accuracy": 0.9931506849315068
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.005181347150259086,
+        "selective_accuracy": 0.9948186528497409
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.007874015748031482,
+        "selective_accuracy": 0.9921259842519685
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.009345794392523366,
+        "selective_accuracy": 0.9906542056074766
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.008421052631578996,
+        "selective_accuracy": 0.991578947368421
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.007662835249042099,
+        "selective_accuracy": 0.9923371647509579
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.007017543859649145,
+        "selective_accuracy": 0.9929824561403509
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.00648298217179899,
+        "selective_accuracy": 0.993517017828201
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.010542168674698815,
+        "selective_accuracy": 0.9894578313253012
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.009845288326300938,
+        "selective_accuracy": 0.9901547116736991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.01319261213720313,
+        "selective_accuracy": 0.9868073878627969
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.016149068322981353,
+        "selective_accuracy": 0.9838509316770186
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.016431924882629123,
+        "selective_accuracy": 0.9835680751173709
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.020022246941045596,
+        "selective_accuracy": 0.9799777530589544
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.031712473572938715,
+        "selective_accuracy": 0.9682875264270613
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "predictive_entropy": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.006849315068493178,
+        "selective_accuracy": 0.9931506849315068
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.005181347150259086,
+        "selective_accuracy": 0.9948186528497409
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.007874015748031482,
+        "selective_accuracy": 0.9921259842519685
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.009345794392523366,
+        "selective_accuracy": 0.9906542056074766
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.008421052631578996,
+        "selective_accuracy": 0.991578947368421
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.007662835249042099,
+        "selective_accuracy": 0.9923371647509579
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.007017543859649145,
+        "selective_accuracy": 0.9929824561403509
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.00972447325769854,
+        "selective_accuracy": 0.9902755267423015
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.009036144578313254,
+        "selective_accuracy": 0.9909638554216867
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.012658227848101222,
+        "selective_accuracy": 0.9873417721518988
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.014511873350923521,
+        "selective_accuracy": 0.9854881266490765
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.016149068322981353,
+        "selective_accuracy": 0.9838509316770186
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.0199530516431925,
+        "selective_accuracy": 0.9800469483568075
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.024471635150166815,
+        "selective_accuracy": 0.9755283648498332
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.03382663847780132,
+        "selective_accuracy": 0.9661733615221987
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "mutual_information": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.006849315068493178,
+        "selective_accuracy": 0.9931506849315068
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.005181347150259086,
+        "selective_accuracy": 0.9948186528497409
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.005249343832021025,
+        "selective_accuracy": 0.994750656167979
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.004672897196261627,
+        "selective_accuracy": 0.9953271028037384
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.0063157894736841635,
+        "selective_accuracy": 0.9936842105263158
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.005747126436781658,
+        "selective_accuracy": 0.9942528735632183
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.007017543859649145,
+        "selective_accuracy": 0.9929824561403509
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.008103727714748765,
+        "selective_accuracy": 0.9918962722852512
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.0075301204819276935,
+        "selective_accuracy": 0.9924698795180723
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.008438818565400852,
+        "selective_accuracy": 0.9915611814345991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.01055408970976257,
+        "selective_accuracy": 0.9894459102902374
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.016149068322981353,
+        "selective_accuracy": 0.9838509316770186
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.016431924882629123,
+        "selective_accuracy": 0.9835680751173709
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.023359288097886566,
+        "selective_accuracy": 0.9766407119021134
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.031712473572938715,
+        "selective_accuracy": 0.9682875264270613
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "mc_predictive_variance": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.006849315068493178,
+        "selective_accuracy": 0.9931506849315068
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.005181347150259086,
+        "selective_accuracy": 0.9948186528497409
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.005249343832021025,
+        "selective_accuracy": 0.994750656167979
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.007009345794392496,
+        "selective_accuracy": 0.9929906542056075
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.0063157894736841635,
+        "selective_accuracy": 0.9936842105263158
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.007662835249042099,
+        "selective_accuracy": 0.9923371647509579
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.007017543859649145,
+        "selective_accuracy": 0.9929824561403509
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.008103727714748765,
+        "selective_accuracy": 0.9918962722852512
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.009036144578313254,
+        "selective_accuracy": 0.9909638554216867
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.008438818565400852,
+        "selective_accuracy": 0.9915611814345991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.01319261213720313,
+        "selective_accuracy": 0.9868073878627969
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.013664596273291973,
+        "selective_accuracy": 0.986335403726708
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.015258215962441368,
+        "selective_accuracy": 0.9847417840375586
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.023359288097886566,
+        "selective_accuracy": 0.9766407119021134
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.04122621564482032,
+        "selective_accuracy": 0.9587737843551797
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "top_class_variance": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.010101010101010055,
+        "selective_accuracy": 0.98989898989899
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.006849315068493178,
+        "selective_accuracy": 0.9931506849315068
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.005181347150259086,
+        "selective_accuracy": 0.9948186528497409
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.008333333333333304,
+        "selective_accuracy": 0.9916666666666667
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.005249343832021025,
+        "selective_accuracy": 0.994750656167979
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.007009345794392496,
+        "selective_accuracy": 0.9929906542056075
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.008421052631578996,
+        "selective_accuracy": 0.991578947368421
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.007662835249042099,
+        "selective_accuracy": 0.9923371647509579
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.007017543859649145,
+        "selective_accuracy": 0.9929824561403509
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.008103727714748765,
+        "selective_accuracy": 0.9918962722852512
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.009036144578313254,
+        "selective_accuracy": 0.9909638554216867
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.009845288326300938,
+        "selective_accuracy": 0.9901547116736991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.01319261213720313,
+        "selective_accuracy": 0.9868073878627969
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.016149068322981353,
+        "selective_accuracy": 0.9838509316770186
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.023474178403755874,
+        "selective_accuracy": 0.9765258215962441
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.033370411568409364,
+        "selective_accuracy": 0.9666295884315906
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.04439746300211411,
+        "selective_accuracy": 0.9556025369978859
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ],
+    "neg_fused_reliability": [
+      {
+        "coverage": 0.09959758551307847,
+        "selective_risk": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.14688128772635814,
+        "selective_risk": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.19416498993963782,
+        "selective_risk": 0.005181347150259086,
+        "selective_accuracy": 0.9948186528497409
+      },
+      {
+        "coverage": 0.2414486921529175,
+        "selective_risk": 0.004166666666666652,
+        "selective_accuracy": 0.9958333333333333
+      },
+      {
+        "coverage": 0.2887323943661972,
+        "selective_risk": 0.006968641114982632,
+        "selective_accuracy": 0.9930313588850174
+      },
+      {
+        "coverage": 0.33601609657947684,
+        "selective_risk": 0.005988023952095856,
+        "selective_accuracy": 0.9940119760479041
+      },
+      {
+        "coverage": 0.38329979879275655,
+        "selective_risk": 0.007874015748031482,
+        "selective_accuracy": 0.9921259842519685
+      },
+      {
+        "coverage": 0.4305835010060362,
+        "selective_risk": 0.007009345794392496,
+        "selective_accuracy": 0.9929906542056075
+      },
+      {
+        "coverage": 0.4778672032193159,
+        "selective_risk": 0.0063157894736841635,
+        "selective_accuracy": 0.9936842105263158
+      },
+      {
+        "coverage": 0.5251509054325956,
+        "selective_risk": 0.005747126436781658,
+        "selective_accuracy": 0.9942528735632183
+      },
+      {
+        "coverage": 0.5734406438631791,
+        "selective_risk": 0.007017543859649145,
+        "selective_accuracy": 0.9929824561403509
+      },
+      {
+        "coverage": 0.6207243460764588,
+        "selective_risk": 0.00648298217179899,
+        "selective_accuracy": 0.993517017828201
+      },
+      {
+        "coverage": 0.6680080482897385,
+        "selective_risk": 0.0075301204819276935,
+        "selective_accuracy": 0.9924698795180723
+      },
+      {
+        "coverage": 0.7152917505030181,
+        "selective_risk": 0.008438818565400852,
+        "selective_accuracy": 0.9915611814345991
+      },
+      {
+        "coverage": 0.7625754527162978,
+        "selective_risk": 0.01187335092348285,
+        "selective_accuracy": 0.9881266490765171
+      },
+      {
+        "coverage": 0.8098591549295775,
+        "selective_risk": 0.013664596273291973,
+        "selective_accuracy": 0.986335403726708
+      },
+      {
+        "coverage": 0.8571428571428571,
+        "selective_risk": 0.015258215962441368,
+        "selective_accuracy": 0.9847417840375586
+      },
+      {
+        "coverage": 0.9044265593561368,
+        "selective_risk": 0.021134593993325956,
+        "selective_accuracy": 0.978865406006674
+      },
+      {
+        "coverage": 0.9517102615694165,
+        "selective_risk": 0.031712473572938715,
+        "selective_accuracy": 0.9682875264270613
+      },
+      {
+        "coverage": 1.0,
+        "selective_risk": 0.06237424547283699,
+        "selective_accuracy": 0.937625754527163
+      }
+    ]
+  }
+}

@@ -42,7 +42,10 @@ class BaseConfig:
 
     CORS_ORIGINS = [
         origin.strip()
-        for origin in os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",")
+        for origin in os.environ.get(
+            "CORS_ORIGINS",
+            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5175,http://127.0.0.1:5175",
+        ).split(",")
         if origin.strip()
     ]
 
@@ -55,10 +58,6 @@ class BaseConfig:
     MEDBIN_DATASET_PATH = _resolve_path(
         "MEDBIN_DATASET_PATH", "../ml_training/dataset"
     )
-    CALIBRATED_THRESHOLDS_PATH = _resolve_path(
-        "CALIBRATED_THRESHOLDS_PATH", "models/v2/calibrated_thresholds_v2.json"
-    )
-
     # Reversible feature flags (when False, preserves original baseline behaviour verbatim)
     USE_ROBUST_FOREGROUND_PREPROCESSING = _env_bool(
         "USE_ROBUST_FOREGROUND_PREPROCESSING", False
@@ -71,6 +70,23 @@ class BaseConfig:
     )
     USE_GPU_KNN_AND_BATCHED_MC = _env_bool(
         "USE_GPU_KNN_AND_BATCHED_MC", True
+    )
+    USE_INDIAN_BMW_RULES = _env_bool("USE_INDIAN_BMW_RULES", False)
+    USE_CONTEXT_DEPENDENT_BMW_REVIEW = _env_bool(
+        "USE_CONTEXT_DEPENDENT_BMW_REVIEW", False
+    )
+    USE_LOW_QUALITY_DECISION = _env_bool("USE_LOW_QUALITY_DECISION", False)
+    USE_LOCALIZER_DETECTOR = _env_bool("USE_LOCALIZER_DETECTOR", False)
+    USE_V3_EXPANDED_MODEL = _env_bool("USE_V3_EXPANDED_MODEL", False)
+    USE_V2_SECONDARY_VERIFIER = _env_bool("USE_V2_SECONDARY_VERIFIER", False)
+    USE_MULTI_OBJECT_DETECTION = _env_bool("USE_MULTI_OBJECT_DETECTION", False)
+    HAZARD_REJECTION_COST = float(os.environ.get("HAZARD_REJECTION_COST", 2.0))
+    HAZARD_COST_MATRIX_JSON = os.environ.get("HAZARD_COST_MATRIX_JSON", "")
+    CALIBRATED_THRESHOLDS_PATH = _resolve_path(
+        "CALIBRATED_THRESHOLDS_PATH",
+        "models/v3/calibrated_thresholds_v3.json"
+        if USE_V3_EXPANDED_MODEL
+        else "models/v2/calibrated_thresholds_v2.json",
     )
 
 
@@ -87,6 +103,13 @@ class TestingConfig(BaseConfig):
     USE_ROBUST_FOREGROUND_PREPROCESSING = False
     USE_FOREGROUND_AWARE_QUALITY = False
     USE_CALIBRATED_THRESHOLDS = False
+    USE_INDIAN_BMW_RULES = False
+    USE_CONTEXT_DEPENDENT_BMW_REVIEW = False
+    USE_LOW_QUALITY_DECISION = False
+    USE_LOCALIZER_DETECTOR = False
+    USE_V3_EXPANDED_MODEL = False
+    USE_V2_SECONDARY_VERIFIER = False
+    USE_MULTI_OBJECT_DETECTION = False
 
 
 class ProductionConfig(BaseConfig):

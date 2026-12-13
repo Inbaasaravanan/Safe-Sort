@@ -23,6 +23,7 @@ export function OperatorUploadPage() {
 
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [inspectionMode, setInspectionMode] = useState('auto');
   const [fileError, setFileError] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -101,7 +102,7 @@ export function OperatorUploadPage() {
 
     setSubmitting(true);
     try {
-      const result = await submitPredictionImage(selectedFile);
+      const result = await submitPredictionImage(selectedFile, inspectionMode);
       const predictionId = result?.prediction?.id || result?.id;
       if (predictionId) {
         navigate(`/operator/predictions/${predictionId}`);
@@ -185,6 +186,59 @@ export function OperatorUploadPage() {
                 disabled={submitting}
               />
 
+              <div
+                style={{
+                  display: 'grid',
+                  gap: '6px',
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px solid var(--color-border)',
+                  backgroundColor: 'var(--color-bg-subtle, #F8FAFC)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--color-text-primary)' }}>
+                    Detection Mode
+                  </span>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
+                    {inspectionMode === 'auto'
+                      ? 'Auto-detects single specimens or multiple waste items'
+                      : inspectionMode === 'multi'
+                        ? 'Detects & classifies each waste object independently'
+                        : 'Preserves whole-image single specimen workflow'}
+                  </span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px' }}>
+                  {[
+                    { value: 'auto', label: 'Auto Detect' },
+                    { value: 'multi', label: 'Multi-Object' },
+                    { value: 'single', label: 'Single Object' },
+                  ].map((opt) => {
+                    const active = inspectionMode === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        disabled={submitting}
+                        onClick={() => setInspectionMode(opt.value)}
+                        style={{
+                          padding: '7px 10px',
+                          fontSize: '0.8125rem',
+                          fontWeight: active ? 700 : 500,
+                          borderRadius: 'var(--radius-sm)',
+                          border: active ? '1.5px solid #0F766E' : '1px solid var(--color-border)',
+                          backgroundColor: active ? '#F0FDFA' : '#FFFFFF',
+                          color: active ? '#0F766E' : 'var(--color-text-secondary)',
+                          cursor: submitting ? 'not-allowed' : 'pointer',
+                        }}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <Button
                 type="submit"
                 variant="primary"
@@ -244,7 +298,7 @@ export function OperatorUploadPage() {
 
             <ol style={{ display: 'grid', gap: '10px', fontSize: '0.84375rem', color: 'var(--color-text-secondary)' }}>
               <li><strong>1. Image Suitability Check:</strong> Validates integrity, resolution (&ge;16px / &ge;32px), blur Laplacian variance, and clipping before preprocessing (224&times;224 RGB).</li>
-              <li><strong>2. EfficientNet-B0 &amp; Grad-CAM:</strong> Computes logits across {modelInfo?.verified_classes || 37} MedBin classes and generates Grad-CAM saliency maps from <code className="mono">features[-1]</code>.</li>
+              <li><strong>2. EfficientNet-B0 &amp; Grad-CAM:</strong> Computes logits across {modelInfo?.verified_classes || 41} MedBin classes and generates Grad-CAM saliency maps from <code className="mono">features[-1]</code>.</li>
               <li><strong>3. Open-Set Screening:</strong> Evaluates 1280-d cosine k-NN similarity against the verified training bank alongside Energy-based OOD score <code className="mono">s_E</code>.</li>
               <li><strong>4. MC Dropout Uncertainty:</strong> Runs 20 stochastic dropout passes (BatchNorm eval-locked) for predictive entropy and mutual information.</li>
               <li><strong>5. Intelligent Rejection Engine:</strong> Outputs <code className="mono">ACCEPT</code>, <code className="mono">MANUAL REVIEW</code>, or <code className="mono">REJECT-UNKNOWN</code> with full rationale saved to MySQL.</li>

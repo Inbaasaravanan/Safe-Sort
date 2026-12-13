@@ -1,0 +1,378 @@
+{
+  "generated_at": "2026-12-12T14:08:11.682461+00:00",
+  "model": "efficientnet_b0_safesort_v3_expanded",
+  "ood_dataset_provenance": {
+    "source_dataset": "COCO 2017 Validation (http://cocodataset.org)",
+    "categories": [
+      "book",
+      "bottle",
+      "bowl",
+      "cell_phone",
+      "cup",
+      "fork",
+      "keyboard",
+      "knife",
+      "laptop",
+      "mouse",
+      "remote",
+      "scissors",
+      "spoon",
+      "toothbrush"
+    ],
+    "valid_ood_count": 173,
+    "test_ood_crops_count": 253,
+    "test_ood_scenes_count": 253,
+    "manifest_path": "ml_training/external_datasets/real_non_biomedical_ood/provenance_manifest.json"
+  },
+  "known_test_samples": 994,
+  "decision_engine_known_vs_real_ood_crops": {
+    "known_decisions": {
+      "ACCEPT": 901,
+      "HUMAN REVIEW": 81,
+      "REJECT-UNKNOWN": 12
+    },
+    "known_acceptance_coverage": 0.9064,
+    "known_false_rejection_rate": 0.0936,
+    "known_selective_accuracy": 0.9789,
+    "ood_crops_decisions": {
+      "REJECT-UNKNOWN": 217,
+      "ACCEPT": 13,
+      "HUMAN REVIEW": 23
+    },
+    "ood_crops_false_acceptance_rate": 0.0514,
+    "ood_crops_non_accept_rejection_rate": 0.9486,
+    "ood_crops_direct_reject_unknown_rate": 0.8577
+  },
+  "decision_engine_full_ood_scenes": {
+    "ood_scenes_decisions": {
+      "REJECT-UNKNOWN": 230,
+      "ACCEPT": 11,
+      "HUMAN REVIEW": 12
+    },
+    "ood_scenes_false_acceptance_rate": 0.0435,
+    "ood_scenes_non_accept_rejection_rate": 0.9565,
+    "ood_scenes_direct_reject_unknown_rate": 0.9091
+  },
+  "ood_confusion_matrix_crops_2x2": {
+    "rows": [
+      "Known_Biomedical_994",
+      "Real_NonBiomedical_Crops"
+    ],
+    "cols": [
+      "Accepted",
+      "Rejected_or_HumanReview"
+    ],
+    "matrix": [
+      [
+        901,
+        93
+      ],
+      [
+        13,
+        240
+      ]
+    ]
+  },
+  "per_non_biomedical_category": {
+    "book": {
+      "support": 20,
+      "decisions": {
+        "REJECT-UNKNOWN": 18,
+        "ACCEPT": 1,
+        "HUMAN REVIEW": 1
+      },
+      "false_acceptance_rate": 0.05,
+      "reject_unknown_rate": 0.9,
+      "non_accept_interception_rate": 0.95
+    },
+    "bottle": {
+      "support": 23,
+      "decisions": {
+        "REJECT-UNKNOWN": 20,
+        "HUMAN REVIEW": 3
+      },
+      "false_acceptance_rate": 0.0,
+      "reject_unknown_rate": 0.8696,
+      "non_accept_interception_rate": 1.0
+    },
+    "bowl": {
+      "support": 24,
+      "decisions": {
+        "REJECT-UNKNOWN": 22,
+        "HUMAN REVIEW": 1,
+        "ACCEPT": 1
+      },
+      "false_acceptance_rate": 0.0417,
+      "reject_unknown_rate": 0.9167,
+      "non_accept_interception_rate": 0.9583
+    },
+    "cell_phone": {
+      "support": 22,
+      "decisions": {
+        "REJECT-UNKNOWN": 19,
+        "HUMAN REVIEW": 2,
+        "ACCEPT": 1
+      },
+      "false_acceptance_rate": 0.0455,
+      "reject_unknown_rate": 0.8636,
+      "non_accept_interception_rate": 0.9545
+    },
+    "cup": {
+      "support": 20,
+      "decisions": {
+        "REJECT-UNKNOWN": 14,
+        "ACCEPT": 3,
+        "HUMAN REVIEW": 3
+      },
+      "false_acceptance_rate": 0.15,
+      "reject_unknown_rate": 0.7,
+      "non_accept_interception_rate": 0.85
+    },
+    "fork": {
+      "support": 17,
+      "decisions": {
+        "REJECT-UNKNOWN": 13,
+        "ACCEPT": 3,
+        "HUMAN REVIEW": 1
+      },
+      "false_acceptance_rate": 0.1765,
+      "reject_unknown_rate": 0.7647,
+      "non_accept_interception_rate": 0.8235
+    },
+    "keyboard": {
+      "support": 21,
+      "decisions": {
+        "REJECT-UNKNOWN": 20,
+        "HUMAN REVIEW": 1
+      },
+      "false_acceptance_rate": 0.0,
+      "reject_unknown_rate": 0.9524,
+      "non_accept_interception_rate": 1.0
+    },
+    "knife": {
+      "support": 22,
+      "decisions": {
+        "REJECT-UNKNOWN": 17,
+        "HUMAN REVIEW": 3,
+        "ACCEPT": 2
+      },
+      "false_acceptance_rate": 0.0909,
+      "reject_unknown_rate": 0.7727,
+      "non_accept_interception_rate": 0.9091
+    },
+    "laptop": {
+      "support": 19,
+      "decisions": {
+        "REJECT-UNKNOWN": 18,
+        "ACCEPT": 1
+      },
+      "false_acceptance_rate": 0.0526,
+      "reject_unknown_rate": 0.9474,
+      "non_accept_interception_rate": 0.9474
+    },
+    "mouse": {
+      "support": 11,
+      "decisions": {
+        "REJECT-UNKNOWN": 9,
+        "ACCEPT": 1,
+        "HUMAN REVIEW": 1
+      },
+      "false_acceptance_rate": 0.0909,
+      "reject_unknown_rate": 0.8182,
+      "non_accept_interception_rate": 0.9091
+    },
+    "remote": {
+      "support": 16,
+      "decisions": {
+        "REJECT-UNKNOWN": 15,
+        "HUMAN REVIEW": 1
+      },
+      "false_acceptance_rate": 0.0,
+      "reject_unknown_rate": 0.9375,
+      "non_accept_interception_rate": 1.0
+    },
+    "scissors": {
+      "support": 8,
+      "decisions": {
+        "REJECT-UNKNOWN": 7,
+        "HUMAN REVIEW": 1
+      },
+      "false_acceptance_rate": 0.0,
+      "reject_unknown_rate": 0.875,
+      "non_accept_interception_rate": 1.0
+    },
+    "spoon": {
+      "support": 23,
+      "decisions": {
+        "REJECT-UNKNOWN": 18,
+        "HUMAN REVIEW": 5
+      },
+      "false_acceptance_rate": 0.0,
+      "reject_unknown_rate": 0.7826,
+      "non_accept_interception_rate": 1.0
+    },
+    "toothbrush": {
+      "support": 7,
+      "decisions": {
+        "REJECT-UNKNOWN": 7
+      },
+      "false_acceptance_rate": 0.0,
+      "reject_unknown_rate": 1.0,
+      "non_accept_interception_rate": 1.0
+    }
+  },
+  "risk_coverage_msp": [
+    {
+      "coverage": 0.09959758551307847,
+      "selective_risk": 0.010101010101010055,
+      "selective_accuracy": 0.98989898989899
+    },
+    {
+      "coverage": 0.16297786720321933,
+      "selective_risk": 0.006172839506172867,
+      "selective_accuracy": 0.9938271604938271
+    },
+    {
+      "coverage": 0.22736418511066397,
+      "selective_risk": 0.008849557522123908,
+      "selective_accuracy": 0.9911504424778761
+    },
+    {
+      "coverage": 0.2917505030181087,
+      "selective_risk": 0.006896551724137945,
+      "selective_accuracy": 0.993103448275862
+    },
+    {
+      "coverage": 0.3561368209255533,
+      "selective_risk": 0.005649717514124242,
+      "selective_accuracy": 0.9943502824858758
+    },
+    {
+      "coverage": 0.42052313883299797,
+      "selective_risk": 0.004784688995215336,
+      "selective_accuracy": 0.9952153110047847
+    },
+    {
+      "coverage": 0.48490945674044267,
+      "selective_risk": 0.008298755186721962,
+      "selective_accuracy": 0.991701244813278
+    },
+    {
+      "coverage": 0.5492957746478874,
+      "selective_risk": 0.009157509157509125,
+      "selective_accuracy": 0.9908424908424909
+    },
+    {
+      "coverage": 0.613682092555332,
+      "selective_risk": 0.008196721311475419,
+      "selective_accuracy": 0.9918032786885246
+    },
+    {
+      "coverage": 0.6780684104627767,
+      "selective_risk": 0.007418397626112738,
+      "selective_accuracy": 0.9925816023738873
+    },
+    {
+      "coverage": 0.7424547283702213,
+      "selective_risk": 0.010840108401083959,
+      "selective_accuracy": 0.989159891598916
+    },
+    {
+      "coverage": 0.806841046277666,
+      "selective_risk": 0.012468827930174564,
+      "selective_accuracy": 0.9875311720698254
+    },
+    {
+      "coverage": 0.8712273641851107,
+      "selective_risk": 0.01501154734411081,
+      "selective_accuracy": 0.9849884526558892
+    },
+    {
+      "coverage": 0.9356136820925554,
+      "selective_risk": 0.026881720430107503,
+      "selective_accuracy": 0.9731182795698925
+    },
+    {
+      "coverage": 1.0,
+      "selective_risk": 0.059356136820925554,
+      "selective_accuracy": 0.9406438631790744
+    }
+  ],
+  "risk_coverage_reliability": [
+    {
+      "coverage": 0.09959758551307847,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "coverage": 0.16297786720321933,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "coverage": 0.22736418511066397,
+      "selective_risk": 0.0,
+      "selective_accuracy": 1.0
+    },
+    {
+      "coverage": 0.2917505030181087,
+      "selective_risk": 0.0034482758620689724,
+      "selective_accuracy": 0.996551724137931
+    },
+    {
+      "coverage": 0.3561368209255533,
+      "selective_risk": 0.0028248587570621764,
+      "selective_accuracy": 0.9971751412429378
+    },
+    {
+      "coverage": 0.42052313883299797,
+      "selective_risk": 0.004784688995215336,
+      "selective_accuracy": 0.9952153110047847
+    },
+    {
+      "coverage": 0.48490945674044267,
+      "selective_risk": 0.006224066390041472,
+      "selective_accuracy": 0.9937759336099585
+    },
+    {
+      "coverage": 0.5492957746478874,
+      "selective_risk": 0.0073260073260073,
+      "selective_accuracy": 0.9926739926739927
+    },
+    {
+      "coverage": 0.613682092555332,
+      "selective_risk": 0.006557377049180357,
+      "selective_accuracy": 0.9934426229508196
+    },
+    {
+      "coverage": 0.6780684104627767,
+      "selective_risk": 0.005934718100890191,
+      "selective_accuracy": 0.9940652818991098
+    },
+    {
+      "coverage": 0.7424547283702213,
+      "selective_risk": 0.010840108401083959,
+      "selective_accuracy": 0.989159891598916
+    },
+    {
+      "coverage": 0.806841046277666,
+      "selective_risk": 0.009975062344139696,
+      "selective_accuracy": 0.9900249376558603
+    },
+    {
+      "coverage": 0.8712273641851107,
+      "selective_risk": 0.01501154734411081,
+      "selective_accuracy": 0.9849884526558892
+    },
+    {
+      "coverage": 0.9356136820925554,
+      "selective_risk": 0.027956989247311825,
+      "selective_accuracy": 0.9720430107526882
+    },
+    {
+      "coverage": 1.0,
+      "selective_risk": 0.059356136820925554,
+      "selective_accuracy": 0.9406438631790744
+    }
+  ]
+}

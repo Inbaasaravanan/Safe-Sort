@@ -60,6 +60,10 @@ def mc_dropout_predict(
     per_pass_entropy = _entropy(stacked)  # [N, B]
     expected_entropy = torch.mean(per_pass_entropy, dim=0)  # E[H[p_n]]
     mutual_info = (predictive_entropy - expected_entropy).clamp(min=0.0)
+    per_class_var = torch.var(stacked, dim=0, unbiased=False)  # [B, C]
+    predictive_variance = torch.sum(per_class_var, dim=-1)  # tr(Cov) in [0, 1]
+    top_idx = torch.argmax(mean_probs, dim=-1, keepdim=True)
+    top_class_variance = torch.gather(per_class_var, 1, top_idx).squeeze(-1)
 
     model.eval()
     return {
@@ -67,4 +71,6 @@ def mc_dropout_predict(
         "predictive_entropy": predictive_entropy.cpu().numpy(),
         "expected_entropy": expected_entropy.cpu().numpy(),
         "mutual_information": mutual_info.cpu().numpy(),
+        "predictive_variance": predictive_variance.cpu().numpy(),
+        "top_class_variance": top_class_variance.cpu().numpy(),
     }

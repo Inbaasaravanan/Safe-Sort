@@ -1,0 +1,13 @@
+{
+  "source": "validation_quantile_calibration_v3",
+  "accept_confidence_min": 0.65,
+  "min_top2_margin": 0.12,
+  "max_acceptable_mi": 0.067465,
+  "max_acceptable_mi_source": "v3_valid_p97_5_quantile (replaces inert 0.25 which had 0% valid error catch)",
+  "tau_knn": 0.5312973856925964,
+  "tau_knn_hard": 0.47129738569259644,
+  "tau_ood_familiarity": -2.554577033530717,
+  "tau_ood_familiarity_hard": -3.004577033530717,
+  "tau_reliability_v2": -2.7292199148357983,
+  "s_e_threshold": 2.830578327178955
+}

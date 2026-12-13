@@ -22,6 +22,8 @@ export const DECISION_TYPES = {
   REJECT_UNCERTAIN: 'REJECT-UNCERTAIN',
   HUMAN_REVIEW: 'HUMAN REVIEW',
   MANUAL_REVIEW: 'MANUAL REVIEW',
+  LOW_QUALITY: 'LOW QUALITY',
+  NO_OBJECTS: 'NO OBJECTS DETECTED',
 };
 
 export const DECISION_META = {
@@ -54,6 +56,18 @@ export const DECISION_META = {
     variant: 'warning',
     description:
       'Ambiguity, signal disagreement, close top-2 margin, or hazard cost requires manual verification.',
+  },
+  [DECISION_TYPES.LOW_QUALITY]: {
+    label: 'LOW QUALITY',
+    variant: 'neutral',
+    description:
+      'Blur, insufficient lighting, clipping, or tiny object crop prevents safe automated sorting. Recapture image.',
+  },
+  [DECISION_TYPES.NO_OBJECTS]: {
+    label: 'NO OBJECTS DETECTED',
+    variant: 'neutral',
+    description:
+      'Spatial detector found no biomedical waste objects in the uploaded frame.',
   },
 };
 
@@ -130,7 +144,7 @@ export const HOW_IT_WORKS_STEPS = [
     step: '03',
     title: 'EfficientNet-B0 classification',
     description:
-      'The fine-tuned EfficientNet-B0 backbone extracts 1280-d embeddings and computes logits across 37 verified MedBin categories.',
+      'The fine-tuned EfficientNet-B0 backbone extracts 1280-d embeddings and computes logits across verified biomedical waste categories.',
     icon: 'Cpu',
   },
   {
@@ -160,7 +174,7 @@ export const CORE_FEATURES = [
   {
     title: 'Deep Learning Classification',
     description:
-      'EfficientNet-B0 backbone trained on 37 verified MedBin biomedical waste categories across 5 WHO streams.',
+      'EfficientNet-B0 backbone trained on verified MedBin and trusted biomedical waste categories across Indian BMW & WHO streams.',
     icon: 'Layers',
   },
   {

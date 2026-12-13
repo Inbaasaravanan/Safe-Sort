@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 from pathlib import Path
 
 from flask import current_app
@@ -8,8 +9,22 @@ from app.extensions import db
 from app.models import DatasetMetadata, ModelMetadata
 
 
-def resolve_checkpoint_and_config(model_dir: Path) -> tuple[Path, Path]:
-    """Select active model checkpoint (preferring calibrated v2 while preserving v1)."""
+def resolve_dataset_config_path(dataset_path: Path, prefer_v3: bool = False) -> Path:
+    """Select active dataset config (dataset_config_v3.json when V3 enabled, else dataset_config.json)."""
+    if prefer_v3:
+        v3_cfg = dataset_path.parent / "dataset_config_v3.json"
+        if v3_cfg.is_file():
+            return v3_cfg
+    return dataset_path.parent / "dataset_config.json"
+
+
+def resolve_checkpoint_and_config(model_dir: Path, prefer_v3: bool = False) -> tuple[Path, Path]:
+    """Select active model checkpoint (v3 when enabled & present, else v2, then v1)."""
+    if prefer_v3:
+        v3_ckpt = model_dir / "v3" / "efficientnet_b0_safesort_v3_expanded.pth"
+        if v3_ckpt.is_file():
+            v3_cfg = v3_ckpt.parent / "model_config_v3.json"
+            return v3_ckpt, v3_cfg if v3_cfg.is_file() else (model_dir / "model_config.json")
     v2_ckpt = model_dir / "v2" / "efficientnet_b0_medbin_v2_calibrated.pth"
     cal_ckpt = model_dir / "efficientnet_b0_medbin_calibrated.pth"
     base_ckpt = model_dir / "efficientnet_b0_medbin.pth"
@@ -63,8 +78,9 @@ def ensure_default_metadata() -> None:
 
     dataset_path = str(current_app.config["MEDBIN_DATASET_PATH"])
     model_dir = Path(current_app.config["MODEL_DIR"])
-    checkpoint_path, _ = resolve_checkpoint_and_config(model_dir)
-    config_json_path = Path(dataset_path).parent / "dataset_config.json"
+    prefer_v3 = bool(current_app.config.get("USE_V3_EXPANDED_MODEL", False))
+    checkpoint_path, model_config_path = resolve_checkpoint_and_config(model_dir, prefer_v3=prefer_v3)
+    config_json_path = resolve_dataset_config_path(Path(dataset_path), prefer_v3=prefer_v3)
 
     ds = DatasetMetadata.query.first()
     dataset_exists = Path(dataset_path).exists() and (
@@ -94,7 +110,9 @@ def ensure_default_metadata() -> None:
     if ds and config_json_path.exists():
         try:
             cfg = json.loads(config_json_path.read_text(encoding="utf-8"))
-            if Path(cfg.get("dataset_root_path", "")).resolve() == Path(dataset_path).resolve():
+            cfg_root = cfg.get("dataset_root_path") or cfg.get("primary_dataset_root") or ""
+            if cfg_root and Path(cfg_root).resolve() == Path(dataset_path).resolve():
+                ds.dataset_name = cfg.get("dataset_name", ds.dataset_name)
                 ds.dataset_version = cfg.get("dataset_version", ds.dataset_version)
                 ds.number_of_verified_classes = int(
                     cfg.get("number_of_verified_classes", 0)
@@ -102,15 +120,25 @@ def ensure_default_metadata() -> None:
                 ds.dataset_status = (
                     "verified" if cfg.get("mapping_verified") else "pending_inspection"
                 )
-                ds.notes = (
-                    f"Verified {ds.number_of_verified_classes} active MedBin classes across "
-                    f"{cfg.get('number_of_images', 0)} source images and "
-                    f"{cfg.get('number_of_annotations', 0)} COCO segmentation annotations."
-                )
+                split_totals = cfg.get("split_totals")
+                if isinstance(split_totals, dict):
+                    ds.notes = (
+                        f"Verified {ds.number_of_verified_classes} active SAFE-SORT V3 classes across "
+                        f"{split_totals.get('train', 0)} train, {split_totals.get('valid', 0)} valid, "
+                        f"{split_totals.get('test_medbin', 0)} MedBin test, and "
+                        f"{split_totals.get('test_external', 0)} external OAK-D test images."
+                    )
+                else:
+                    ds.notes = (
+                        f"Verified {ds.number_of_verified_classes} active MedBin classes across "
+                        f"{cfg.get('number_of_images', 0)} source images and "
+                        f"{cfg.get('number_of_annotations', 0)} COCO segmentation annotations."
+                    )
         except (OSError, ValueError):
             pass
 
-    if ModelMetadata.query.first() is None:
+    model_meta = ModelMetadata.query.first()
+    if model_meta is None:
         checkpoint_exists = checkpoint_path.exists()
         model_meta = ModelMetadata(
             model_name="SAFE-SORT EfficientNet-B0",
@@ -122,5 +150,36 @@ def ensure_default_metadata() -> None:
             model_status="weights_present_unverified" if checkpoint_exists else "not_ready",
         )
         db.session.add(model_meta)
+
+    if (
+        prefer_v3
+        and "v3" in checkpoint_path.parts
+        and checkpoint_path.is_file()
+        and model_config_path.is_file()
+    ):
+        try:
+            mcfg = json.loads(model_config_path.read_text(encoding="utf-8"))
+            cal_cfg = mcfg.get("calibration") or {}
+            ood_cfg = mcfg.get("ood_params") or {}
+            model_meta.architecture = mcfg.get("architecture", "EfficientNet-B0")
+            model_meta.model_version = mcfg.get("model_version", "efficientnet_b0_safesort_v3_expanded")
+            model_meta.model_file_path = str(checkpoint_path)
+            model_meta.calibration_temperature = cal_cfg.get("temperature")
+            model_meta.ood_threshold = ood_cfg.get(
+                "tau_ood_familiarity", ood_cfg.get("tau_open")
+            )
+            model_meta.set_metrics_dict(mcfg.get("validation_metrics"))
+            model_meta.model_status = (
+                "calibrated_ready"
+                if cal_cfg.get("temperature") is not None and ood_cfg
+                else "baseline_loaded"
+            )
+            if mcfg.get("trained_at"):
+                try:
+                    model_meta.training_date = datetime.fromisoformat(mcfg["trained_at"])
+                except ValueError:
+                    pass
+        except (OSError, ValueError):
+            pass
 
     db.session.commit()

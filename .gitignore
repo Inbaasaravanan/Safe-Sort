@@ -40,6 +40,8 @@ ml_training/dataset/*
 ml_training/processed_dataset/
 ml_training/processed_dataset_v2/
 ml_training/processed_dataset_p1/
+ml_training/processed_dataset_v3/
+ml_training/external_datasets/
 backups/
 data/*
 !data/.gitkeep

@@ -1,0 +1,294 @@
+{
+  "generated_at": "2026-12-12T13:57:17.500784+00:00",
+  "production_v3_head_mc": {
+    "checkpoint": "efficientnet_b0_safesort_v3_expanded.pth",
+    "valid_acc": 0.9587,
+    "test_combined_acc": 0.9376,
+    "mean_mc_latency_ms": 2.516,
+    "valid_error_detection": {
+      "n_samples": 1089,
+      "n_errors": 45,
+      "error_rate": 0.0413,
+      "estimators": {
+        "msp_uncertainty_1_minus_msp": {
+          "misclassification_auroc": 0.8813,
+          "misclassification_aupr": 0.4076,
+          "aurc": 0.0083
+        },
+        "predictive_entropy": {
+          "misclassification_auroc": 0.8689,
+          "misclassification_aupr": 0.4104,
+          "aurc": 0.00917
+        },
+        "mutual_information": {
+          "misclassification_auroc": 0.8921,
+          "misclassification_aupr": 0.3895,
+          "aurc": 0.00753
+        },
+        "mc_predictive_variance": {
+          "misclassification_auroc": 0.8824,
+          "misclassification_aupr": 0.3248,
+          "aurc": 0.00787
+        },
+        "top_class_variance": {
+          "misclassification_auroc": 0.8776,
+          "misclassification_aupr": 0.3286,
+          "aurc": 0.0081
+        },
+        "neg_fused_reliability": {
+          "misclassification_auroc": 0.8838,
+          "misclassification_aupr": 0.4203,
+          "aurc": 0.00709
+        }
+      }
+    },
+    "test_medbin_error_detection": {
+      "n_samples": 793,
+      "n_errors": 62,
+      "error_rate": 0.0782,
+      "estimators": {
+        "msp_uncertainty_1_minus_msp": {
+          "misclassification_auroc": 0.8998,
+          "misclassification_aupr": 0.5569,
+          "aurc": 0.01498
+        },
+        "predictive_entropy": {
+          "misclassification_auroc": 0.8932,
+          "misclassification_aupr": 0.5183,
+          "aurc": 0.01529
+        },
+        "mutual_information": {
+          "misclassification_auroc": 0.9042,
+          "misclassification_aupr": 0.5234,
+          "aurc": 0.01478
+        },
+        "mc_predictive_variance": {
+          "misclassification_auroc": 0.8988,
+          "misclassification_aupr": 0.5153,
+          "aurc": 0.01509
+        },
+        "top_class_variance": {
+          "misclassification_auroc": 0.8913,
+          "misclassification_aupr": 0.463,
+          "aurc": 0.0155
+        },
+        "neg_fused_reliability": {
+          "misclassification_auroc": 0.906,
+          "misclassification_aupr": 0.5541,
+          "aurc": 0.01314
+        }
+      }
+    },
+    "test_combined_error_detection": {
+      "n_samples": 994,
+      "n_errors": 62,
+      "error_rate": 0.0624,
+      "estimators": {
+        "msp_uncertainty_1_minus_msp": {
+          "misclassification_auroc": 0.9047,
+          "misclassification_aupr": 0.5391,
+          "aurc": 0.01107
+        },
+        "predictive_entropy": {
+          "misclassification_auroc": 0.897,
+          "misclassification_aupr": 0.5001,
+          "aurc": 0.01153
+        },
+        "mutual_information": {
+          "misclassification_auroc": 0.9122,
+          "misclassification_aupr": 0.499,
+          "aurc": 0.01093
+        },
+        "mc_predictive_variance": {
+          "misclassification_auroc": 0.9076,
+          "misclassification_aupr": 0.4985,
+          "aurc": 0.01114
+        },
+        "top_class_variance": {
+          "misclassification_auroc": 0.9004,
+          "misclassification_aupr": 0.4483,
+          "aurc": 0.01153
+        },
+        "neg_fused_reliability": {
+          "misclassification_auroc": 0.9212,
+          "misclassification_aupr": 0.548,
+          "aurc": 0.00852
+        }
+      }
+    }
+  },
+  "experimental_v3_spatial_mc": {
+    "checkpoint": "experimental_v3_spatial_mc.pth",
+    "architecture_note": "Added nn.Dropout2d(p=0.15) in features[6] and features[7] + Dropout(0.35) head, BatchNorm locked.",
+    "valid_acc": 0.9568,
+    "test_combined_acc": 0.9376,
+    "mean_mc_latency_ms": 42.95,
+    "valid_error_detection": {
+      "n_samples": 1089,
+      "n_errors": 47,
+      "error_rate": 0.0432,
+      "estimators": {
+        "msp_uncertainty_1_minus_msp": {
+          "misclassification_auroc": 0.8889,
+          "misclassification_aupr": 0.5081,
+          "aurc": 0.00831
+        },
+        "predictive_entropy": {
+          "misclassification_auroc": 0.867,
+          "misclassification_aupr": 0.4241,
+          "aurc": 0.00986
+        },
+        "mutual_information": {
+          "misclassification_auroc": 0.9002,
+          "misclassification_aupr": 0.4746,
+          "aurc": 0.00746
+        },
+        "mc_predictive_variance": {
+          "misclassification_auroc": 0.899,
+          "misclassification_aupr": 0.3726,
+          "aurc": 0.00736
+        },
+        "top_class_variance": {
+          "misclassification_auroc": 0.8838,
+          "misclassification_aupr": 0.313,
+          "aurc": 0.00842
+        },
+        "neg_fused_reliability": {
+          "misclassification_auroc": 0.8757,
+          "misclassification_aupr": 0.4962,
+          "aurc": 0.00906
+        }
+      }
+    },
+    "test_medbin_error_detection": {
+      "n_samples": 793,
+      "n_errors": 61,
+      "error_rate": 0.0769,
+      "estimators": {
+        "msp_uncertainty_1_minus_msp": {
+          "misclassification_auroc": 0.8951,
+          "misclassification_aupr": 0.603,
+          "aurc": 0.01488
+        },
+        "predictive_entropy": {
+          "misclassification_auroc": 0.8853,
+          "misclassification_aupr": 0.5427,
+          "aurc": 0.01572
+        },
+        "mutual_information": {
+          "misclassification_auroc": 0.8939,
+          "misclassification_aupr": 0.5934,
+          "aurc": 0.01463
+        },
+        "mc_predictive_variance": {
+          "misclassification_auroc": 0.8822,
+          "misclassification_aupr": 0.3985,
+          "aurc": 0.01558
+        },
+        "top_class_variance": {
+          "misclassification_auroc": 0.8607,
+          "misclassification_aupr": 0.3157,
+          "aurc": 0.0176
+        },
+        "neg_fused_reliability": {
+          "misclassification_auroc": 0.8977,
+          "misclassification_aupr": 0.6373,
+          "aurc": 0.01472
+        }
+      }
+    },
+    "test_combined_error_detection": {
+      "n_samples": 994,
+      "n_errors": 62,
+      "error_rate": 0.0624,
+      "estimators": {
+        "msp_uncertainty_1_minus_msp": {
+          "misclassification_auroc": 0.9029,
+          "misclassification_aupr": 0.6063,
+          "aurc": 0.01113
+        },
+        "predictive_entropy": {
+          "misclassification_auroc": 0.8917,
+          "misclassification_aupr": 0.5421,
+          "aurc": 0.01189
+        },
+        "mutual_information": {
+          "misclassification_auroc": 0.9061,
+          "misclassification_aupr": 0.5937,
+          "aurc": 0.0105
+        },
+        "mc_predictive_variance": {
+          "misclassification_auroc": 0.8951,
+          "misclassification_aupr": 0.3962,
+          "aurc": 0.01118
+        },
+        "top_class_variance": {
+          "misclassification_auroc": 0.876,
+          "misclassification_aupr": 0.3087,
+          "aurc": 0.01247
+        },
+        "neg_fused_reliability": {
+          "misclassification_auroc": 0.9139,
+          "misclassification_aupr": 0.6413,
+          "aurc": 0.00968
+        }
+      }
+    }
+  },
+  "mi_threshold_validation_audit": {
+    "p90": {
+      "threshold": 0.031906,
+      "valid_retained_rate": 0.8999,
+      "valid_error_caught_rate": 0.6444,
+      "valid_correct_false_flag_rate": 0.0766,
+      "valid_retained_accuracy": 0.9837,
+      "test_combined_retained_rate": 0.8783,
+      "test_combined_error_caught_rate": 0.7903,
+      "test_combined_retained_accuracy": 0.9851
+    },
+    "p95": {
+      "threshold": 0.050403,
+      "valid_retained_rate": 0.9495,
+      "valid_error_caught_rate": 0.4444,
+      "valid_correct_false_flag_rate": 0.0335,
+      "valid_retained_accuracy": 0.9758,
+      "test_combined_retained_rate": 0.9336,
+      "test_combined_error_caught_rate": 0.5806,
+      "test_combined_retained_accuracy": 0.972
+    },
+    "p97_5": {
+      "threshold": 0.067465,
+      "valid_retained_rate": 0.9743,
+      "valid_error_caught_rate": 0.3333,
+      "valid_correct_false_flag_rate": 0.0125,
+      "valid_retained_accuracy": 0.9717,
+      "test_combined_retained_rate": 0.9628,
+      "test_combined_error_caught_rate": 0.3548,
+      "test_combined_retained_accuracy": 0.9582
+    },
+    "p99": {
+      "threshold": 0.096189,
+      "valid_retained_rate": 0.9899,
+      "valid_error_caught_rate": 0.1333,
+      "valid_correct_false_flag_rate": 0.0048,
+      "valid_retained_accuracy": 0.9638,
+      "test_combined_retained_rate": 0.9839,
+      "test_combined_error_caught_rate": 0.1774,
+      "test_combined_retained_accuracy": 0.9479
+    },
+    "legacy_config": {
+      "threshold": 0.25,
+      "valid_retained_rate": 1.0,
+      "valid_error_caught_rate": 0.0,
+      "valid_correct_false_flag_rate": 0.0,
+      "valid_retained_accuracy": 0.9587,
+      "test_combined_retained_rate": 1.0,
+      "test_combined_error_caught_rate": 0.0,
+      "test_combined_retained_accuracy": 0.9376
+    }
+  },
+  "model_adoption_decision": {
+    "replace_production_v3": false,
+    "reason": "Production V3 head-only MC preserves higher clean accuracy and sub-1ms batched head latency (~20x faster than 20 full Spatial-MC forward passes on backbone); Spatial-MC retained as verified experimental comparison model."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "generated_at": "2026-12-08T14:00:07.224602+00:00",
+  "device": "cuda",
+  "models": {
+    "v1_medbin_baseline": {
+      "checkpoint": "backend\\models\\efficientnet_b0_medbin.pth",
+      "test_medbin": {
+        "n_samples": 793,
+        "num_model_classes": 37,
+        "classes_evaluated": 37,
+        "top1_accuracy": 0.9849,
+        "macro_f1": 0.9827,
+        "ece": 0.06508,
+        "brier_score": 0.03302,
+        "aurc": 0.00049,
+        "decision_counts": {
+          "ACCEPT": 758,
+          "HUMAN REVIEW": 20,
+          "REJECT-UNCERTAIN": 15
+        },
+        "selective_accuracy": 0.996,
+        "accept_rate": 0.9559,
+        "mean_latency_ms_per_image": 5.44
+      },
+      "test_external_supported_classes": {
+        "n_samples": 128,
+        "num_model_classes": 37,
+        "classes_evaluated": 3,
+        "top1_accuracy": 0.8359,
+        "macro_f1": 0.6741,
+        "ece": 0.12476,
+        "brier_score": 0.26041,
+        "aurc": 0.04419,
+        "decision_counts": {
+          "ACCEPT": 74,
+          "HUMAN REVIEW": 39,
+          "REJECT-UNCERTAIN": 15
+        },
+        "selective_accuracy": 0.9595,
+        "accept_rate": 0.5781,
+        "mean_latency_ms_per_image": 3.33
+      },
+      "synth_far_ood": {
+        "auroc": 0.8253551912568307,
+        "aupr": 0.9665404813737193,
+        "fpr_at_95_tpr": 0.9
+      }
+    },
+    "v2_safesort_calibrated": {
+      "checkpoint": "backend\\models\\v2\\efficientnet_b0_medbin_v2_calibrated.pth",
+      "test_medbin": {
+        "n_samples": 793,
+        "num_model_classes": 37,
+        "classes_evaluated": 37,
+        "top1_accuracy": 0.9874,
+        "macro_f1": 0.9852,
+        "ece": 0.06155,
+        "brier_score": 0.03116,
+        "aurc": 0.00064,
+        "decision_counts": {
+          "ACCEPT": 760,
+          "HUMAN REVIEW": 29,
+          "REJECT-UNKNOWN": 4
+        },
+        "selective_accuracy": 0.9987,
+        "accept_rate": 0.9584,
+        "mean_latency_ms_per_image": 3.76
+      },
+      "test_external_supported_classes": {
+        "n_samples": 128,
+        "num_model_classes": 37,
+        "classes_evaluated": 3,
+        "top1_accuracy": 0.8438,
+        "macro_f1": 0.7031,
+        "ece": 0.10768,
+        "brier_score": 0.25208,
+        "aurc": 0.05985,
+        "decision_counts": {
+          "ACCEPT": 71,
+          "HUMAN REVIEW": 39,
+          "REJECT-UNKNOWN": 18
+        },
+        "selective_accuracy": 0.9577,
+        "accept_rate": 0.5547,
+        "mean_latency_ms_per_image": 2.87
+      },
+      "synth_far_ood": {
+        "auroc": 0.9996889449348465,
+        "aupr": 0.9999421241635096,
+        "fpr_at_95_tpr": 0.0
+      }
+    },
+    "v3_safesort_expanded": {
+      "checkpoint": "backend\\models\\v3\\efficientnet_b0_safesort_v3_expanded.pth",
+      "test_medbin": {
+        "n_samples": 793,
+        "num_model_classes": 41,
+        "classes_evaluated": 37,
+        "top1_accuracy": 0.9294,
+        "macro_f1": 0.9218,
+        "ece": 0.03523,
+        "brier_score": 0.11431,
+        "aurc": 0.01311,
+        "decision_counts": {
+          "ACCEPT": 706,
+          "HUMAN REVIEW": 75,
+          "REJECT-UNKNOWN": 12
+        },
+        "selective_accuracy": 0.9731,
+        "accept_rate": 0.8903,
+        "mean_latency_ms_per_image": 3.79
+      },
+      "test_external_supported_classes": {
+        "n_samples": 201,
+        "num_model_classes": 41,
+        "classes_evaluated": 7,
+        "top1_accuracy": 0.995,
+        "macro_f1": 0.9912,
+        "ece": 0.04198,
+        "brier_score": 0.00786,
+        "aurc": 0.00012,
+        "decision_counts": {
+          "ACCEPT": 199,
+          "HUMAN REVIEW": 2
+        },
+        "selective_accuracy": 1.0,
+        "accept_rate": 0.99,
+        "mean_latency_ms_per_image": 3.12
+      },
+      "synth_far_ood": {
+        "auroc": 0.9998738965952081,
+        "aupr": 0.999976224397392,
+        "fpr_at_95_tpr": 0.0
+      }
+    }
+  }
+}

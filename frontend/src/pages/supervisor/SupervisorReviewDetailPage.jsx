@@ -4,9 +4,10 @@ import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { fetchPredictionDetail } from '../../services/operatorService';
 import { submitReviewDecision } from '../../services/reviewerService';
 import { fetchModelStatus } from '../../services/systemService';
-import { formatPredictedClassLabel } from '../../utils/analyticsHelpers';
+import { formatPredictedClassLabel, summarizeDetectedObjects } from '../../utils/analyticsHelpers';
 import { formatDateTime, formatDecimal, formatPercent } from '../../utils/formatters';
 import { AuthorizedImage } from '../../components/common/AuthorizedImage';
+import { BoundingBoxOverlay, MultiObjectResultsPanel } from '../../components/clinical';
 import {
   Button,
   Card,
@@ -36,6 +37,7 @@ export function SupervisorReviewDetailPage() {
   const [verifiedClassOptions, setVerifiedClassOptions] = useState([]);
   const [comments, setComments] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [selectedObjectNum, setSelectedObjectNum] = useState(null);
 
   const loadDetail = useCallback(async () => {
     setLoading(true);
@@ -47,6 +49,8 @@ export function SupervisorReviewDetailPage() {
       ]);
       setVerifiedClassOptions(modelStatus?.verified_class_names || []);
       setPrediction(res.prediction);
+      const summary = summarizeDetectedObjects(res.prediction);
+      setSelectedObjectNum(summary.objects[0]?.object_number ?? null);
       setReview(res.review);
       setVerifiedClass(
         res.review?.final_verified_class || res.prediction?.predicted_class || ''
@@ -94,6 +98,12 @@ export function SupervisorReviewDetailPage() {
     return <PageLoader label="Loading clinical review dossier..." />;
   }
 
+  const objSummary = summarizeDetectedObjects(prediction);
+  const activeObject =
+    objSummary.objects.find((item) => item.object_number === selectedObjectNum) ||
+    objSummary.objects[0] ||
+    null;
+
   return (
     <div style={{ display: 'grid', gap: '18px' }}>
       <div className="page-header-row" style={{ marginBottom: 0 }}>
@@ -121,19 +131,45 @@ export function SupervisorReviewDetailPage() {
               <AuthorizedImage
                 endpointPath={`/predictions/${prediction?.id}/image`}
                 alt={`Case #${prediction?.id}`}
+                renderOverlay={
+                  objSummary.objects.some((item) => Array.isArray(item.bbox) && item.bbox.length === 4)
+                    ? ({ width, height }) => (
+                        <BoundingBoxOverlay
+                          objects={objSummary.objects}
+                          width={width}
+                          height={height}
+                          selectedObjectNumber={selectedObjectNum}
+                          onSelectObject={setSelectedObjectNum}
+                        />
+                      )
+                    : null
+                }
               />
             </div>
+            {objSummary.objects.length > 0 && (
+              <div style={{ marginTop: '10px', fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>
+                Detected <strong>{objSummary.totalObjects}</strong> object{objSummary.totalObjects === 1 ? '' : 's'} (Accepted: {objSummary.acceptedCount}, Rejected: {objSummary.rejectedCount}, Human Review: {objSummary.humanReviewCount + objSummary.lowQualityCount}). Click a box or card to inspect its crop &amp; Grad-CAM.
+              </div>
+            )}
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Grad-CAM Saliency Map</CardTitle>
+            <CardTitle>
+              {activeObject ? `Object #${activeObject.object_number} Grad-CAM Saliency Map` : 'Grad-CAM Saliency Map'}
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="specimen-preview-frame">
               <AuthorizedImage
-                endpointPath={prediction?.gradcam_path ? `/predictions/${prediction?.id}/gradcam` : null}
+                endpointPath={
+                  activeObject?.gradcam_path
+                    ? `/predictions/${prediction?.id}/objects/${activeObject.object_number}/gradcam`
+                    : prediction?.gradcam_path
+                      ? `/predictions/${prediction?.id}/gradcam`
+                      : null
+                }
                 alt={`Grad-CAM #${prediction?.id}`}
                 emptyLabel="No Grad-CAM overlay stored."
               />
@@ -141,6 +177,15 @@ export function SupervisorReviewDetailPage() {
           </CardContent>
         </Card>
       </div>
+
+      {(objSummary.noObjectsDetected || objSummary.objects.length > 0) && (
+        <MultiObjectResultsPanel
+          prediction={prediction}
+          summary={objSummary}
+          selectedObjectNumber={selectedObjectNum}
+          onSelectObject={setSelectedObjectNum}
+        />
+      )}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '18px' }}>
         <Card>

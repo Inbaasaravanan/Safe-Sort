@@ -8,7 +8,7 @@ from getpass import getpass
 
 from app.extensions import db
 from app.models import DatasetMetadata, ModelMetadata, User
-from app.services.bootstrap_service import resolve_checkpoint_and_config
+from app.services.bootstrap_service import resolve_checkpoint_and_config, resolve_dataset_config_path
 from app.utils.audit import log_activity
 from app.utils.security import validate_email_format, validate_password_strength
 
@@ -56,17 +56,19 @@ def provision_admin_account(name: str, email: str, password: str) -> User:
 def sync_ml_metadata_from_artifacts(eval_report_path: str | None = None) -> tuple[DatasetMetadata, ModelMetadata]:
     """Synchronize DatasetMetadata and ModelMetadata from verified ML output files."""
     model_dir = Path(current_app.config["MODEL_DIR"])
-    ckpt_path, config_path = resolve_checkpoint_and_config(model_dir)
+    prefer_v3 = bool(current_app.config.get("USE_V3_EXPANDED_MODEL", False))
+    ckpt_path, config_path = resolve_checkpoint_and_config(model_dir, prefer_v3=prefer_v3)
 
     dataset_meta = DatasetMetadata.query.first()
     model_meta = ModelMetadata.query.first()
 
     if dataset_meta:
         ds_path = Path(dataset_meta.dataset_path)
-        cfg_candidate = ds_path.parent / "dataset_config.json"
+        cfg_candidate = resolve_dataset_config_path(ds_path, prefer_v3=prefer_v3)
         manifest_candidate = ds_path.parent / "dataset_manifest.json"
         if cfg_candidate.exists():
             ds_cfg = json.loads(cfg_candidate.read_text(encoding="utf-8"))
+            dataset_meta.dataset_name = ds_cfg.get("dataset_name", dataset_meta.dataset_name)
             dataset_meta.dataset_version = ds_cfg.get("dataset_version", dataset_meta.dataset_version)
             dataset_meta.number_of_verified_classes = int(
                 ds_cfg.get("number_of_verified_classes", 0)
@@ -74,11 +76,20 @@ def sync_ml_metadata_from_artifacts(eval_report_path: str | None = None) -> tupl
             dataset_meta.dataset_status = (
                 "verified" if ds_cfg.get("mapping_verified") else "pending_inspection"
             )
-            dataset_meta.notes = (
-                f"Verified {dataset_meta.number_of_verified_classes} active MedBin classes across "
-                f"{ds_cfg.get('number_of_images', 0)} source images and "
-                f"{ds_cfg.get('number_of_annotations', 0)} COCO segmentation annotations."
-            )
+            split_totals = ds_cfg.get("split_totals")
+            if isinstance(split_totals, dict):
+                dataset_meta.notes = (
+                    f"Verified {dataset_meta.number_of_verified_classes} active SAFE-SORT V3 classes across "
+                    f"{split_totals.get('train', 0)} train, {split_totals.get('valid', 0)} valid, "
+                    f"{split_totals.get('test_medbin', 0)} MedBin test, and "
+                    f"{split_totals.get('test_external', 0)} external OAK-D test images."
+                )
+            else:
+                dataset_meta.notes = (
+                    f"Verified {dataset_meta.number_of_verified_classes} active MedBin classes across "
+                    f"{ds_cfg.get('number_of_images', 0)} source images and "
+                    f"{ds_cfg.get('number_of_annotations', 0)} COCO segmentation annotations."
+                )
         elif manifest_candidate.exists():
             manifest = json.loads(manifest_candidate.read_text(encoding="utf-8"))
             dataset_meta.number_of_verified_classes = int(manifest.get("num_classes", 0))

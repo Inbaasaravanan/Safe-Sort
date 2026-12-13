@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-08T13:58:30.240063+00:00",
+  "device": "cuda",
+  "num_classes": 41,
+  "temperature_T": 0.888551652431488,
+  "calibration_before_after": {
+    "temperature": 0.888551652431488,
+    "before": {
+      "nll": 0.2606877088546753,
+      "ece": 0.05210086406371921,
+      "brier": 0.08318553483973228
+    },
+    "after": {
+      "nll": 0.2425752580165863,
+      "ece": 0.027070773165088092,
+      "brier": 0.07897571826894735
+    }
+  },
+  "test_medbin_closed_set": {
+    "accuracy": 0.926860025220681,
+    "balanced_accuracy": 0.9182960357087324,
+    "macro_precision": 0.9260773623564875,
+    "macro_recall": 0.9182960357087324,
+    "macro_f1": 0.9195978412209715,
+    "ece": 0.032415374606133744,
+    "brier_score": 0.1154132710846196
+  },
+  "test_external_closed_set": {
+    "accuracy": 0.9950248756218906,
+    "balanced_accuracy": 0.9924812030075189,
+    "macro_precision": 0.9904761904761905,
+    "macro_recall": 0.9924812030075189,
+    "macro_f1": 0.9912128877646119,
+    "ece": 0.04133734032882387,
+    "brier_score": 0.007808123466765891
+  },
+  "synth_ood_auroc_vs_medbin": {
+    "auroc": 0.9998486759142496,
+    "aupr": 0.999971525117486,
+    "fpr_at_95_tpr": 0.0
+  },
+  "history": []
+}

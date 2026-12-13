@@ -19,6 +19,9 @@ def evaluate_rejection_policy(
     use_calibrated_thresholds: bool = False,
     calibrated_overrides: dict | None = None,
     localization_uncertain: bool = False,
+    allow_low_quality_decision: bool = False,
+    c_rej: float | None = 2.0,
+    cost_matrix: list[list[float]] | np.ndarray | None = None,
 ) -> dict:
     """Apply SAFE-SORT multi-signal intelligent rejection policy."""
     return make_decision(
@@ -31,10 +34,13 @@ def evaluate_rejection_policy(
         predictive_entropy=predictive_entropy,
         mutual_information=mutual_information,
         ood_params=ood_params or {},
+        c_rej=c_rej,
         feature_similarity=feature_similarity,
         mahalanobis_distance=mahalanobis_distance,
         image_quality=image_quality,
         use_calibrated_thresholds=use_calibrated_thresholds,
         calibrated_overrides=calibrated_overrides,
         localization_uncertain=localization_uncertain,
+        allow_low_quality_decision=allow_low_quality_decision,
+        cost_matrix=cost_matrix,
     )

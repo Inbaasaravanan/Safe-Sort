@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-12T14:14:00.532885+00:00",
+  "database_backend": "mysql",
+  "ping_result": 1,
+  "tables": [
+    "activity_logs",
+    "dataset_metadata",
+    "model_metadata",
+    "prediction_objects",
+    "predictions",
+    "reviews",
+    "users"
+  ],
+  "row_counts": {
+    "users": 8,
+    "predictions": 44,
+    "prediction_objects": 15,
+    "reviews": 12,
+    "activity_logs": 135,
+    "model_metadata": 1
+  },
+  "user_role_counts": {
+    "admin": 1,
+    "operator": 6,
+    "supervisor": 1
+  },
+  "model_metadata_active": {
+    "id": 1,
+    "model_name": "SAFE-SORT EfficientNet-B0",
+    "architecture": "EfficientNet-B0",
+    "model_version": "efficientnet_b0_safesort_v3_expanded",
+    "training_date": "2026-12-08T13:58:30",
+    "model_file_path": "I:\\Safe Sort Project\\backend\\models\\v3\\efficientnet_b0_safesort_v3_expanded.pth",
+    "validation_metrics": {
+      "best_val_loss": 0.24955,
+      "val_accuracy": 0.95776,
+      "test_medbin_accuracy": 0.926860025220681,
+      "test_medbin_macro_f1": 0.9195978412209715,
+      "test_external_accuracy": 0.9950248756218906,
+      "test_external_macro_f1": 0.9912128877646119,
+      "synth_ood_auroc": 0.9998486759142496
+    },
+    "calibration_temperature": 0.888552,
+    "ood_threshold": -2.55458,
+    "model_status": "calibrated_ready",
+    "updated_at": "2026-12-12T14:14:00"
+  },
+  "schema_intact": true
+}

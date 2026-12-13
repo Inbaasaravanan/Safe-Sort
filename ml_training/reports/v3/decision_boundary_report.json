@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-12T14:09:01.697441+00:00",
+  "low_quality_stress_test_n60": {
+    "counts": {
+      "LOW QUALITY": 42,
+      "HUMAN REVIEW": 2,
+      "ACCEPT": 15,
+      "REJECT-UNKNOWN": 1
+    },
+    "gates": {
+      "quality_gate": 42,
+      "mi_gate": 27,
+      "conf_gate": 31,
+      "top2_margin_gate": 10,
+      "hazard_cost_gate": 9,
+      "mild_ood_gate": 6,
+      "strong_ood_gate": 1
+    }
+  },
+  "confusable_and_high_risk_class_boundaries": {
+    "syringe": {
+      "support": 29,
+      "counts_with_bmw_ctx": {
+        "HUMAN REVIEW": 7,
+        "ACCEPT": 20,
+        "REJECT-UNKNOWN": 2
+      },
+      "accept_rate": 0.6897,
+      "human_review_rate": 0.2414,
+      "mean_msp": 0.8452,
+      "mean_knn": 0.6784,
+      "mean_mi": 0.02925
+    },
+    "tweezer_metal": {
+      "support": 13,
+      "counts_with_bmw_ctx": {
+        "ACCEPT": 8,
+        "HUMAN REVIEW": 5
+      },
+      "accept_rate": 0.6154,
+      "human_review_rate": 0.3846,
+      "mean_msp": 0.8106,
+      "mean_knn": 0.7032,
+      "mean_mi": 0.03433
+    },
+    "pill": {
+      "support": 77,
+      "counts_with_bmw_ctx": {
+        "ACCEPT": 60,
+        "HUMAN REVIEW": 16,
+        "REJECT-UNKNOWN": 1
+      },
+      "accept_rate": 0.7792,
+      "human_review_rate": 0.2078,
+      "mean_msp": 0.8764,
+      "mean_knn": 0.7295,
+      "mean_mi": 0.0148
+    },
+    "capsule": {
+      "support": 28,
+      "counts_with_bmw_ctx": {
+        "ACCEPT": 20,
+        "HUMAN REVIEW": 8
+      },
+      "accept_rate": 0.7143,
+      "human_review_rate": 0.2857,
+      "mean_msp": 0.9151,
+      "mean_knn": 0.7284,
+      "mean_mi": 0.02048
+    },
+    "gauze": {
+      "support": 33,
+      "counts_with_bmw_ctx": {
+        "HUMAN REVIEW": 5,
+        "ACCEPT": 27,
+        "REJECT-UNKNOWN": 1
+      },
+      "accept_rate": 0.8182,
+      "human_review_rate": 0.1515,
+      "mean_msp": 0.8655,
+      "mean_knn": 0.7505,
+      "mean_mi": 0.02083
+    },
+    "Radioactive_objects": {
+      "support": 2,
+      "counts_with_bmw_ctx": {
+        "ACCEPT": 2
+      },
+      "accept_rate": 1.0,
+      "human_review_rate": 0.0,
+      "mean_msp": 0.9999,
+      "mean_knn": 0.9219,
+      "mean_mi": 4e-05
+    }
+  }
+}

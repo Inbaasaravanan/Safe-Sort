@@ -1,0 +1,316 @@
+{
+  "generated_at": "2026-12-12T14:09:01.695836+00:00",
+  "ablations": {
+    "msp_only_065": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 924,
+          "REJECT-UNKNOWN": 70
+        },
+        "accept_coverage": 0.9296,
+        "selective_accuracy": 0.9719,
+        "hazard_weighted_accepted_cost": 0.02515,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 213,
+          "ACCEPT": 40
+        },
+        "false_acceptance_rate": 0.1581,
+        "non_accept_rejection_or_review_rate": 0.8419,
+        "strict_reject_unknown_rate": 0.8419,
+        "gate_activations": {}
+      }
+    },
+    "energy_only": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 938,
+          "REJECT-UNKNOWN": 56
+        },
+        "accept_coverage": 0.9437,
+        "selective_accuracy": 0.9584,
+        "hazard_weighted_accepted_cost": 0.07545,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 240,
+          "ACCEPT": 13
+        },
+        "false_acceptance_rate": 0.0514,
+        "non_accept_rejection_or_review_rate": 0.9486,
+        "strict_reject_unknown_rate": 0.9486,
+        "gate_activations": {}
+      }
+    },
+    "knn_only": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 967,
+          "REJECT-UNKNOWN": 27
+        },
+        "accept_coverage": 0.9728,
+        "selective_accuracy": 0.9535,
+        "hazard_weighted_accepted_cost": 0.10765,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 225,
+          "ACCEPT": 28
+        },
+        "false_acceptance_rate": 0.1107,
+        "non_accept_rejection_or_review_rate": 0.8893,
+        "strict_reject_unknown_rate": 0.8893,
+        "gate_activations": {}
+      }
+    },
+    "mi_only": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 957,
+          "HUMAN REVIEW": 37
+        },
+        "accept_coverage": 0.9628,
+        "selective_accuracy": 0.9561,
+        "hazard_weighted_accepted_cost": 0.07545,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "HUMAN REVIEW": 177,
+          "ACCEPT": 76
+        },
+        "false_acceptance_rate": 0.3004,
+        "non_accept_rejection_or_review_rate": 0.6996,
+        "strict_reject_unknown_rate": 0.0,
+        "gate_activations": {}
+      }
+    },
+    "fused_ood_familiarity": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 964,
+          "REJECT-UNKNOWN": 30
+        },
+        "accept_coverage": 0.9698,
+        "selective_accuracy": 0.9554,
+        "hazard_weighted_accepted_cost": 0.09457,
+        "gate_activations": {}
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 232,
+          "ACCEPT": 21
+        },
+        "false_acceptance_rate": 0.083,
+        "non_accept_rejection_or_review_rate": 0.917,
+        "strict_reject_unknown_rate": 0.917,
+        "gate_activations": {}
+      }
+    },
+    "full_safesort_crej_1_0": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 900,
+          "HUMAN REVIEW": 77,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.9054,
+        "selective_accuracy": 0.9778,
+        "hazard_weighted_accepted_cost": 0.02515,
+        "gate_activations": {
+          "hazard_cost_gate": 68,
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 24,
+          "ACCEPT": 13
+        },
+        "false_acceptance_rate": 0.0514,
+        "non_accept_rejection_or_review_rate": 0.9486,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 196,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    },
+    "full_safesort_crej_2_0_default": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 910,
+          "HUMAN REVIEW": 67,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.9155,
+        "selective_accuracy": 0.9769,
+        "hazard_weighted_accepted_cost": 0.02515,
+        "gate_activations": {
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17,
+          "hazard_cost_gate": 22
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 23,
+          "ACCEPT": 14
+        },
+        "false_acceptance_rate": 0.0553,
+        "non_accept_rejection_or_review_rate": 0.9447,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 112,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    },
+    "full_safesort_crej_2_0_with_bmw_ctx": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 856,
+          "HUMAN REVIEW": 121,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.8612,
+        "selective_accuracy": 0.9801,
+        "hazard_weighted_accepted_cost": 0.01308,
+        "gate_activations": {
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17,
+          "bmw_context_guard": 54,
+          "hazard_cost_gate": 22
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 23,
+          "ACCEPT": 14
+        },
+        "false_acceptance_rate": 0.0553,
+        "non_accept_rejection_or_review_rate": 0.9447,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 112,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    },
+    "full_safesort_crej_3_0": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 912,
+          "HUMAN REVIEW": 65,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.9175,
+        "selective_accuracy": 0.977,
+        "hazard_weighted_accepted_cost": 0.02515,
+        "gate_activations": {
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17,
+          "hazard_cost_gate": 8
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 23,
+          "ACCEPT": 14
+        },
+        "false_acceptance_rate": 0.0553,
+        "non_accept_rejection_or_review_rate": 0.9447,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 61,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    },
+    "full_safesort_strict_sharps_cm": {
+      "known_combined_n994": {
+        "counts": {
+          "ACCEPT": 909,
+          "HUMAN REVIEW": 68,
+          "REJECT-UNKNOWN": 17
+        },
+        "accept_coverage": 0.9145,
+        "selective_accuracy": 0.9769,
+        "hazard_weighted_accepted_cost": 0.02918,
+        "gate_activations": {
+          "hazard_cost_gate": 26,
+          "mi_gate": 37,
+          "conf_gate": 70,
+          "mild_ood_gate": 19,
+          "top2_margin_gate": 23,
+          "strong_ood_gate": 17
+        }
+      },
+      "real_coco_test_ood": {
+        "n_samples": 253,
+        "counts": {
+          "REJECT-UNKNOWN": 216,
+          "HUMAN REVIEW": 23,
+          "ACCEPT": 14
+        },
+        "false_acceptance_rate": 0.0553,
+        "non_accept_rejection_or_review_rate": 0.9447,
+        "strict_reject_unknown_rate": 0.8538,
+        "gate_activations": {
+          "strong_ood_gate": 216,
+          "hazard_cost_gate": 126,
+          "mi_gate": 177,
+          "conf_gate": 213,
+          "top2_margin_gate": 93,
+          "mild_ood_gate": 21
+        }
+      }
+    }
+  }
+}
